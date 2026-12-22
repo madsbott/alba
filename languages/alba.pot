@@ -1248,7 +1248,7 @@ msgid "In progress"
 msgstr ""
 
 #: class-alba-dashboard.php:129
-msgid "In the editor, box \"Language & Translations\": translate in the side-by-side editor (red ⟳ in the language code = original changed), or create a separate post or link one. The lists have the \"Languages\" column and the language filter."
+msgid "In the editor, box \"Language & Translations\": translate in the side-by-side editor (red ⟳ in the language code = original changed). The lists have the \"Languages\" column and the language filter."
 msgstr ""
 
 #: class-alba-admin.php:399

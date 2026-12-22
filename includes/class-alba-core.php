@@ -560,6 +560,15 @@ class ALBA_Core {
 	}
 
 	/**
+	 * May new translations be created as a separate post? Off by default: the side-by-side editor is the one way to translate.
+	 * Existing separate posts (e.g. from a WPML import) keep working either way.
+	 * Switch on: add_filter('alba_allow_separate_posts', '__return_true');
+	 */
+	public function allow_separate() {
+		return (bool) apply_filters('alba_allow_separate_posts', false);
+	}
+
+	/**
 	 * Creates the translation of a content item as a draft (copy).
 	 * $auto = slug stays empty, missing terms are created too.
 	 * Returns the ID of the translation or WP_Error.

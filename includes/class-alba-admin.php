@@ -672,7 +672,9 @@ class ALBA_Admin {
 					$lbl = ($st !== '' && $c->editor->outdated($post->ID, $code)) ? __('Update translation (original changed)', 'alba') : ($st === 'on' ? __('Edit translation', 'alba') : ($st === 'draft' ? __('Edit translation (not published)', 'alba') : __('Translate (side by side)', 'alba')));
 					echo '<a class="button button-small' . ($st === '' ? ' button-primary' : '') . '" href="' . esc_url($c->editor->url($post->ID, $code)) . '">' . esc_html($lbl) . '</a><br>';
 				}
-				echo '<a href="' . esc_url($this->new_url($post->ID, $code)) . '" onclick="return confirm(\'' . esc_js(__('Create a separate post as a copy instead? An existing editor translation will be replaced.', 'alba')) . '\');" style="font-size:12px">' . esc_html__('Create as separate post', 'alba') . '</a>';
+				if ($this->core->allow_separate() || !$c->editor) {
+					echo '<a href="' . esc_url($this->new_url($post->ID, $code)) . '" onclick="return confirm(\'' . esc_js(__('Create a separate post as a copy instead? An existing editor translation will be replaced.', 'alba')) . '\');" style="font-size:12px">' . esc_html__('Create as separate post', 'alba') . '</a>';
+				}
 				$cands = $this->candidates($post, $code);
 				if ($cands) {
 					echo '<br><select name="alba_link[' . esc_attr($code) . ']" style="width:100%;margin-top:4px"><option value="">' . esc_html__('… or link to an existing one', 'alba') . '</option>';
@@ -685,7 +687,9 @@ class ALBA_Admin {
 			echo '</li>';
 		}
 		echo '</ul>';
-		echo '<p class="description">' . esc_html__('When creating, content, featured image and meta fields are copied; the new content starts as a draft.', 'alba') . '</p>';
+		if ($c->allow_separate() || !$c->editor) {
+			echo '<p class="description">' . esc_html__('When creating, content, featured image and meta fields are copied; the new content starts as a draft.', 'alba') . '</p>';
+		}
 	}
 
 	public function save($post_id, $post) {
@@ -751,6 +755,12 @@ class ALBA_Admin {
 		$existing = $c->translation($id, $lang, false);
 		if ($existing) {
 			wp_safe_redirect(get_edit_post_link($existing, 'raw'));
+			exit;
+		}
+
+		if (!$c->allow_separate() && $c->editor) {
+			// Separate posts are switched off: go to the side-by-side editor instead
+			wp_safe_redirect($c->editor->url($id, $lang));
 			exit;
 		}
 

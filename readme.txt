@@ -4,7 +4,7 @@ Tags: multilingual, translation, language switcher, hreflang, xliff
 Requires at least: 5.9
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.12.5
+Stable tag: 0.12.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://github.com/sponsors/madsbott
@@ -18,7 +18,7 @@ Lightweight multilingual plugin with language URLs, translation editor, XLIFF, t
 Alba makes a WordPress site multilingual without bloating it.
 
 * Languages with directory URLs (`/en/`), default language without prefix, language switcher (block, shortcode, menu)
-* Posts, pages, custom post types and taxonomies; translate as a separate post or in the side-by-side translation editor
+* Posts, pages, custom post types and taxonomies; translate them in the side-by-side translation editor (existing separate posts, e.g. from WPML, keep working)
 * Strings (theme and plugin texts, site title, tagline, widget titles), .po import and export
 * hreflang, canonical, og:locale and an XML sitemap per language (coordinated with Yoast SEO and Rank Math)
 * XLIFF export and import for external translators
@@ -79,6 +79,9 @@ Contact Form 7, WPForms, Gravity Forms and Fluent Forms. So far only Contact For
 You decide under "Languages > Settings > Uninstall": remove data (with or without confirmation) or keep it. Your translation posts remain as normal content.
 
 == Changelog ==
+
+= 0.12.6 =
+* "Create as separate post" is switched off: translations are created in the side-by-side editor. Existing separate posts, linking and the WPML import keep working. Developers can switch it back on with the filter "alba_allow_separate_posts"
 
 = 0.12.5 =
 * Fixed: links to translations created as a separate post (and to translated categories and tags) were missing the language directory in the admin area, in previews and on pages of another language
@@ -152,6 +155,9 @@ You decide under "Languages > Settings > Uninstall": remove data (with or withou
 * "Translator" role
 
 == Upgrade Notice ==
+
+= 0.12.6 =
+New translations are created in the side-by-side editor only. Existing separate posts are kept.
 
 = 0.12.5 =
 Fixes "View page" links of translations created as a separate post.

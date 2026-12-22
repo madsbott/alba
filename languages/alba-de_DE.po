@@ -1272,8 +1272,8 @@ msgid "In progress"
 msgstr "In Arbeit"
 
 #: class-alba-dashboard.php:129
-msgid "In the editor, box \"Language & Translations\": translate in the side-by-side editor (red ⟳ in the language code = original changed), or create a separate post or link one. The lists have the \"Languages\" column and the language filter."
-msgstr "Im Editor, Box „Sprache & Übersetzungen“: im Links-rechts-Editor übersetzen (rotes ⟳ im Sprachkürzel = Original geändert), alternativ als eigenen Beitrag anlegen oder verknüpfen. In den Listen gibt es die Spalte „Sprachen“ und den Sprachfilter."
+msgid "In the editor, box \"Language & Translations\": translate in the side-by-side editor (red ⟳ in the language code = original changed). The lists have the \"Languages\" column and the language filter."
+msgstr "Im Editor, Box „Sprache & Übersetzungen“: im Links-rechts-Editor übersetzen (rotes ⟳ im Sprachkürzel = Original geändert). In den Listen gibt es die Spalte „Sprachen“ und den Sprachfilter."
 
 #: class-alba-admin.php:399
 msgid "In the editor, every field has a \"Suggest automatically\" button. The suggestion is only displayed; it is put into the field only when you click \"Apply\", and it is saved as usual with \"Save\". Glossary terms are protected and inserted correctly afterwards."
