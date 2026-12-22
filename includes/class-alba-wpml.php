@@ -105,7 +105,7 @@ class ALBA_Wpml {
 		<div class="wrap">
 			<h1><?php echo esc_html__('WPML import', 'alba'); ?></h1>
 			<div class="notice notice-warning inline"><p><strong><?php echo esc_html__('Create a database backup before importing.', 'alba'); ?></strong> <?php echo esc_html__('The "Dry run" only counts; nothing is written.', 'alba'); ?></p></div>
-			<p><?php echo esc_html__('Found: default language in WPML', 'alba'); ?> <strong><?php echo esc_html($def ?: 'unbekannt'); ?></strong><?php echo esc_html__(', languages:', 'alba'); ?> <?php echo esc_html(implode(', ', array_map(function ($k, $v) { return $k . ' (' . $v . ')'; }, array_keys($a['langs']), $a['langs']))); ?>.</p>
+			<p><?php echo esc_html__('Found: default language in WPML', 'alba'); ?> <strong><?php echo esc_html($def ?: '?'); ?></strong><?php echo esc_html__(', languages:', 'alba'); ?> <?php echo esc_html(implode(', ', array_map(function ($k, $v) { return $k . ' (' . $v . ')'; }, array_keys($a['langs']), $a['langs']))); ?>.</p>
 			<table class="widefat striped" style="max-width:520px"><thead><tr><th><?php echo esc_html__('Content type', 'alba'); ?></th><th><?php echo esc_html__('Entries', 'alba'); ?></th></tr></thead><tbody>
 				<?php foreach ($a['types'] as $k => $n) : ?><tr><td><?php echo esc_html($k); ?></td><td><?php echo (int) $n; ?></td></tr><?php endforeach; ?>
 				<tr><td><?php echo esc_html__('String translations (strings)', 'alba'); ?></td><td><?php echo (int) $a['string_tr']; ?> (<?php echo esc_html__('of', 'alba'); ?> <?php echo (int) $a['strings']; ?> <?php echo esc_html__('strings', 'alba'); ?>)</td></tr>
@@ -184,6 +184,10 @@ class ALBA_Wpml {
 	/** One step/batch. Returns: error text or ['done'=>bool, 'cursor'=>int, 'n'=>[…], 'notes'=>[…]] */
 	public function run($step, $cursor, array $o) {
 		$this->dry = !empty($o['dry']);
+		if ($this->dry && $step !== 'settings' && !empty($o['lang'])) {
+			// Nothing was saved in the settings step: apply languages and types in memory so that the dry run counts correctly
+			$this->step_settings($o);
+		}
 		switch ($step) {
 			case 'settings':
 				return $this->step_settings($o);
@@ -283,12 +287,12 @@ class ALBA_Wpml {
 			if ($tx) {
 				update_option('alba_taxonomies', $tx);
 			}
-			$c->post_types = $pt;
-			$c->taxonomies = $tx ?: $c->taxonomies;
-			$c->langs = $langs ?: $c->langs;
-			if ($def !== '' && isset($c->langs[$def])) {
-				$c->default = $def;
-			}
+		}
+		$c->post_types = $pt;
+		$c->taxonomies = $tx ?: $c->taxonomies;
+		$c->langs = $langs ?: $c->langs;
+		if ($def !== '' && isset($c->langs[$def])) {
+			$c->default = $def;
 		}
 		return $this->res(true, 0, $n, $notes);
 	}
@@ -314,6 +318,7 @@ class ALBA_Wpml {
 		$n = [__('assigned', 'alba') => 0, __('skipped', 'alba') => 0, __('Language missing', 'alba') => 0, __('Post missing', 'alba') => 0, __('outdated', 'alba') => 0];
 		$upd = $this->needs_update_ids(wp_list_pluck($rows, 'translation_id'));
 		$last = $cursor;
+		$done = [];
 		foreach ($rows as $r) {
 			$last = (int) $r['translation_id'];
 			$id = (int) $r['element_id'];
@@ -334,18 +339,26 @@ class ALBA_Wpml {
 			if (!$this->dry) {
 				update_post_meta($id, '_alba_lang', $lang);
 				update_post_meta($id, '_alba_group', 'wpml-' . (int) $r['trid']);
+				$done[$id] = true;
 			}
 			if (in_array((int) $r['translation_id'], $upd, true)) {
 				$n[__('outdated', 'alba')]++;
 			}
 		}
 		if (!$this->dry) {
-			// Mark translations as "up to date", unless WPML considered them in need of an update
+			// Mark translations assigned in this run as "up to date", unless WPML considered them in need of an update.
+			// Skipped posts are left alone: a repeated import must not hide changes made since.
 			$c->flush();
 			foreach ($rows as $r) {
 				$id = (int) $r['element_id'];
 				$lang = sanitize_key((string) $r['language_code']);
-				if ($lang && $lang !== $c->default && isset($c->langs[$lang]) && get_post($id) && get_post_meta($id, '_alba_group', true) === 'wpml-' . (int) $r['trid'] && !in_array((int) $r['translation_id'], $upd, true) && $c->editor) {
+				if (empty($done[$id]) || $lang === $c->default) {
+					continue;
+				}
+				if (in_array((int) $r['translation_id'], $upd, true)) {
+					// Never equals a real comparison value, so the translation counts as outdated until it is saved again
+					update_post_meta($id, '_alba_src_sig', 'wpml-needs-update');
+				} elseif ($c->editor) {
 					$c->editor->mark_synced($id);
 				}
 			}

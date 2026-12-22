@@ -33,6 +33,7 @@ class ALBA_Core {
 	public $orig_uri = '';
 	private $cache = [];
 	private $busy = false;
+	private $parsing = false;
 
 	public static function instance() {
 		if (!self::$inst) {
@@ -81,6 +82,84 @@ class ALBA_Core {
 		add_filter('option_page_on_front', [$this, 'filter_front_option']);
 		add_filter('option_page_for_posts', [$this, 'filter_front_option']);
 		add_filter('wp_unique_post_slug', [$this, 'filter_unique_slug'], 10, 6);
+		if (!is_admin()) {
+			add_filter('do_parse_request', [$this, 'parse_start'], PHP_INT_MAX);
+			add_filter('request', [$this, 'parse_end'], 0);
+			add_filter('request', [$this, 'filter_request_lang'], 20);
+		}
+	}
+
+	/**
+	 * WordPress strips the path of home_url() from the request. The language prefix is already gone at this point;
+	 * with a prefixed home_url() "/en/energy/" would become "ergy". So home_url() stays unfiltered while the request is parsed.
+	 */
+	public function parse_start($do) {
+		$this->parsing = (bool) $do;
+		return $do;
+	}
+
+	public function parse_end($qv) {
+		$this->parsing = false;
+		return $qv;
+	}
+
+	/**
+	 * Pages (and hierarchical types) may have the same path in several languages. WordPress looks them up by path only
+	 * and would find the page of another language; choose the one in the current language.
+	 */
+	public function filter_request_lang($qv) {
+		if (!is_array($qv) || !empty($qv['page_id']) || !empty($qv['p'])) {
+			return $qv;
+		}
+		if (!empty($qv['pagename']) && is_string($qv['pagename'])) {
+			$type = 'page';
+			$path = $qv['pagename'];
+		} elseif (!empty($qv['post_type']) && is_string($qv['post_type']) && !empty($qv['name']) && is_string($qv['name']) && is_post_type_hierarchical($qv['post_type'])) {
+			$type = $qv['post_type'];
+			$path = $qv['name'];
+		} else {
+			return $qv;
+		}
+		if (!$this->is_translatable($type)) {
+			return $qv;
+		}
+		$path = trim($path, '/');
+		$found = get_page_by_path($path, OBJECT, $type);
+		if (!$found || $this->post_lang($found->ID) === $this->lang) {
+			return $qv;
+		}
+		$ids = get_posts([
+			'post_type'        => $type,
+			'name'             => $found->post_name,
+			'post_status'      => ['publish', 'private'],
+			'posts_per_page'   => 50,
+			'fields'           => 'ids',
+			'orderby'          => 'ID',
+			'order'            => 'ASC',
+			'no_found_rows'    => true,
+			'suppress_filters' => true,
+			'alba_skip'         => 1,
+			'meta_query'       => [$this->lang_meta_query($this->lang)],
+		]);
+		$want = get_page_uri($found);
+		foreach ($ids as $id) {
+			if (get_page_uri($id) !== $want) {
+				continue;
+			}
+			if ($type === 'page') {
+				unset($qv['pagename']);
+				$qv['page_id'] = (int) $id;
+			} else {
+				$o = get_post_type_object($type);
+				unset($qv['name']);
+				if ($o && $o->query_var) {
+					unset($qv[$o->query_var]);
+				}
+				$qv['p'] = (int) $id;
+			}
+			break;
+		}
+		return $qv;
 	}
 
 	private function load_settings() {
@@ -200,7 +279,7 @@ class ALBA_Core {
 	}
 
 	public function filter_home_url($url, $path = '') {
-		if ((is_admin() && !$this->forcing) || $this->lang === $this->default) {
+		if ($this->parsing || (is_admin() && !$this->forcing) || $this->lang === $this->default) {
 			return $url;
 		}
 		$p = ltrim((string) $path, '/');

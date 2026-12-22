@@ -4,7 +4,7 @@ Tags: multilingual, translation, language switcher, hreflang, xliff
 Requires at least: 5.9
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.12.3
+Stable tag: 0.12.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://github.com/sponsors/madsbott
@@ -80,6 +80,13 @@ You decide under "Languages > Settings > Uninstall": remove data (with or withou
 
 == Changelog ==
 
+= 0.12.4 =
+* Fixed: addresses that begin with the letters of the language code (e.g. /en/energy/) returned "page not found"
+* Fixed: pages with the same slug in several languages (e.g. /team/ and /en/team/) returned "page not found" in one of them
+* WPML import: the dry run now also counts languages that are not yet set up in Alba
+* WPML import: "translation needs update" from WPML is now really kept as outdated
+* WPML import: a repeated import no longer hides changes made to originals since the first import
+
 = 0.12.3 =
 * With a static front page, hreflang and the sitemap list the home page only in languages in which that page is translated
 
@@ -142,6 +149,9 @@ You decide under "Languages > Settings > Uninstall": remove data (with or withou
 * "Translator" role
 
 == Upgrade Notice ==
+
+= 0.12.4 =
+Fixes "page not found" errors on translated pages and three problems in the WPML import. Recommended before importing from WPML.
 
 = 0.12.3 =
 Fixes hreflang and sitemap entries of the home page for languages without a translated front page.
