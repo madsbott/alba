@@ -129,7 +129,7 @@ class ALBA_Terms {
 		$c = $this->core;
 		$src = get_term($term_id);
 		if (!$src || is_wp_error($src) || !in_array($src->taxonomy, $c->taxonomies, true) || !isset($c->langs[$lang])) {
-			return new WP_Error('alba', __('This term cannot be translated.', 'alba'));
+			return new WP_Error('alba', __('This term cannot be translated.', 'alba-multilingual'));
 		}
 		$existing = $this->translation($term_id, $lang);
 		if ($existing) {
@@ -356,7 +356,7 @@ class ALBA_Terms {
 	}
 
 	public function col_head($cols) {
-		$cols['alba'] = __('Languages', 'alba');
+		$cols['alba'] = __('Languages', 'alba-multilingual');
 		return $cols;
 	}
 
@@ -374,7 +374,7 @@ class ALBA_Terms {
 			if (isset($tr[$code])) {
 				$html .= '<a class="alba-pill alba-has" href="' . esc_url(get_edit_term_link($tr[$code], $t->taxonomy)) . '" title="' . esc_attr($l['name']) . '">' . esc_html(strtoupper($code)) . '</a>';
 			} else {
-				$html .= '<a class="alba-pill alba-add" href="' . esc_url($this->new_url($term_id, $code, false)) . '" title="' . esc_attr(__('Create translation: ', 'alba') . $l['name']) . '">+ ' . esc_html(strtoupper($code)) . '</a>';
+				$html .= '<a class="alba-pill alba-add" href="' . esc_url($this->new_url($term_id, $code, false)) . '" title="' . esc_attr(__('Create translation: ', 'alba-multilingual') . $l['name']) . '">+ ' . esc_html(strtoupper($code)) . '</a>';
 			}
 		}
 		return $html;
@@ -390,8 +390,8 @@ class ALBA_Terms {
 
 	public function field_add($taxonomy) {
 		wp_nonce_field('alba_term_new', 'alba_term_nonce');
-		echo '<div class="form-field"><label for="alba_term_lang">' . esc_html__('Language', 'alba') . '</label>' . $this->lang_select($this->core->default) . '<p>'  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- lang_select() returns escaped markup.
- . esc_html__('Language of this term. You create translations after saving.', 'alba') . '</p></div>';
+		echo '<div class="form-field"><label for="alba_term_lang">' . esc_html__('Language', 'alba-multilingual') . '</label>' . $this->lang_select($this->core->default) . '<p>'  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- lang_select() returns escaped markup.
+ . esc_html__('Language of this term. You create translations after saving.', 'alba-multilingual') . '</p></div>';
 	}
 
 	public function field_edit($term, $taxonomy) {
@@ -400,8 +400,8 @@ class ALBA_Terms {
 		$cur = $this->lang($term->term_id);
 		$tr = $this->translations($term->term_id);
 
-		echo '<tr class="form-field"><th scope="row"><label for="alba_term_lang">' . esc_html__('Language', 'alba') . '</label></th><td>' . $this->lang_select($cur) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- lang_select() returns escaped markup.
-		echo '<tr class="form-field"><th scope="row">' . esc_html__('Translations', 'alba') . '</th><td>';
+		echo '<tr class="form-field"><th scope="row"><label for="alba_term_lang">' . esc_html__('Language', 'alba-multilingual') . '</label></th><td>' . $this->lang_select($cur) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- lang_select() returns escaped markup.
+		echo '<tr class="form-field"><th scope="row">' . esc_html__('Translations', 'alba-multilingual') . '</th><td>';
 		foreach ($c->langs as $code => $l) {
 			if ($code === $cur) {
 				continue;
@@ -411,7 +411,7 @@ class ALBA_Terms {
 				$t = get_term($tr[$code]);
 				echo '<a href="' . esc_url(get_edit_term_link($tr[$code], $taxonomy)) . '">' . esc_html($t && !is_wp_error($t) ? $t->name : '#' . $tr[$code]) . '</a>';
 			} else {
-				echo '<a class="button button-small" href="' . esc_url($this->new_url($term->term_id, $code, false)) . '">' . esc_html__('+ Create translation', 'alba') . '</a>';
+				echo '<a class="button button-small" href="' . esc_url($this->new_url($term->term_id, $code, false)) . '">' . esc_html__('+ Create translation', 'alba-multilingual') . '</a>';
 			}
 			echo '</p>';
 		}
@@ -451,11 +451,11 @@ class ALBA_Terms {
 
 		$t = $id ? get_term($id) : null;
 		if (!$t || is_wp_error($t) || !in_array($t->taxonomy, $this->core->taxonomies, true) || !isset($this->core->langs[$lang])) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		$tax = get_taxonomy($t->taxonomy);
 		if (!$tax || !current_user_can($tax->cap->edit_terms)) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		@set_time_limit(120);
 		$r = $this->duplicate($id, $lang, $auto);

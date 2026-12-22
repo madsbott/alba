@@ -1,10 +1,10 @@
-=== Alba ===
+=== Alba Multilingual ===
 Contributors: madsbott
 Tags: multilingual, translation, language switcher, hreflang, xliff
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.12.6
+Stable tag: 0.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://github.com/sponsors/madsbott
@@ -35,7 +35,7 @@ The interface is in English and ships with a German translation. Other languages
 
 The "Automatic translation suggestions" feature is **off by default** (setting "Off") and only sends texts that you explicitly select for translation in the translation editor or the bulk actions. Depending on the setting, the text is sent to:
 
-* **MyMemory** (api.mymemory.translated.net), operated by Translated S.r.l. — [Privacy policy](https://mymemory.translated.net/doc/privacy.php)
+* **MyMemory** (api.mymemory.translated.net), operated by Translated S.r.l. — [Terms of service](https://mymemory.translated.net/terms-and-conditions), [Privacy policy](https://mymemory.translated.net/doc/privacy.php)
 * **a LibreTranslate server** whose address you enter yourself (your own server or a provider of your choice)
 
 The text to be translated and the language pair are transmitted. Please check before use that this is compatible with your data protection obligations (GDPR), especially for personal data.
@@ -48,6 +48,10 @@ The GitHub variant can additionally ask GitHub (api.github.com) for updates if y
 2. Under "Languages", add your languages and set the default language.
 3. Open Settings > Permalinks and click "Save" once.
 4. Under "Languages", choose the post types and taxonomies to translate.
+
+= Moving from the GitHub version =
+
+Install and activate this version. The GitHub copy (folder "alba") is deactivated automatically. Settings and translations are kept. Afterwards you can delete the GitHub copy; keep this version active while you do so, otherwise the data is deleted as well.
 
 = Moving from "Mads Multilang" =
 
@@ -79,6 +83,13 @@ Contact Form 7, WPForms, Gravity Forms and Fluent Forms. So far only Contact For
 You decide under "Languages > Settings > Uninstall": remove data (with or without confirmation) or keep it. Your translation posts remain as normal content.
 
 == Changelog ==
+
+= 0.13.0 =
+* New name: Alba Multilingual (text domain "alba-multilingual"). Settings, translations and template functions are unchanged
+* Fixed: the buttons "Add language" and "Remove" in the settings did not work
+* Only one copy of Alba runs at a time; activating another copy deactivates the first one, and deleting the inactive copy keeps the data
+* Admin styles and scripts are loaded with the WordPress functions for it
+* Preparations for the WordPress.org plugin directory (Plugin Check)
 
 = 0.12.6 =
 * "Create as separate post" is switched off: translations are created in the side-by-side editor. Existing separate posts, linking and the WPML import keep working. Developers can switch it back on with the filter "alba_allow_separate_posts"
@@ -155,6 +166,9 @@ You decide under "Languages > Settings > Uninstall": remove data (with or withou
 * "Translator" role
 
 == Upgrade Notice ==
+
+= 0.13.0 =
+Fixes the "Add language" button in the settings. The plugin is now called Alba Multilingual.
 
 = 0.12.6 =
 New translations are created in the side-by-side editor only. Existing separate posts are kept.

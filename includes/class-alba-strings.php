@@ -182,7 +182,7 @@ class ALBA_Strings {
 	 * ------------------------------------------------------------- */
 
 	public function menu() {
-		add_submenu_page('alba', __('Strings', 'alba'), __('Strings', 'alba'), 'manage_options', 'alba-strings', [$this, 'page']);
+		add_submenu_page('alba', __('Strings', 'alba-multilingual'), __('Strings', 'alba-multilingual'), 'manage_options', 'alba-strings', [$this, 'page']);
 	}
 
 	public function register() {
@@ -192,7 +192,7 @@ class ALBA_Strings {
 
 	public function seed(array &$all) {
 		$dirty = false;
-		foreach (['blogname' => __('Site title', 'alba'), 'blogdescription' => __('Tagline', 'alba')] as $name => $label) {
+		foreach (['blogname' => __('Site title', 'alba-multilingual'), 'blogdescription' => __('Tagline', 'alba-multilingual')] as $name => $label) {
 			$id = $this->id('Site', '', $name);
 			$text = (string) get_option($name);
 			if (!isset($all[$id])) {
@@ -252,10 +252,10 @@ class ALBA_Strings {
 		$slice = array_slice($rows, ($paged - 1) * self::PER_PAGE, self::PER_PAGE, true);
 		?>
 		<div class="wrap">
-			<h1><?php echo esc_html__('Translate strings', 'alba'); ?></h1>
+			<h1><?php echo esc_html__('Translate strings', 'alba-multilingual'); ?></h1>
 			<?php settings_errors(); $this->scan_notice(); ?>
 			<?php if (!empty($_GET['alba_saved'])) : ?>
-				<div class="notice notice-success is-dismissible"><p><?php echo esc_html__('Saved.', 'alba'); ?></p></div>
+				<div class="notice notice-success is-dismissible"><p><?php echo esc_html__('Saved.', 'alba-multilingual'); ?></p></div>
 			<?php endif; ?>
 
 			<?php $this->scan_panel(); ?>
@@ -263,19 +263,19 @@ class ALBA_Strings {
 			<form method="get" style="margin:12px 0">
 				<input type="hidden" name="page" value="alba-strings">
 				<select name="alba_domain">
-					<option value=""><?php echo esc_html__('All domains', 'alba'); ?></option>
+					<option value=""><?php echo esc_html__('All domains', 'alba-multilingual'); ?></option>
 					<?php foreach (array_keys($domains) as $d) : ?>
 						<option value="<?php echo esc_attr($d); ?>" <?php selected($dom, $d); ?>><?php echo esc_html($d); ?></option>
 					<?php endforeach; ?>
 				</select>
-				<input type="search" name="alba_s" value="<?php echo esc_attr($q); ?>" placeholder="<?php echo esc_attr__('Search …', 'alba'); ?>">
-				<label><input type="checkbox" name="alba_open" value="1" <?php checked($open); ?>> <?php echo esc_html__('untranslated only', 'alba'); ?></label>
-				<button class="button"><?php echo esc_html__('Filter', 'alba'); ?></button>
-				<span style="margin-left:12px"><?php echo (int) $total; ?> <?php echo esc_html__('Entries', 'alba'); ?></span>
+				<input type="search" name="alba_s" value="<?php echo esc_attr($q); ?>" placeholder="<?php echo esc_attr__('Search …', 'alba-multilingual'); ?>">
+				<label><input type="checkbox" name="alba_open" value="1" <?php checked($open); ?>> <?php echo esc_html__('untranslated only', 'alba-multilingual'); ?></label>
+				<button class="button"><?php echo esc_html__('Filter', 'alba-multilingual'); ?></button>
+				<span style="margin-left:12px"><?php echo (int) $total; ?> <?php echo esc_html__('Entries', 'alba-multilingual'); ?></span>
 			</form>
 
 			<?php if (!$slice) : ?>
-				<p><?php echo esc_html__('No texts yet. Choose your theme under "Find texts of your theme and plugins" above and click "Save and scan now".', 'alba'); ?></p>
+				<p><?php echo esc_html__('No texts yet. Choose your theme under "Find texts of your theme and plugins" above and click "Save and scan now".', 'alba-multilingual'); ?></p>
 			<?php else : ?>
 			<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
 				<input type="hidden" name="action" value="alba_save_strings">
@@ -283,8 +283,8 @@ class ALBA_Strings {
 				<table class="widefat striped">
 					<thead>
 						<tr>
-							<th style="width:110px"><?php echo esc_html__('Domain', 'alba'); ?></th>
-							<th style="width:25%"><?php echo esc_html__('Original', 'alba'); ?></th>
+							<th style="width:110px"><?php echo esc_html__('Domain', 'alba-multilingual'); ?></th>
+							<th style="width:25%"><?php echo esc_html__('Original', 'alba-multilingual'); ?></th>
 							<?php foreach ($c->langs as $code => $l) : ?>
 								<th><?php echo esc_html($l['name']); ?></th>
 							<?php endforeach; ?>
@@ -307,7 +307,7 @@ class ALBA_Strings {
 					<?php endforeach; ?>
 					</tbody>
 				</table>
-				<p><?php submit_button(__('Save translations', 'alba'), 'primary', 'submit', false); ?></p>
+				<p><?php submit_button(__('Save translations', 'alba-multilingual'), 'primary', 'submit', false); ?></p>
 			</form>
 			<div class="tablenav"><div class="tablenav-pages">
 				<?php
@@ -324,14 +324,14 @@ class ALBA_Strings {
 
 
 			<hr>
-			<h2><?php echo esc_html__('Clean up', 'alba'); ?></h2>
-			<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" onsubmit="return confirm('<?php echo esc_js(__('Delete all entries without a translation?', 'alba')); ?>');">
+			<h2><?php echo esc_html__('Clean up', 'alba-multilingual'); ?></h2>
+			<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" onsubmit="return confirm('<?php echo esc_js(__('Delete all entries without a translation?', 'alba-multilingual')); ?>');">
 				<input type="hidden" name="action" value="alba_clear_strings">
 				<?php wp_nonce_field('alba_str_clear'); ?>
-				<?php submit_button(__('Delete untranslated entries', 'alba'), 'delete', 'submit', false); ?>
+				<?php submit_button(__('Delete untranslated entries', 'alba-multilingual'), 'delete', 'submit', false); ?>
 			</form>
 
-			<h2><?php echo esc_html__('Usage in the theme', 'alba'); ?></h2>
+			<h2><?php echo esc_html__('Usage in the theme', 'alba-multilingual'); ?></h2>
 			<pre style="background:#fff;padding:12px;border:1px solid #c3c4c7;max-width:760px">&lt;?php echo alba__('Jetzt anfragen', 'Theme'); ?&gt;
 &lt;?php alba_e('Willkommen', 'Theme', 'hero-title'); ?&gt;   // fixed name as key
 [alba_string domain="Theme" name="footer-claim"]Wir freuen uns auf Sie[/alba_string]</pre>
@@ -350,7 +350,7 @@ class ALBA_Strings {
 		$td = (string) $t->get('TextDomain');
 		$out[$td !== '' ? $td : $t->get_stylesheet()] = sprintf(
 			/* translators: %s: theme name */
-			__('Active theme: %s', 'alba'),
+			__('Active theme: %s', 'alba-multilingual'),
 			$t->get('Name')
 		);
 		if ($t->parent()) {
@@ -358,11 +358,11 @@ class ALBA_Strings {
 			$pd = (string) $p->get('TextDomain');
 			$out[$pd !== '' ? $pd : $p->get_stylesheet()] = sprintf(
 				/* translators: %s: theme name */
-				__('Parent theme: %s', 'alba'),
+				__('Parent theme: %s', 'alba-multilingual'),
 				$p->get('Name')
 			);
 		}
-		$out['default'] = __('WordPress core (many texts, e.g. "Search", "Read more")', 'alba');
+		$out['default'] = __('WordPress core (many texts, e.g. "Search", "Read more")', 'alba-multilingual');
 		if (!function_exists('get_plugins')) {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
@@ -375,11 +375,11 @@ class ALBA_Strings {
 			if ($d === '') {
 				$d = dirname($file) === '.' ? basename($file, '.php') : dirname($file);
 			}
-			if ($d === 'alba' || isset($out[$d])) {
+			if ($d === 'alba' || $d === 'alba-multilingual' || isset($out[$d])) {
 				continue;
 			}
 			/* translators: %s: plugin name */
-			$out[$d] = sprintf(__('Plugin: %s', 'alba'), $data['Name']);
+			$out[$d] = sprintf(__('Plugin: %s', 'alba-multilingual'), $data['Name']);
 		}
 		return $out;
 	}
@@ -390,26 +390,26 @@ class ALBA_Strings {
 		$extra = array_diff($saved, array_keys($detected));
 		?>
 		<div class="card" style="max-width:none;margin:12px 0;padding:12px 16px">
-			<h2 style="margin-top:0"><?php echo esc_html__('Find texts of your theme and plugins', 'alba'); ?></h2>
+			<h2 style="margin-top:0"><?php echo esc_html__('Find texts of your theme and plugins', 'alba-multilingual'); ?></h2>
 			<ol style="margin:0 0 8px 18px">
-				<li><?php echo esc_html__('Choose where the texts come from (usually your theme).', 'alba'); ?></li>
-				<li><?php echo esc_html__('Click "Save and scan now". Alba visits your site in the default language and collects the texts.', 'alba'); ?></li>
-				<li><?php echo esc_html__('Translate the texts in the table below and save.', 'alba'); ?></li>
+				<li><?php echo esc_html__('Choose where the texts come from (usually your theme).', 'alba-multilingual'); ?></li>
+				<li><?php echo esc_html__('Click "Save and scan now". Alba visits your site in the default language and collects the texts.', 'alba-multilingual'); ?></li>
+				<li><?php echo esc_html__('Translate the texts in the table below and save.', 'alba-multilingual'); ?></li>
 			</ol>
 			<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
 				<input type="hidden" name="action" value="alba_scan">
 				<?php wp_nonce_field('alba_scan'); ?>
-				<p style="margin:8px 0 4px"><strong><?php echo esc_html__('Collect texts from these sources', 'alba'); ?></strong></p>
+				<p style="margin:8px 0 4px"><strong><?php echo esc_html__('Collect texts from these sources', 'alba-multilingual'); ?></strong></p>
 				<?php foreach ($detected as $d => $label) : ?>
 					<label style="display:block;margin:2px 0"><input type="checkbox" name="alba_dom[]" value="<?php echo esc_attr($d); ?>" <?php checked(in_array($d, $saved, true)); ?>> <?php echo esc_html($label); ?> <code><?php echo esc_html($d); ?></code></label>
 				<?php endforeach; ?>
-				<p style="margin:8px 0 4px"><label><?php echo esc_html__('Other text domains (comma-separated)', 'alba'); ?><br><input type="text" class="regular-text" name="alba_dom_extra" value="<?php echo esc_attr(implode(', ', $extra)); ?>"></label></p>
+				<p style="margin:8px 0 4px"><label><?php echo esc_html__('Other text domains (comma-separated)', 'alba-multilingual'); ?><br><input type="text" class="regular-text" name="alba_dom_extra" value="<?php echo esc_attr(implode(', ', $extra)); ?>"></label></p>
 				<p>
-					<button type="submit" class="button button-primary" name="alba_do" value="scan"><?php echo esc_html__('Save and scan now', 'alba'); ?></button>
-					<button type="submit" class="button" name="alba_do" value="save"><?php echo esc_html__('Only save the selection', 'alba'); ?></button>
+					<button type="submit" class="button button-primary" name="alba_do" value="scan"><?php echo esc_html__('Save and scan now', 'alba-multilingual'); ?></button>
+					<button type="submit" class="button" name="alba_do" value="save"><?php echo esc_html__('Only save the selection', 'alba-multilingual'); ?></button>
 				</p>
-				<p class="description"><?php echo esc_html__('Texts are collected whenever a page is built, so also while visitors browse. Pages delivered from a cache (e.g. LiteSpeed) collect nothing; "Scan now" asks for your pages without the cache.', 'alba'); ?></p>
-				<p class="description"><?php echo esc_html__('Cannot find a text? Use "Look for a specific text" below: Alba tells you where the text comes from and how to translate it.', 'alba'); ?></p>
+				<p class="description"><?php echo esc_html__('Texts are collected whenever a page is built, so also while visitors browse. Pages delivered from a cache (e.g. LiteSpeed) collect nothing; "Scan now" asks for your pages without the cache.', 'alba-multilingual'); ?></p>
+				<p class="description"><?php echo esc_html__('Cannot find a text? Use "Look for a specific text" below: Alba tells you where the text comes from and how to translate it.', 'alba-multilingual'); ?></p>
 			</form>
 			<?php $this->find_box(); ?>
 		</div>
@@ -451,11 +451,11 @@ class ALBA_Strings {
 		$needle = isset($_GET['alba_find']) ? trim(sanitize_text_field(wp_unslash($_GET['alba_find']))) : '';
 		?>
 		<hr>
-		<h3><?php echo esc_html__('Look for a specific text', 'alba'); ?></h3>
+		<h3><?php echo esc_html__('Look for a specific text', 'alba-multilingual'); ?></h3>
 		<form method="get" action="<?php echo esc_url(admin_url('admin.php')); ?>">
 			<input type="hidden" name="page" value="alba-strings">
-			<input type="text" class="regular-text" name="alba_find" value="<?php echo esc_attr($needle); ?>" placeholder="<?php echo esc_attr__('Text exactly as it appears on the site', 'alba'); ?>">
-			<button type="submit" class="button"><?php echo esc_html__('Where does this text come from?', 'alba'); ?></button>
+			<input type="text" class="regular-text" name="alba_find" value="<?php echo esc_attr($needle); ?>" placeholder="<?php echo esc_attr__('Text exactly as it appears on the site', 'alba-multilingual'); ?>">
+			<button type="submit" class="button"><?php echo esc_html__('Where does this text come from?', 'alba-multilingual'); ?></button>
 		</form>
 		<?php
 		if (mb_strlen($needle) >= 3) {
@@ -481,7 +481,7 @@ class ALBA_Strings {
 		echo '<div style="margin-top:8px">';
 		if ($hits) {
 			$any = true;
-			echo '<p><strong>' . esc_html__('Already in the table below:', 'alba') . '</strong></p><ul style="list-style:disc;margin-left:20px">';
+			echo '<p><strong>' . esc_html__('Already in the table below:', 'alba-multilingual') . '</strong></p><ul style="list-style:disc;margin-left:20px">';
 			foreach (array_slice($hits, 0, 8) as $h) {
 				echo '<li>' . esc_html($h) . '</li>';
 			}
@@ -492,24 +492,24 @@ class ALBA_Strings {
 		$files = $this->scan_theme_files($needle);
 		if ($files) {
 			$any = true;
-			echo '<p><strong>' . esc_html__('Found in theme files:', 'alba') . '</strong></p><ul style="list-style:disc;margin-left:20px">';
+			echo '<p><strong>' . esc_html__('Found in theme files:', 'alba-multilingual') . '</strong></p><ul style="list-style:disc;margin-left:20px">';
 			foreach ($files as $h) {
 				echo '<li><code>' . esc_html($h['file'] . ':' . $h['line']) . '</code> – ';
 				if ($h['domain'] !== '') {
 					/* translators: %s: text domain */
-					echo esc_html(sprintf(__('translatable text of the text domain "%s"', 'alba'), $h['domain']));
+					echo esc_html(sprintf(__('translatable text of the text domain "%s"', 'alba-multilingual'), $h['domain']));
 					if (!in_array($h['domain'], $sel, true)) {
-						echo ' <strong>' . esc_html__('– select this source above and scan again.', 'alba') . '</strong>';
+						echo ' <strong>' . esc_html__('– select this source above and scan again.', 'alba-multilingual') . '</strong>';
 					}
 					if ($h['msgid'] !== '') {
 						echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" style="display:inline;margin-left:8px">';
 						echo '<input type="hidden" name="action" value="alba_text_add">';
 						wp_nonce_field('alba_text_add');
 						echo '<input type="hidden" name="domain" value="' . esc_attr($h['domain']) . '"><input type="hidden" name="text" value="' . esc_attr($h['msgid']) . '">';
-						echo '<button type="submit" class="button button-small">' . esc_html__('Add to the table', 'alba') . '</button></form>';
+						echo '<button type="submit" class="button button-small">' . esc_html__('Add to the table', 'alba-multilingual') . '</button></form>';
 					}
 				} else {
-					echo esc_html__('written directly in the code (not translatable by text domain)', 'alba');
+					echo esc_html__('written directly in the code (not translatable by text domain)', 'alba-multilingual');
 				}
 				echo '</li>';
 			}
@@ -532,8 +532,8 @@ class ALBA_Strings {
 		}
 		if ($opt_hits) {
 			$any = true;
-			echo '<p><strong>' . esc_html__('Found in site or theme settings:', 'alba') . '</strong></p>';
-			echo '<p class="description">' . esc_html__('These texts are typed into a settings screen and are not translatable theme texts. Alba can translate such a text for you: click "Translate this text", then translate it in the table below.', 'alba') . '</p>';
+			echo '<p><strong>' . esc_html__('Found in site or theme settings:', 'alba-multilingual') . '</strong></p>';
+			echo '<p class="description">' . esc_html__('These texts are typed into a settings screen and are not translatable theme texts. Alba can translate such a text for you: click "Translate this text", then translate it in the table below.', 'alba-multilingual') . '</p>';
 			echo '<table class="widefat striped" style="max-width:900px"><tbody>';
 			foreach (array_slice($opt_hits, 0, 10) as $h) {
 				echo '<tr><td><code>' . esc_html($h['option'] . ($h['path'] ? ' → ' . $h['path'] : '')) . '</code></td><td>' . esc_html(mb_substr($h['value'], 0, 120)) . '</td><td>';
@@ -542,7 +542,7 @@ class ALBA_Strings {
 					echo '<input type="hidden" name="action" value="alba_opt_add">';
 					wp_nonce_field('alba_opt_add');
 					echo '<input type="hidden" name="option" value="' . esc_attr($h['option']) . '"><input type="hidden" name="text" value="' . esc_attr($h['value']) . '">';
-					echo '<button type="submit" class="button button-small">' . esc_html__('Translate this text', 'alba') . '</button></form>';
+					echo '<button type="submit" class="button button-small">' . esc_html__('Translate this text', 'alba-multilingual') . '</button></form>';
 				}
 				echo '</td></tr>';
 			}
@@ -550,7 +550,7 @@ class ALBA_Strings {
 		}
 
 		if (!$any) {
-			echo '<p>' . esc_html__('Not found in the collected texts, the theme files or the settings. The text may come from a plugin, from page content (translate that page in the translation editor) or from an element of your page builder.', 'alba') . '</p>';
+			echo '<p>' . esc_html__('Not found in the collected texts, the theme files or the settings. The text may come from a plugin, from page content (translate that page in the translation editor) or from an element of your page builder.', 'alba-multilingual') . '</p>';
 		}
 		echo '</div>';
 	}
@@ -622,7 +622,7 @@ class ALBA_Strings {
 	public function text_add() {
 		check_admin_referer('alba_text_add');
 		if (!current_user_can('manage_options')) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		$domain = isset($_POST['domain']) ? sanitize_text_field(wp_unslash($_POST['domain'])) : '';
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The text is a message id and must stay exactly as found in the code.
@@ -648,7 +648,7 @@ class ALBA_Strings {
 	public function opt_add() {
 		check_admin_referer('alba_opt_add');
 		if (!current_user_can('manage_options')) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		$opt = isset($_POST['option']) ? sanitize_text_field(wp_unslash($_POST['option'])) : '';
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The text is a stored option value and must stay exactly as found.
@@ -682,7 +682,7 @@ class ALBA_Strings {
 	public function scan_action() {
 		check_admin_referer('alba_scan');
 		if (!current_user_can('manage_options')) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		$dom = isset($_POST['alba_dom']) ? array_map('sanitize_text_field', (array) wp_unslash($_POST['alba_dom'])) : [];
 		$extra = isset($_POST['alba_dom_extra']) ? explode(',', sanitize_text_field(wp_unslash($_POST['alba_dom_extra']))) : [];
@@ -727,26 +727,26 @@ class ALBA_Strings {
 	private function scan_notice() {
 		$m = isset($_GET['alba_scanmsg']) ? sanitize_key(wp_unslash($_GET['alba_scanmsg'])) : '';
 		if ($m === 'txt') {
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Done. The text now appears in the table below. Translate it there.', 'alba') . '</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Done. The text now appears in the table below. Translate it there.', 'alba-multilingual') . '</p></div>';
 		} elseif ($m === 'opt') {
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Done. The text now appears in the table below with the domain "Theme settings". Translate it there.', 'alba') . '</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Done. The text now appears in the table below with the domain "Theme settings". Translate it there.', 'alba-multilingual') . '</p></div>';
 		} elseif ($m === 'none') {
-			echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html__('Please select at least one source first.', 'alba') . '</p></div>';
+			echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html__('Please select at least one source first.', 'alba-multilingual') . '</p></div>';
 		} elseif ($m === 'done') {
 			$new = isset($_GET['alba_new']) ? absint($_GET['alba_new']) : 0;
 			$pages = isset($_GET['alba_pages']) ? absint($_GET['alba_pages']) : 0;
 			$fail = isset($_GET['alba_fail']) ? absint($_GET['alba_fail']) : 0;
 			/* translators: 1: number of new texts, 2: number of visited pages */
-			$txt = sprintf(__('Scan finished: %1$d new texts found on %2$d pages.', 'alba'), $new, $pages);
+			$txt = sprintf(__('Scan finished: %1$d new texts found on %2$d pages.', 'alba-multilingual'), $new, $pages);
 			echo '<div class="notice notice-' . ($fail >= $pages ? 'error' : 'success') . ' is-dismissible"><p>' . esc_html($txt);
 			if ($fail) {
 				/* translators: %d: number of pages that could not be reached */
-				echo ' ' . esc_html(sprintf(__('%d pages could not be reached. Your host may block requests to its own site. In that case open your site in the default language once while logged out.', 'alba'), $fail));
+				echo ' ' . esc_html(sprintf(__('%d pages could not be reached. Your host may block requests to its own site. In that case open your site in the default language once while logged out.', 'alba-multilingual'), $fail));
 			} elseif (!$new) {
-				echo ' ' . esc_html__('Nothing new: either everything was found already, or the texts do not come from the selected sources.', 'alba');
+				echo ' ' . esc_html__('Nothing new: either everything was found already, or the texts do not come from the selected sources.', 'alba-multilingual');
 			}
 			if (!empty($_GET['alba_full'])) {
-				echo ' ' . esc_html__('The list of collected texts is full. Use "Delete untranslated entries" at the bottom and scan again with fewer sources (for example without "WordPress core").', 'alba');
+				echo ' ' . esc_html__('The list of collected texts is full. Use "Delete untranslated entries" at the bottom and scan again with fewer sources (for example without "WordPress core").', 'alba-multilingual');
 			}
 			echo '</p></div>';
 		}
@@ -755,7 +755,7 @@ class ALBA_Strings {
 	public function save() {
 		check_admin_referer('alba_str_save');
 		if (!current_user_can('manage_options')) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		$all = get_option(self::OPT, []);
 		if (!is_array($all)) {
@@ -790,7 +790,7 @@ class ALBA_Strings {
 	public function clear() {
 		check_admin_referer('alba_str_clear');
 		if (!current_user_can('manage_options')) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		$all = get_option(self::OPT, []);
 		if (is_array($all)) {

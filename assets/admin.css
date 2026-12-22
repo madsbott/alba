@@ -1,0 +1,82 @@
+/* Alba: admin styles (list columns, settings, glossary, translation editor, XLIFF) */
+
+/* list columns */
+.column-alba{width:130px}.alba-pill{display:inline-block;padding:0 6px;margin:0 3px 3px 0;border-radius:3px;font-size:11px;line-height:18px;text-decoration:none;border:1px solid #c3c4c7;background:#f6f7f7}.alba-has{background:#d7f0dd;border-color:#68b17a}.alba-draft{background:#fcf0c8;border-color:#dba617}.alba-old{background:#fde8d4;border-color:#d63638;color:#8a2424}.alba-pill .dashicons{font-size:13px;width:13px;height:13px;line-height:18px;vertical-align:top}.alba-add{color:#787c82}
+
+/* admin */
+.alba-wrap{max-width:960px}
+.alba-wrap .alba-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 18px;padding:6px;background:#fff;border:1px solid #dcdcde;border-radius:8px}
+.alba-wrap .alba-tabs a{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:6px;color:#3c434a;text-decoration:none;font-weight:500}
+.alba-wrap .alba-tabs a:hover{background:#f0f6fc;color:#2271b1}
+.alba-wrap .alba-tabs a.is-active{background:#2271b1;color:#fff}
+.alba-wrap .alba-tabs .dashicons{font-size:18px;width:18px;height:18px}
+.alba-wrap .alba-card{display:none;background:#fff;border:1px solid #dcdcde;border-radius:8px;margin:0 0 18px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden}
+.alba-wrap .alba-card.is-active{display:block}
+.alba-wrap .alba-card-h{display:flex;gap:14px;align-items:flex-start;padding:16px 22px;background:#f6f7f7;border-bottom:1px solid #dcdcde}
+.alba-wrap .alba-card-h>.dashicons{font-size:22px;width:22px;height:22px;margin-top:2px;color:#2271b1}
+.alba-wrap .alba-card-h h2{margin:0 0 2px;padding:0;font-size:16px;line-height:1.4}
+.alba-wrap .alba-card-h p{margin:0;color:#646970}
+.alba-wrap .alba-card-b{padding:6px 22px 18px}
+.alba-wrap .alba-card-b>p{color:#50575e}
+.alba-wrap .alba-fields{margin:0 -22px}
+.alba-wrap .alba-field{display:grid;grid-template-columns:220px 1fr;gap:8px 24px;padding:16px 22px;border-top:1px solid #f0f0f1}
+.alba-wrap .alba-field:first-child{border-top:0}
+.alba-wrap .alba-label{font-weight:600;color:#1d2327;padding-top:4px}
+.alba-wrap .alba-ctl select,.alba-wrap .alba-ctl input[type=text],.alba-wrap .alba-ctl input[type=url]{max-width:100%}
+.alba-wrap .alba-ctl select{min-width:260px}
+.alba-wrap .alba-hint{margin:8px 0 0;color:#646970;font-size:13px;line-height:1.55;max-width:640px}
+.alba-wrap .alba-langs{margin-top:14px;border-radius:6px;overflow:hidden}
+.alba-wrap .alba-langs th{font-weight:600}
+.alba-wrap .alba-checks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.alba-wrap .alba-check{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #dcdcde;border-radius:999px;background:#fff;cursor:pointer}
+.alba-wrap .alba-check:hover{border-color:#2271b1}
+.alba-wrap .alba-check:has(input:checked){background:#f0f6fc;border-color:#2271b1;color:#0a4b78}
+.alba-wrap .alba-save{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 22px;margin-top:6px;background:rgba(255,255,255,.96);border:1px solid #dcdcde;border-radius:8px;box-shadow:0 -2px 8px rgba(0,0,0,.06)}
+.alba-wrap .alba-save .submit{margin:0;padding:0}
+.alba-wrap .alba-save span{color:#646970}
+@media (max-width:782px){.alba-wrap .alba-field{grid-template-columns:1fr}.alba-wrap .alba-ctl select{min-width:0;width:100%}}
+
+/* glossary */
+.alba-gl{max-width:960px}
+.alba-gl .alba-card{background:#fff;border:1px solid #dcdcde;border-radius:8px;margin:16px 0;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.alba-gl .alba-card-h{padding:16px 22px;background:#f6f7f7;border-bottom:1px solid #dcdcde}
+.alba-gl .alba-card-h h2{margin:0 0 2px;padding:0;font-size:16px}
+.alba-gl .alba-card-h p{margin:0;color:#646970}
+.alba-gl .alba-card-b{padding:16px 22px}
+.alba-gl .alba-gl-row{display:grid;grid-template-columns:1fr 200px auto;gap:10px 14px;align-items:start;padding:14px;border:1px solid #dcdcde;border-radius:6px;margin-bottom:10px;background:#fcfcfc}
+.alba-gl .alba-gl-row input[type=text]{width:100%}
+.alba-gl .alba-gl-tr{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px;padding-top:4px}
+.alba-gl .alba-gl-tr label{display:block;font-size:12px;color:#646970;margin-bottom:2px}
+.alba-gl .alba-gl-row.is-keep .alba-gl-tr{display:none}
+.alba-gl .alba-gl-opts{grid-column:1/-1;font-size:13px;color:#50575e}
+.alba-gl .alba-save{margin-top:14px;display:flex;gap:12px;align-items:center}
+.alba-gl table.alba-stat{border-collapse:collapse}
+.alba-gl table.alba-stat td,.alba-gl table.alba-stat th{padding:6px 18px 6px 0;text-align:left}
+
+/* editor */
+.alba-tr .alba-bar{position:sticky;top:32px;z-index:10;background:#fff;border:1px solid #c3c4c7;padding:10px 14px;margin:12px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.alba-tr .alba-bar .alba-grow{flex:1}
+.alba-tr .alba-heads,.alba-tr .alba-row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;max-width:1400px}
+.alba-tr .alba-heads{font-weight:600;margin-bottom:6px}
+.alba-tr .alba-row{background:#fff;border:1px solid #c3c4c7;border-left:4px solid #dba617;padding:10px 12px;margin-bottom:8px}
+.alba-tr .alba-row.alba-done{border-left-color:#68b17a}
+.alba-tr .alba-row.alba-changed{border-left-color:#d63638}
+.alba-tr .alba-badge{background:#d63638;color:#fff;border-radius:3px;padding:1px 6px;margin-left:6px;text-transform:none;letter-spacing:0}
+.alba-tr .alba-label{grid-column:1/-1;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#787c82;margin-bottom:4px}
+.alba-tr .alba-src{background:#f6f7f7;padding:8px 10px;overflow-wrap:anywhere}
+.alba-tr .alba-tgt textarea{width:100%;min-height:40px;resize:vertical;font-family:inherit;font-size:14px}
+.alba-tr .alba-copy{font-size:12px}
+.alba-tr .alba-tm,.alba-tr .alba-terms{font-size:12px;color:#50575e;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.alba-tr .alba-tm.alba-hide{display:none}
+.alba-tr .alba-mt{margin-top:6px;padding:6px 10px;border-left:3px solid #72aee6;background:#f0f6fc;font-size:12px}
+.alba-tr .alba-mt .alba-mt-t{display:block;margin:2px 0 4px;color:#1d2327;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.alba-tr .alba-mt.alba-err{border-left-color:#d63638;background:#fcf0f1}
+.alba-tr .alba-mt-get{font-size:12px;margin-left:10px}
+.alba-tr .alba-tm-l{color:#787c82}
+.alba-tr .alba-term{background:#f0f6fc;border:1px solid #72aee6;color:#0a4b78;border-radius:999px;padding:0 9px;line-height:20px}
+.alba-tr .alba-term.alba-ok{background:#edfaef;border-color:#68b17a;color:#1e4620}
+.alba-tr .alba-term.alba-miss{background:#fcf0f1;border-color:#d63638;color:#8a2424}
+@media(max-width:900px){.alba-tr .alba-heads,.alba-tr .alba-row{grid-template-columns:1fr}.alba-tr .alba-bar{top:46px}}
+
+/* xliff */
+.alba-xl-card{background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:4px 20px 16px;margin:16px 0;max-width:900px}.alba-xl-card h2{margin-top:14px}.alba-xl-card label{display:inline-block;margin:2px 14px 2px 0}

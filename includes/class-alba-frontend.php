@@ -182,20 +182,20 @@ class ALBA_Frontend {
 	public function arrow_report($items_html = '') {
 		$items_html = (string) $items_html;
 		if (strpos($items_html, 'sf-sub-indicator') !== false) {
-			return [true, __('Other menu items with a submenu already show an arrow.', 'alba')];
+			return [true, __('Other menu items with a submenu already show an arrow.', 'alba-multilingual')];
 		}
 		if ($items_html !== '' && !$this->is_salient() && preg_match('/menu-item-has-children/', $items_html)) {
-			return [false, __('Other menu items with a submenu show no arrow.', 'alba')];
+			return [false, __('Other menu items with a submenu show no arrow.', 'alba-multilingual')];
 		}
 		if ($this->is_salient()) {
 			$o = function_exists('get_nectar_theme_options') ? get_nectar_theme_options() : get_option('salient_redux', []);
 			if (is_array($o) && isset($o['header-dropdown-arrows']) && is_scalar($o['header-dropdown-arrows'])) {
 				$val = strtolower((string) $o['header-dropdown-arrows']);
 				if (in_array($val, ['', '0', 'off', 'hide', 'none', 'false', 'no', 'disabled'], true)) {
-					return [false, __('The Salient option "header-dropdown-arrows" is switched off.', 'alba')];
+					return [false, __('The Salient option "header-dropdown-arrows" is switched off.', 'alba-multilingual')];
 				}
 				/* translators: %s: value of a Salient option */
-				return [true, sprintf(__('The Salient option "header-dropdown-arrows" is not switched off (value: %s).', 'alba'), $val)];
+				return [true, sprintf(__('The Salient option "header-dropdown-arrows" is not switched off (value: %s).', 'alba-multilingual'), $val)];
 			}
 			if (is_array($o)) {
 				foreach ($o as $k => $v) {
@@ -204,7 +204,7 @@ class ALBA_Frontend {
 					}
 					if (in_array(strtolower(is_scalar($v) ? (string) $v : ''), ['1', 'on', 'true', 'yes'], true)) {
 						/* translators: %s: name of a theme option */
-						return [true, sprintf(__('Salient option "%s" is on.', 'alba'), $k)];
+						return [true, sprintf(__('Salient option "%s" is on.', 'alba-multilingual'), $k)];
 					}
 				}
 			}
@@ -217,13 +217,13 @@ class ALBA_Frontend {
 				}
 			}
 			/* translators: %s: list of Salient option names and values */
-			$msg = __('No active arrow option found in the Salient settings. Choose "Always show" if the arrow is wanted anyway. Related options found: %s', 'alba');
+			$msg = __('No active arrow option found in the Salient settings. Choose "Always show" if the arrow is wanted anyway. Related options found: %s', 'alba-multilingual');
 			return [false, sprintf($msg, $seen ? implode(', ', $seen) : '–')];
 		}
 		if (apply_filters('alba_theme_dropdown_arrow', false)) {
-			return [true, __('Enabled by the filter alba_theme_dropdown_arrow.', 'alba')];
+			return [true, __('Enabled by the filter alba_theme_dropdown_arrow.', 'alba-multilingual')];
 		}
-		return [false, __('The theme could not be asked about arrows. Choose "Always show" if the arrow is wanted.', 'alba')];
+		return [false, __('The theme could not be asked about arrows. Choose "Always show" if the arrow is wanted.', 'alba-multilingual')];
 	}
 
 	private function theme_shows_arrows($items_html) {
@@ -250,7 +250,7 @@ class ALBA_Frontend {
 			return $item === '' ? '' : '<ul class="alba-switcher alba-menu menu">' . $item . '</ul>';
 		}
 		if ($a['style'] === 'dropdown') {
-			$html = '<select class="alba-switcher alba-dropdown" aria-label="' . esc_attr__('Language', 'alba') . '" onchange="if(this.value)location.href=this.value">';
+			$html = '<select class="alba-switcher alba-dropdown" aria-label="' . esc_attr__('Language', 'alba-multilingual') . '" onchange="if(this.value)location.href=this.value">';
 			foreach ($this->links() as $l) {
 				if (($a['hide_missing'] && $l['missing']) || ($a['hide_current'] && $l['current'])) {
 					continue;
@@ -289,7 +289,10 @@ class ALBA_Frontend {
 	}
 
 	public function css() {
-		echo '<style id="alba-css">.alba-switcher:not(select){list-style:none;margin:0;padding:0;display:flex;gap:.75rem;flex-wrap:wrap}.alba-current a{font-weight:700}.alba-missing a{opacity:.6}select.alba-switcher{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:4px;padding:.25em .5em;cursor:pointer}.alba-menu{align-items:flex-start}.alba-menu li{position:relative;list-style:none}.alba-menu .sub-menu{display:none;position:absolute;left:0;top:100%;min-width:100%;z-index:9999;list-style:none;margin:0;padding:.25rem 0;background:var(--alba-sub-bg,#fff);color:var(--alba-sub-color,#1d2327);box-shadow:0 4px 16px rgba(0,0,0,.12);border-radius:4px}.alba-menu li:hover>.sub-menu,.alba-menu li:focus-within>.sub-menu{display:block}.alba-menu .sub-menu a{display:block;padding:.4rem .9rem;white-space:nowrap;color:inherit;text-decoration:none}.alba-menu .sub-menu a:hover{background:rgba(0,0,0,.06)}.alba-menu>li>a{color:inherit;text-decoration:none}.alba-arrow{display:inline-block;margin-left:.35em;vertical-align:middle;line-height:0}.alba-dd>a .sf-sub-indicator~.sf-sub-indicator{display:none}</style>' . "\n";
+		// Printed late in the head on purpose, so that it comes after the theme's styles
+		wp_register_style('alba', false, [], ALBA_VERSION);
+		wp_add_inline_style('alba', '.alba-switcher:not(select){list-style:none;margin:0;padding:0;display:flex;gap:.75rem;flex-wrap:wrap}.alba-current a{font-weight:700}.alba-missing a{opacity:.6}select.alba-switcher{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:4px;padding:.25em .5em;cursor:pointer}.alba-menu{align-items:flex-start}.alba-menu li{position:relative;list-style:none}.alba-menu .sub-menu{display:none;position:absolute;left:0;top:100%;min-width:100%;z-index:9999;list-style:none;margin:0;padding:.25rem 0;background:var(--alba-sub-bg,#fff);color:var(--alba-sub-color,#1d2327);box-shadow:0 4px 16px rgba(0,0,0,.12);border-radius:4px}.alba-menu li:hover>.sub-menu,.alba-menu li:focus-within>.sub-menu{display:block}.alba-menu .sub-menu a{display:block;padding:.4rem .9rem;white-space:nowrap;color:inherit;text-decoration:none}.alba-menu .sub-menu a:hover{background:rgba(0,0,0,.06)}.alba-menu>li>a{color:inherit;text-decoration:none}.alba-arrow{display:inline-block;margin-left:.35em;vertical-align:middle;line-height:0}.alba-dd>a .sf-sub-indicator~.sf-sub-indicator{display:none}');
+		wp_print_styles('alba');
 	}
 
 	/* ---------------------------------------------------------------

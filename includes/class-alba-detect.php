@@ -201,8 +201,9 @@ class ALBA_Detect {
 			'urls'  => (object) $this->targets(),
 			'bot'   => trim(self::BOT, '~i'),
 		];
+		ob_start();
 		?>
-<script>(function(c){try{
+(function(c){try{
 function set(l){document.cookie='<?php echo esc_js(self::COOKIE); ?>='+l+'; path=/; max-age=31536000; SameSite=Lax';}
 var m=document.cookie.match(/(?:^|; )<?php echo esc_js(self::COOKIE); ?>=([^;]*)/);
 if(m){if(m[1]!==c.cur){set(c.cur);}return;}
@@ -214,7 +215,9 @@ for(k=0;k<c.langs.length;k++){if(c.langs[k][1]&&c.langs[k][1].split('-')[0]===p)
 for(i=0;i<prefs.length&&!want;i++){t=String(prefs[i]).toLowerCase().replace('_','-');if(t){want=find(t);}}
 if(want&&want!==c.cur&&c.urls[want]){set(want);location.replace(c.urls[want]);return;}
 set(c.cur);
-}catch(e){}})(<?php echo wp_json_encode($cfg); ?>);</script>
+}catch(e){}})(<?php echo wp_json_encode($cfg); ?>);
 		<?php
+		// Must run before the page is drawn, so it is printed directly in the head
+		wp_print_inline_script_tag(trim(ob_get_clean()));
 	}
 }

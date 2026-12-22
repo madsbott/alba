@@ -481,13 +481,13 @@ class ALBA_Forms {
 		$det = $this->detected();
 		?>
 		<section class="alba-card" data-tab="areas">
-			<header class="alba-card-h"><span class="dashicons dashicons-feedback"></span><div><h2><?php echo esc_html__('Forms', 'alba'); ?></h2><p>Contact Form 7, WPForms, Gravity Forms, Fluent Forms.</p></div></header>
+			<header class="alba-card-h"><span class="dashicons dashicons-feedback"></span><div><h2><?php echo esc_html__('Forms', 'alba-multilingual'); ?></h2><p>Contact Form 7, WPForms, Gravity Forms, Fluent Forms.</p></div></header>
 			<div class="alba-card-b">
 				<div class="alba-fields">
-					<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Translation', 'alba'); ?></div><div class="alba-ctl">
-						<label><input type="checkbox" name="alba_forms" value="1" <?php checked($this->enabled()); ?>> <?php echo esc_html__('Translate form texts per language', 'alba'); ?></label>
-						<p class="alba-hint"><?php echo esc_html__('Labels, placeholders, select fields, buttons, error messages, confirmation and email texts (subject and content). Detected:', 'alba'); ?> <strong><?php echo $det ? esc_html(implode(', ', $det)) : esc_html__('no supported form plugin', 'alba'); ?></strong>.</p>
-						<p class="alba-hint"><?php echo esc_html__('How it works: open the page with the form once in the default language, then all texts appear in', 'alba'); ?> <a href="<?php echo esc_url(admin_url('admin.php?page=alba-strings')); ?>"><?php echo esc_html__('Strings', 'alba'); ?></a> <?php echo esc_html__('under the domain "', 'alba'); ?><?php echo esc_html(self::DOMAIN); ?><?php echo esc_html__('". Enter the translations there. Emails to you stay in the language in which the form was filled in.', 'alba'); ?></p>
+					<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Translation', 'alba-multilingual'); ?></div><div class="alba-ctl">
+						<label><input type="checkbox" name="alba_forms" value="1" <?php checked($this->enabled()); ?>> <?php echo esc_html__('Translate form texts per language', 'alba-multilingual'); ?></label>
+						<p class="alba-hint"><?php echo esc_html__('Labels, placeholders, select fields, buttons, error messages, confirmation and email texts (subject and content). Detected:', 'alba-multilingual'); ?> <strong><?php echo $det ? esc_html(implode(', ', $det)) : esc_html__('no supported form plugin', 'alba-multilingual'); ?></strong>.</p>
+						<p class="alba-hint"><?php echo esc_html__('How it works: open the page with the form once in the default language, then all texts appear in', 'alba-multilingual'); ?> <a href="<?php echo esc_url(admin_url('admin.php?page=alba-strings')); ?>"><?php echo esc_html__('Strings', 'alba-multilingual'); ?></a> <?php echo esc_html__('under the domain "', 'alba-multilingual'); ?><?php echo esc_html(self::DOMAIN); ?><?php echo esc_html__('". Enter the translations there. Emails to you stay in the language in which the form was filled in.', 'alba-multilingual'); ?></p>
 					</div></div>
 				</div>
 			</div>

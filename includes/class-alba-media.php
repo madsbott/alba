@@ -112,7 +112,7 @@ class ALBA_Media {
 			'nonce'  => wp_create_nonce('alba_mt'),
 			'from'   => $this->core->default,
 			'mt'     => ALBA_MT::enabled(),
-			'choose' => __('Choose image', 'alba'),
+			'choose' => __('Choose image', 'alba-multilingual'),
 		]);
 	}
 
@@ -126,7 +126,7 @@ class ALBA_Media {
 			'desc'    => (string) $post->post_content,
 		];
 		$is_img = strpos((string) $post->post_mime_type, 'image/') === 0;
-		$rows = ['alt' => __('Alt text', 'alba'), 'title' => __('Title', 'alba'), 'caption' => __('Caption', 'alba'), 'desc' => __('Description', 'alba')];
+		$rows = ['alt' => __('Alt text', 'alba-multilingual'), 'title' => __('Title', 'alba-multilingual'), 'caption' => __('Caption', 'alba-multilingual'), 'desc' => __('Description', 'alba-multilingual')];
 		$h = '<div class="alba-media" data-lang="' . esc_attr($lang) . '" style="display:grid;gap:6px;max-width:560px">';
 		foreach ($rows as $k => $label) {
 			if ($k === 'alt' && !$is_img) {
@@ -143,14 +143,14 @@ class ALBA_Media {
 		}
 		if ($is_img) {
 			$thumb = $v['file'] ? wp_get_attachment_image((int) $v['file'], [60, 60]) : '';
-			$h .= '<div class="alba-media-file"><span style="display:block;font-size:12px;color:#646970">' . esc_html__('Different image for this language (optional)', 'alba') . '</span>'
+			$h .= '<div class="alba-media-file"><span style="display:block;font-size:12px;color:#646970">' . esc_html__('Different image for this language (optional)', 'alba-multilingual') . '</span>'
 				. '<span class="alba-media-thumb">' . $thumb . '</span> '
 				. '<input type="hidden" data-k="file" name="' . esc_attr($name('file')) . '" value="' . (int) $v['file'] . '"> '
-				. '<button type="button" class="button alba-media-pick">' . esc_html__('Choose image', 'alba') . '</button> '
+				. '<button type="button" class="button alba-media-pick">' . esc_html__('Choose image', 'alba-multilingual') . '</button> '
 				. '<button type="button" class="button-link alba-media-clear"' . ($v['file'] ? '' : ' style="display:none"') . '>entfernen</button></div>';
 		}
 		if (ALBA_MT::enabled()) {
-			$h .= '<div><button type="button" class="button alba-media-mt">' . esc_html__('Translate texts from the original', 'alba') . '</button> <span class="alba-media-msg description"></span></div>';
+			$h .= '<div><button type="button" class="button alba-media-mt">' . esc_html__('Translate texts from the original', 'alba-multilingual') . '</button> <span class="alba-media-msg description"></span></div>';
 		}
 		return $h . '</div>';
 	}
@@ -166,7 +166,7 @@ class ALBA_Media {
 				'html'  => $this->fields_html($post, $code, function ($k) use ($post, $code) {
 					return 'attachments[' . (int) $post->ID . '][alba_' . $code . '_' . $k . ']';
 				}),
-				'helps' => __('Alba: text and image for this language', 'alba'),
+				'helps' => __('Alba: text and image for this language', 'alba-multilingual'),
 			];
 		}
 		return $fields;
@@ -197,7 +197,7 @@ class ALBA_Media {
 		if (!$this->langs()) {
 			return;
 		}
-		add_meta_box('alba-media', __('Languages (Alba)', 'alba'), [$this, 'box'], 'attachment', 'normal', 'default');
+		add_meta_box('alba-media', __('Languages (Alba)', 'alba-multilingual'), [$this, 'box'], 'attachment', 'normal', 'default');
 	}
 
 	public function box($post) {
@@ -210,7 +210,7 @@ class ALBA_Media {
 			});
 			$first = false;
 		}
-		echo '<p class="description">' . esc_html__('Empty fields show the text of the original on the frontend. A different image replaces the file wherever the media item is output via WordPress functions (featured image, image block, theme, WPBakery).', 'alba') . '</p>';
+		echo '<p class="description">' . esc_html__('Empty fields show the text of the original on the frontend. A different image replaces the file wherever the media item is output via WordPress functions (featured image, image block, theme, WPBakery).', 'alba-multilingual') . '</p>';
 	}
 
 	public function box_save($id) {
@@ -228,7 +228,7 @@ class ALBA_Media {
 
 	public function column($cols) {
 		if ($this->langs()) {
-			$cols['alba_media'] = __('Languages', 'alba');
+			$cols['alba_media'] = __('Languages', 'alba-multilingual');
 		}
 		return $cols;
 	}

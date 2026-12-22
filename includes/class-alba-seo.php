@@ -408,7 +408,7 @@ class ALBA_Seo {
 
 	public function rebuild() {
 		if (!current_user_can('manage_options')) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		check_admin_referer('alba_sitemap_rebuild');
 		$this->bump();
@@ -422,26 +422,26 @@ class ALBA_Seo {
 		$on = $this->enabled();
 		?>
 		<section class="alba-card" data-tab="seo">
-			<header class="alba-card-h"><span class="dashicons dashicons-chart-area"></span><div><h2><?php echo esc_html__('Sitemap & language references', 'alba'); ?></h2><p><?php echo esc_html__('XML sitemap per language, hreflang, og:locale, canonical.', 'alba'); ?></p></div></header>
+			<header class="alba-card-h"><span class="dashicons dashicons-chart-area"></span><div><h2><?php echo esc_html__('Sitemap & language references', 'alba-multilingual'); ?></h2><p><?php echo esc_html__('XML sitemap per language, hreflang, og:locale, canonical.', 'alba-multilingual'); ?></p></div></header>
 			<div class="alba-card-b">
-				<?php if (!empty($_GET['alba_sm'])) : ?><div class="notice notice-success inline"><p><?php echo esc_html__('The sitemap is rebuilt on the next request.', 'alba'); ?></p></div><?php endif; ?>
+				<?php if (!empty($_GET['alba_sm'])) : ?><div class="notice notice-success inline"><p><?php echo esc_html__('The sitemap is rebuilt on the next request.', 'alba-multilingual'); ?></p></div><?php endif; ?>
 				<div class="alba-fields">
-					<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Sitemap', 'alba'); ?></div><div class="alba-ctl">
-						<label><input type="checkbox" name="alba_sitemap" value="1" <?php checked($on); ?>> <?php echo esc_html__('Provide a sitemap for all languages', 'alba'); ?></label>
-						<?php if ($on) : ?><p class="alba-hint"><a href="<?php echo esc_url($this->index_url()); ?>" target="_blank" rel="noopener"><?php echo esc_html($this->index_url()); ?></a> · <?php echo count($this->files()); ?> <?php echo esc_html__('files. Each entry lists all language versions (hreflang, x-default).', 'alba'); ?></p><?php endif; ?>
-						<p class="alba-hint"><?php echo esc_html__('The entry in', 'alba'); ?> <code>robots.txt</code> <?php echo esc_html__('is made automatically', 'alba'); ?><?php echo $seo ? esc_html(sprintf(/* translators: %s: name of the SEO plugin */ esc_html__(' and the files are added to the sitemap index of %s', 'alba'), $seo)) : ''; ?><?php echo esc_html__('. Pages with "noindex" (Yoast, Rank Math) and password-protected content are not included.', 'alba'); ?><?php echo $seo ? esc_html__(' The sitemap of ', 'alba') . esc_html($seo) . esc_html__(' remains and also contains the default language and separate translation posts; duplicate URLs do no harm.', 'alba') : ''; ?></p>
+					<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Sitemap', 'alba-multilingual'); ?></div><div class="alba-ctl">
+						<label><input type="checkbox" name="alba_sitemap" value="1" <?php checked($on); ?>> <?php echo esc_html__('Provide a sitemap for all languages', 'alba-multilingual'); ?></label>
+						<?php if ($on) : ?><p class="alba-hint"><a href="<?php echo esc_url($this->index_url()); ?>" target="_blank" rel="noopener"><?php echo esc_html($this->index_url()); ?></a> · <?php echo count($this->files()); ?> <?php echo esc_html__('files. Each entry lists all language versions (hreflang, x-default).', 'alba-multilingual'); ?></p><?php endif; ?>
+						<p class="alba-hint"><?php echo esc_html__('The entry in', 'alba-multilingual'); ?> <code>robots.txt</code> <?php echo esc_html__('is made automatically', 'alba-multilingual'); ?><?php echo $seo ? esc_html(sprintf(/* translators: %s: name of the SEO plugin */ esc_html__(' and the files are added to the sitemap index of %s', 'alba-multilingual'), $seo)) : ''; ?><?php echo esc_html__('. Pages with "noindex" (Yoast, Rank Math) and password-protected content are not included.', 'alba-multilingual'); ?><?php echo $seo ? esc_html__(' The sitemap of ', 'alba-multilingual') . esc_html($seo) . esc_html__(' remains and also contains the default language and separate translation posts; duplicate URLs do no harm.', 'alba-multilingual') : ''; ?></p>
 					</div></div>
 					<div class="alba-field"><div class="alba-label">og:locale</div><div class="alba-ctl">
-						<label><input type="checkbox" name="alba_ogloc" value="1" <?php checked(get_option(self::OPT_OG, '1'), '1'); ?>> <?php echo esc_html__('Set language for social media previews (', 'alba'); ?><code>og:locale</code>)</label>
-						<p class="alba-hint"><?php echo $seo ? esc_html(sprintf(/* translators: %s: name of the SEO plugin */ esc_html__('Passed to %s.', 'alba'), $seo)) : esc_html__('Without an SEO plugin, Alba outputs the meta tag itself.', 'alba'); ?> <?php echo esc_html__('Canonical URLs without a language prefix are corrected automatically in other languages.', 'alba'); ?></p>
+						<label><input type="checkbox" name="alba_ogloc" value="1" <?php checked(get_option(self::OPT_OG, '1'), '1'); ?>> <?php echo esc_html__('Set language for social media previews (', 'alba-multilingual'); ?><code>og:locale</code>)</label>
+						<p class="alba-hint"><?php echo $seo ? esc_html(sprintf(/* translators: %s: name of the SEO plugin */ esc_html__('Passed to %s.', 'alba-multilingual'), $seo)) : esc_html__('Without an SEO plugin, Alba outputs the meta tag itself.', 'alba-multilingual'); ?> <?php echo esc_html__('Canonical URLs without a language prefix are corrected automatically in other languages.', 'alba-multilingual'); ?></p>
 					</div></div>
-					<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Check', 'alba'); ?></div><div class="alba-ctl">
+					<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Check', 'alba-multilingual'); ?></div><div class="alba-ctl">
 						<ul class="alba-hint" style="list-style:disc;margin-left:18px">
-							<li><?php echo get_option('blog_public') ? esc_html__('Search engines are allowed.', 'alba') : '<strong>' . esc_html__('Warning:', 'alba') . '</strong> ' . esc_html__('"Discourage search engines from indexing this site" is active (Settings > Reading).', 'alba'); ?></li>
-							<li><?php echo file_exists(ABSPATH . 'robots.txt') ? '<strong>' . esc_html__('Warning:', 'alba') . '</strong> ' . esc_html__('There is a real robots.txt in the root directory; WordPress cannot add the sitemap entry there. Please add the line', 'alba') . ' <code>Sitemap: ' . esc_html($this->index_url()) . '</code> ' . esc_html__('yourself.', 'alba') : esc_html__('robots.txt is generated by WordPress and contains the sitemap.', 'alba'); ?></li>
-							<li><?php echo get_option('permalink_structure') ? esc_html__('Permalinks are active.', 'alba') : '<strong>' . esc_html__('Note:', 'alba') . '</strong> ' . esc_html__('Without pretty permalinks, the language URLs use', 'alba') . ' <code>?lang=</code>.'; ?></li>
+							<li><?php echo get_option('blog_public') ? esc_html__('Search engines are allowed.', 'alba-multilingual') : '<strong>' . esc_html__('Warning:', 'alba-multilingual') . '</strong> ' . esc_html__('"Discourage search engines from indexing this site" is active (Settings > Reading).', 'alba-multilingual'); ?></li>
+							<li><?php echo file_exists(ABSPATH . 'robots.txt') ? '<strong>' . esc_html__('Warning:', 'alba-multilingual') . '</strong> ' . esc_html__('There is a real robots.txt in the root directory; WordPress cannot add the sitemap entry there. Please add the line', 'alba-multilingual') . ' <code>Sitemap: ' . esc_html($this->index_url()) . '</code> ' . esc_html__('yourself.', 'alba-multilingual') : esc_html__('robots.txt is generated by WordPress and contains the sitemap.', 'alba-multilingual'); ?></li>
+							<li><?php echo get_option('permalink_structure') ? esc_html__('Permalinks are active.', 'alba-multilingual') : '<strong>' . esc_html__('Note:', 'alba-multilingual') . '</strong> ' . esc_html__('Without pretty permalinks, the language URLs use', 'alba-multilingual') . ' <code>?lang=</code>.'; ?></li>
 						</ul>
-						<a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=alba_sitemap_rebuild'), 'alba_sitemap_rebuild')); ?>"><?php echo esc_html__('Rebuild sitemap', 'alba'); ?></a>
+						<a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=alba_sitemap_rebuild'), 'alba_sitemap_rebuild')); ?>"><?php echo esc_html__('Rebuild sitemap', 'alba-multilingual'); ?></a>
 					</div></div>
 				</div>
 			</div>

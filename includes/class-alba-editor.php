@@ -835,7 +835,7 @@ class ALBA_Editor {
 	/** Write changes compared to the previous state to the log */
 	private function log_save($post, $lang, $old, $data, $segs, $kinds, $was_on, $is_on, $existed) {
 		$changes = [];
-		$fields = ['title' => __('Title', 'alba'), 'excerpt' => __('Excerpt', 'alba'), 'slug' => __('URL slug', 'alba'), 'seo_title' => __('SEO title', 'alba'), 'seo_desc' => __('SEO description', 'alba')];
+		$fields = ['title' => __('Title', 'alba-multilingual'), 'excerpt' => __('Excerpt', 'alba-multilingual'), 'slug' => __('URL slug', 'alba-multilingual'), 'seo_title' => __('SEO title', 'alba-multilingual'), 'seo_desc' => __('SEO description', 'alba-multilingual')];
 		$f_names = [];
 		foreach ($fields as $k => $label) {
 			if ((string) $old[$k] !== (string) $data[$k]) {
@@ -871,25 +871,25 @@ class ALBA_Editor {
 		}
 		$parts = [];
 		if ($new_n) {
-			$parts[] = $new_n . ($new_n === 1 ? __(' text newly translated', 'alba') : __(' texts newly translated', 'alba'));
+			$parts[] = $new_n . ($new_n === 1 ? __(' text newly translated', 'alba-multilingual') : __(' texts newly translated', 'alba-multilingual'));
 		}
 		if ($edit_n) {
-			$parts[] = $edit_n . ($edit_n === 1 ? __(' text changed', 'alba') : __(' texts changed', 'alba'));
+			$parts[] = $edit_n . ($edit_n === 1 ? __(' text changed', 'alba-multilingual') : __(' texts changed', 'alba-multilingual'));
 		}
 		if ($clear_n) {
-			$parts[] = $clear_n . ($clear_n === 1 ? __(' text cleared', 'alba') : __(' texts cleared', 'alba'));
+			$parts[] = $clear_n . ($clear_n === 1 ? __(' text cleared', 'alba-multilingual') : __(' texts cleared', 'alba-multilingual'));
 		}
 		if ($f_names) {
 			$parts[] = implode(', ', $f_names);
 		}
 		if (!$existed) {
-			array_unshift($parts, __('Translation started', 'alba'));
+			array_unshift($parts, __('Translation started', 'alba-multilingual'));
 		}
 		if ($was_on !== $is_on) {
-			$parts[] = $is_on ? __('published on the frontend', 'alba') : __('hidden on the frontend', 'alba');
+			$parts[] = $is_on ? __('published on the frontend', 'alba-multilingual') : __('hidden on the frontend', 'alba-multilingual');
 		}
 		if (!$parts) {
-			$parts[] = __('saved without text changes (confirmed)', 'alba');
+			$parts[] = __('saved without text changes (confirmed)', 'alba-multilingual');
 		}
 		$this->core->log->add($post->ID, $lang, 'save', implode(' · ', $parts), ['changes' => $changes, 'removed' => $removed, 'on' => $is_on]);
 	}
@@ -929,7 +929,7 @@ class ALBA_Editor {
 	 */
 	public function import_store($post, $lang, array $fields, array $seg, $overwrite, $file = '', $label = '') {
 		if ($label === '') {
-			$label = __('XLIFF import', 'alba');
+			$label = __('XLIFF import', 'alba-multilingual');
 		}
 		$c = $this->core;
 		$id = (int) $post->ID;
@@ -954,7 +954,7 @@ class ALBA_Editor {
 		];
 		$data = $old;
 		$changes = [];
-		$names = ['title' => __('Title', 'alba'), 'excerpt' => __('Excerpt', 'alba'), 'slug' => __('URL slug', 'alba'), 'seo_title' => __('SEO title', 'alba'), 'seo_desc' => __('SEO description', 'alba')];
+		$names = ['title' => __('Title', 'alba-multilingual'), 'excerpt' => __('Excerpt', 'alba-multilingual'), 'slug' => __('URL slug', 'alba-multilingual'), 'seo_title' => __('SEO title', 'alba-multilingual'), 'seo_desc' => __('SEO description', 'alba-multilingual')];
 		$touched_fields = [];
 		$touched_hash = [];
 
@@ -1062,10 +1062,10 @@ class ALBA_Editor {
 			if ($c->log) {
 				$parts = [];
 				if ($res['new']) {
-					$parts[] = $res['new'] . ($res['new'] === 1 ? __(' text newly translated', 'alba') : __(' texts newly translated', 'alba'));
+					$parts[] = $res['new'] . ($res['new'] === 1 ? __(' text newly translated', 'alba-multilingual') : __(' texts newly translated', 'alba-multilingual'));
 				}
 				if ($res['chg']) {
-					$parts[] = $res['chg'] . ($res['chg'] === 1 ? __(' text changed', 'alba') : __(' texts changed', 'alba'));
+					$parts[] = $res['chg'] . ($res['chg'] === 1 ? __(' text changed', 'alba-multilingual') : __(' texts changed', 'alba-multilingual'));
 				}
 				$c->log->add($id, $lang, 'import', $label . ($file !== '' ? ' (' . $file . ')' : '') . ': ' . implode(' · ', $parts), ['changes' => $changes]);
 			}
@@ -1082,9 +1082,9 @@ class ALBA_Editor {
 
 	/** Label of a row in the editor */
 	public function kind_label($kind, $n) {
-		$map = ['attr:alt' => __('Image alt text', 'alba'), 'attr:title' => __('Title attribute', 'alba'), 'attr:aria-label' => __('ARIA label', 'alba'), 'attr:placeholder' => __('Placeholder', 'alba')];
+		$map = ['attr:alt' => __('Image alt text', 'alba-multilingual'), 'attr:title' => __('Title attribute', 'alba-multilingual'), 'attr:aria-label' => __('ARIA label', 'alba-multilingual'), 'attr:placeholder' => __('Placeholder', 'alba-multilingual')];
 		if ($kind === '' || $kind === null) {
-			return __('Section ', 'alba') . $n;
+			return __('Section ', 'alba-multilingual') . $n;
 		}
 		if (isset($map[$kind])) {
 			return $map[$kind] . ' (' . $n . ')';
@@ -1092,8 +1092,8 @@ class ALBA_Editor {
 		$p = strpos($kind, ':');
 		$name = $p === false ? $kind : substr($kind, $p + 1);
 		$type = $p === false ? '' : substr($kind, 0, $p);
-		$label = ['sc' => __('Element text', 'alba'), 'json' => __('Block field', 'alba'), 'meta' => __('Custom field', 'alba'), 'attr' => __('Attribute', 'alba')];
-		return sprintf(/* translators: 1: content type, 2: title, 3: language */ __('%1$s "%2$s" (%3$s)', 'alba'), isset($label[$type]) ? $label[$type] : __('Text', 'alba'), $name, $n);
+		$label = ['sc' => __('Element text', 'alba-multilingual'), 'json' => __('Block field', 'alba-multilingual'), 'meta' => __('Custom field', 'alba-multilingual'), 'attr' => __('Attribute', 'alba-multilingual')];
+		return sprintf(/* translators: 1: content type, 2: title, 3: language */ __('%1$s "%2$s" (%3$s)', 'alba-multilingual'), isset($label[$type]) ? $label[$type] : __('Text', 'alba-multilingual'), $name, $n);
 	}
 
 	/** Calls $fn for every text section and inserts the return value */
@@ -1192,7 +1192,7 @@ class ALBA_Editor {
 	 * ------------------------------------------------------------- */
 
 	public function menu() {
-		add_submenu_page('options.php', __('Translate', 'alba'), __('Translate', 'alba'), 'read', self::PAGE, [$this, 'page']);
+		add_submenu_page('options.php', __('Translate', 'alba-multilingual'), __('Translate', 'alba-multilingual'), 'read', self::PAGE, [$this, 'page']);
 	}
 
 	public function assets() {
@@ -1233,25 +1233,25 @@ class ALBA_Editor {
 		$mt = !$is_slug && ALBA_MT::enabled();
 		?>
 		<div class="alba-row<?php echo $changed ? ' alba-changed' : ''; ?>" data-field="<?php echo esc_attr($field); ?>"<?php echo $hash !== '' ? ' data-hash="' . esc_attr($hash) . '"' : ''; ?>>
-			<div class="alba-label"><?php echo esc_html($label); ?><?php echo !empty($x['max']) ? ' <span class="alba-cnt" data-max="' . (int) $x['max'] . '"></span>' : ''; ?><?php echo $changed ? ' <span class="alba-badge">' . esc_html__('Original changed', 'alba') . '</span>' : ''; ?></div>
+			<div class="alba-label"><?php echo esc_html($label); ?><?php echo !empty($x['max']) ? ' <span class="alba-cnt" data-max="' . (int) $x['max'] . '"></span>' : ''; ?><?php echo $changed ? ' <span class="alba-badge">' . esc_html__('Original changed', 'alba-multilingual') . '</span>' : ''; ?></div>
 			<div class="alba-src"><?php echo $src_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts. ?></div>
 			<div class="alba-tgt">
 				<textarea rows="<?php echo (int) $rows; ?>" data-src="<?php echo esc_attr($copy); ?>" data-raw="<?php echo esc_attr($src_raw); ?>"><?php echo esc_textarea($val); ?></textarea>
 				<?php if ($is_slug) : ?>
-					<button type="button" class="button-link alba-slug-gen"><?php echo esc_html__('Generate from translated title', 'alba'); ?></button>
+					<button type="button" class="button-link alba-slug-gen"><?php echo esc_html__('Generate from translated title', 'alba-multilingual'); ?></button>
 				<?php else : ?>
-					<button type="button" class="button-link alba-copy"><?php echo esc_html__('Copy original', 'alba'); ?></button>
+					<button type="button" class="button-link alba-copy"><?php echo esc_html__('Copy original', 'alba-multilingual'); ?></button>
 				<?php endif; ?>
 				<?php if ($mt) : ?>
-					<button type="button" class="button-link alba-mt-get"><?php echo esc_html__('Suggest automatically', 'alba'); ?></button>
+					<button type="button" class="button-link alba-mt-get"><?php echo esc_html__('Suggest automatically', 'alba-multilingual'); ?></button>
 				<?php endif; ?>
 				<?php if ($tm !== '') : ?>
-					<div class="alba-tm" data-tm="<?php echo esc_attr($tm); ?>"><span class="alba-tm-l"><?php echo esc_html__('From translation memory:', 'alba'); ?></span> <em><?php echo esc_html(wp_html_excerpt(wp_strip_all_tags($tm), 120, '…')); ?></em> <button type="button" class="button-link alba-tm-use"><?php echo esc_html__('Apply', 'alba'); ?></button></div>
+					<div class="alba-tm" data-tm="<?php echo esc_attr($tm); ?>"><span class="alba-tm-l"><?php echo esc_html__('From translation memory:', 'alba-multilingual'); ?></span> <em><?php echo esc_html(wp_html_excerpt(wp_strip_all_tags($tm), 120, '…')); ?></em> <button type="button" class="button-link alba-tm-use"><?php echo esc_html__('Apply', 'alba-multilingual'); ?></button></div>
 				<?php endif; ?>
 				<?php if ($terms) : ?>
-					<div class="alba-terms"><span class="alba-tm-l"><?php echo esc_html__('Glossary:', 'alba'); ?></span>
+					<div class="alba-terms"><span class="alba-tm-l"><?php echo esc_html__('Glossary:', 'alba-multilingual'); ?></span>
 						<?php foreach ($terms as $t) : ?>
-							<span class="alba-term" data-target="<?php echo esc_attr($t['target']); ?>" data-cs="<?php echo $t['cs'] ? 1 : 0; ?>"><?php echo esc_html($t['keep'] ? $t['term'] . __(' – unchanged', 'alba') : $t['term'] . ' → ' . $t['target']); ?></span>
+							<span class="alba-term" data-target="<?php echo esc_attr($t['target']); ?>" data-cs="<?php echo $t['cs'] ? 1 : 0; ?>"><?php echo esc_html($t['keep'] ? $t['term'] . __(' – unchanged', 'alba-multilingual') : $t['term'] . ' → ' . $t['target']); ?></span>
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>
@@ -1266,28 +1266,28 @@ class ALBA_Editor {
 		$lang = isset($_GET['lang']) ? sanitize_key(wp_unslash($_GET['lang'])) : '';
 		$post = $id ? get_post($id) : null;
 		if (!$post || !isset($c->langs[$lang]) || !$c->is_translatable($post->post_type) || !$c->roles->can_translate($id, $lang)) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		$from = $c->post_lang($id);
 		if ($from === $lang) {
-			wp_die(esc_html__('Source and target language are the same.', 'alba'));
+			wp_die(esc_html__('Source and target language are the same.', 'alba-multilingual'));
 		}
 
-		echo '<div class="wrap alba-tr"><h1>' . esc_html__('Translate:', 'alba') . ' ' . esc_html($post->post_title !== '' ? $post->post_title : __('(no title)', 'alba')) . '</h1>';
+		echo '<div class="wrap alba-tr"><h1>' . esc_html__('Translate:', 'alba-multilingual') . ' ' . esc_html($post->post_title !== '' ? $post->post_title : __('(no title)', 'alba-multilingual')) . '</h1>';
 
 		$real = $c->translation($id, $lang, false);
 		if ($real) {
-			echo '<div class="notice notice-info inline"><p>' . esc_html(sprintf(/* translators: %s: language name */ __('There is already a separate post for %s.', 'alba'), $c->langs[$lang]['name'])) . (current_user_can('edit_post', $real) ? ' <a href="' . esc_url(get_edit_post_link($real)) . '">' . esc_html__('Edit post', 'alba') . '</a>' : '') . '</p></div></div>';
+			echo '<div class="notice notice-info inline"><p>' . esc_html(sprintf(/* translators: %s: language name */ __('There is already a separate post for %s.', 'alba-multilingual'), $c->langs[$lang]['name'])) . (current_user_can('edit_post', $real) ? ' <a href="' . esc_url(get_edit_post_link($real)) . '">' . esc_html__('Edit post', 'alba-multilingual') . '</a>' : '') . '</p></div></div>';
 			return;
 		}
 
 		if (!empty($_GET['saved'])) {
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Translation saved.', 'alba') . '</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Translation saved.', 'alba-multilingual') . '</p></div>';
 		}
 
 		$d = $this->data($id, $lang);
 		if ($d['imp']) {
-			echo '<div class="notice notice-info inline"><p><strong>' . esc_html(sprintf(/* translators: %s: date and time */ __('By import (XLIFF or machine pre-translation) on %s.', 'alba'), wp_date('d.m.Y H:i', $d['imp']))) . '</strong> ' . esc_html__('Please check the texts and save to confirm. The import did not change publication on the frontend.', 'alba') . '</p></div>';
+			echo '<div class="notice notice-info inline"><p><strong>' . esc_html(sprintf(/* translators: %s: date and time */ __('By import (XLIFF or machine pre-translation) on %s.', 'alba-multilingual'), wp_date('d.m.Y H:i', $d['imp']))) . '</strong> ' . esc_html__('Please check the texts and save to confirm. The import did not change publication on the frontend.', 'alba-multilingual') . '</p></div>';
 		}
 		$kinds = [];
 		$segs = $this->post_segments($post, $kinds);
@@ -1313,46 +1313,21 @@ class ALBA_Editor {
 		$t_chg = $known && $d['th'] !== md5($post->post_title);
 		$e_chg = $known && trim($post->post_excerpt) !== '' && $d['eh'] !== md5($post->post_excerpt);
 		?>
-		<style>
-			.alba-tr .alba-bar{position:sticky;top:32px;z-index:10;background:#fff;border:1px solid #c3c4c7;padding:10px 14px;margin:12px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-			.alba-tr .alba-bar .alba-grow{flex:1}
-			.alba-tr .alba-heads,.alba-tr .alba-row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;max-width:1400px}
-			.alba-tr .alba-heads{font-weight:600;margin-bottom:6px}
-			.alba-tr .alba-row{background:#fff;border:1px solid #c3c4c7;border-left:4px solid #dba617;padding:10px 12px;margin-bottom:8px}
-			.alba-tr .alba-row.alba-done{border-left-color:#68b17a}
-			.alba-tr .alba-row.alba-changed{border-left-color:#d63638}
-			.alba-tr .alba-badge{background:#d63638;color:#fff;border-radius:3px;padding:1px 6px;margin-left:6px;text-transform:none;letter-spacing:0}
-			.alba-tr .alba-label{grid-column:1/-1;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#787c82;margin-bottom:4px}
-			.alba-tr .alba-src{background:#f6f7f7;padding:8px 10px;overflow-wrap:anywhere}
-			.alba-tr .alba-tgt textarea{width:100%;min-height:40px;resize:vertical;font-family:inherit;font-size:14px}
-			.alba-tr .alba-copy{font-size:12px}
-			.alba-tr .alba-tm,.alba-tr .alba-terms{font-size:12px;color:#50575e;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
-			.alba-tr .alba-tm.alba-hide{display:none}
-			.alba-tr .alba-mt{margin-top:6px;padding:6px 10px;border-left:3px solid #72aee6;background:#f0f6fc;font-size:12px}
-			.alba-tr .alba-mt .alba-mt-t{display:block;margin:2px 0 4px;color:#1d2327;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-			.alba-tr .alba-mt.alba-err{border-left-color:#d63638;background:#fcf0f1}
-			.alba-tr .alba-mt-get{font-size:12px;margin-left:10px}
-			.alba-tr .alba-tm-l{color:#787c82}
-			.alba-tr .alba-term{background:#f0f6fc;border:1px solid #72aee6;color:#0a4b78;border-radius:999px;padding:0 9px;line-height:20px}
-			.alba-tr .alba-term.alba-ok{background:#edfaef;border-color:#68b17a;color:#1e4620}
-			.alba-tr .alba-term.alba-miss{background:#fcf0f1;border-color:#d63638;color:#8a2424}
-			@media(max-width:900px){.alba-tr .alba-heads,.alba-tr .alba-row{grid-template-columns:1fr}.alba-tr .alba-bar{top:46px}}
-		</style>
 		<p>
 			<?php echo esc_html($c->langs[$from]['name'] . ' → ' . $c->langs[$lang]['name']); ?> ·
-			<?php if (current_user_can('edit_post', $id)) : ?><a href="<?php echo esc_url(get_edit_post_link($id)); ?>"><?php echo esc_html__('Edit original', 'alba'); ?></a><?php endif; ?>
-			<?php if ($c->xliff && current_user_can('edit_others_posts')) : ?>· <a href="<?php echo esc_url($c->xliff->export_url($id, $lang)); ?>"><?php echo esc_html__('Export as XLIFF', 'alba'); ?></a><?php endif; ?>
+			<?php if (current_user_can('edit_post', $id)) : ?><a href="<?php echo esc_url(get_edit_post_link($id)); ?>"><?php echo esc_html__('Edit original', 'alba-multilingual'); ?></a><?php endif; ?>
+			<?php if ($c->xliff && current_user_can('edit_others_posts')) : ?>· <a href="<?php echo esc_url($c->xliff->export_url($id, $lang)); ?>"><?php echo esc_html__('Export as XLIFF', 'alba-multilingual'); ?></a><?php endif; ?>
 			<?php if ($c->log && current_user_can('edit_others_posts') && ($last = $c->log->last($id, $lang))) : $lu = get_userdata((int) $last->user_id); ?>
-				<?php echo esc_html__('· Last saved by', 'alba'); ?> <strong><?php echo esc_html($lu ? $lu->display_name : 'unbekannt'); ?></strong> am <?php echo esc_html(wp_date('d.m.Y H:i', strtotime($last->time . ' UTC'))); ?> (<a href="<?php echo esc_url(admin_url('admin.php?page=' . ALBA_Log::PAGE . '&post=' . (int) $id . '&lang=' . rawurlencode($lang))); ?>"><?php echo esc_html__('Log', 'alba'); ?></a>)
+				<?php echo esc_html__('· Last saved by', 'alba-multilingual'); ?> <strong><?php echo esc_html($lu ? $lu->display_name : 'unbekannt'); ?></strong> am <?php echo esc_html(wp_date('d.m.Y H:i', strtotime($last->time . ' UTC'))); ?> (<a href="<?php echo esc_url(admin_url('admin.php?page=' . ALBA_Log::PAGE . '&post=' . (int) $id . '&lang=' . rawurlencode($lang))); ?>"><?php echo esc_html__('Log', 'alba-multilingual'); ?></a>)
 			<?php endif; ?>
 			<?php if ($on && $post->post_status === 'publish') : ?>
-				· <a href="<?php echo esc_url($c->with_lang($lang, function () use ($id) { return get_permalink($id); })); ?>" target="_blank" rel="noopener"><?php echo esc_html__('View translation', 'alba'); ?></a>
+				· <a href="<?php echo esc_url($c->with_lang($lang, function () use ($id) { return get_permalink($id); })); ?>" target="_blank" rel="noopener"><?php echo esc_html__('View translation', 'alba-multilingual'); ?></a>
 			<?php endif; ?>
 		</p>
 		<?php if ($is_old) : ?>
-			<div class="notice notice-warning inline"><p><strong><?php echo esc_html__('The original has been changed since the last translation.', 'alba'); ?></strong> <?php echo $known ? '' : esc_html__('This translation was saved with an older version; all sections that are still empty are marked. ', 'alba'); ?><?php echo ($known && !$seg_new && !$t_chg && !$e_chg) ? esc_html__('Texts that are already translated have been added, removed or repeated (e.g. another paragraph with identical wording). Please check the page and save to confirm. ', 'alba') : ''; ?><?php echo esc_html__('Affected fields are marked red', 'alba'); ?><?php echo $seg_new ? ' (' . (int) $seg_new . esc_html__(' new or changed sections)', 'alba') : ''; ?><?php echo esc_html__('. After saving, the translation counts as up to date again.', 'alba'); ?></p></div>
+			<div class="notice notice-warning inline"><p><strong><?php echo esc_html__('The original has been changed since the last translation.', 'alba-multilingual'); ?></strong> <?php echo $known ? '' : esc_html__('This translation was saved with an older version; all sections that are still empty are marked. ', 'alba-multilingual'); ?><?php echo ($known && !$seg_new && !$t_chg && !$e_chg) ? esc_html__('Texts that are already translated have been added, removed or repeated (e.g. another paragraph with identical wording). Please check the page and save to confirm. ', 'alba-multilingual') : ''; ?><?php echo esc_html__('Affected fields are marked red', 'alba-multilingual'); ?><?php echo $seg_new ? ' (' . (int) $seg_new . esc_html__(' new or changed sections)', 'alba-multilingual') : ''; ?><?php echo esc_html__('. After saving, the translation counts as up to date again.', 'alba-multilingual'); ?></p></div>
 		<?php endif; ?>
-		<p class="description"><?php echo esc_html__('Empty fields appear in the original on the frontend. If you edit the original text, only the changed section is open again. Images, layout and links of the block structure remain unchanged.', 'alba'); ?></p>
+		<p class="description"><?php echo esc_html__('Empty fields appear in the original on the frontend. If you edit the original text, only the changed section is open again. Images, layout and links of the block structure remain unchanged.', 'alba-multilingual'); ?></p>
 
 		<?php if ($c->workflow) { $c->workflow->box($post, $lang); } ?>
 		<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" id="alba-tr-form">
@@ -1365,30 +1340,30 @@ class ALBA_Editor {
 			<div class="alba-bar">
 				<strong id="alba-count">&nbsp;</strong>
 				<span class="alba-grow"></span>
-				<?php if (ALBA_MT::enabled()) : ?><button type="button" class="button" id="alba-mt-all"><?php echo esc_html__('Fetch suggestions for empty fields', 'alba'); ?></button><?php endif; ?>
-				<?php if ($tm_n) : ?><button type="button" class="button" id="alba-tm-all"><?php echo (int) $tm_n; ?> <?php echo esc_html__('Insert suggestions from translation memory', 'alba'); ?></button><?php endif; ?>
-				<button type="button" class="button" id="alba-fill"><?php echo esc_html__('Fill empty fields with the original', 'alba'); ?></button>
+				<?php if (ALBA_MT::enabled()) : ?><button type="button" class="button" id="alba-mt-all"><?php echo esc_html__('Fetch suggestions for empty fields', 'alba-multilingual'); ?></button><?php endif; ?>
+				<?php if ($tm_n) : ?><button type="button" class="button" id="alba-tm-all"><?php echo (int) $tm_n; ?> <?php echo esc_html__('Insert suggestions from translation memory', 'alba-multilingual'); ?></button><?php endif; ?>
+				<button type="button" class="button" id="alba-fill"><?php echo esc_html__('Fill empty fields with the original', 'alba-multilingual'); ?></button>
 				<?php $can_pub = $c->roles->can_publish($id); ?>
-				<label><input type="checkbox" id="alba-on" <?php checked($on); ?> <?php disabled(!$can_pub); ?>> <?php echo esc_html__('Show on the frontend', 'alba'); ?></label><?php if (!$can_pub) : ?> <span class="description"><?php echo esc_html__('An editor grants the approval.', 'alba'); ?></span><?php endif; ?>
-				<?php if (!$can_pub) : ?><button type="submit" name="alba_review" value="1" class="button"><?php echo esc_html__('Save & submit for review', 'alba'); ?></button><?php endif; ?>
-				<button type="submit" class="button button-primary"><?php echo esc_html__('Save', 'alba'); ?></button>
+				<label><input type="checkbox" id="alba-on" <?php checked($on); ?> <?php disabled(!$can_pub); ?>> <?php echo esc_html__('Show on the frontend', 'alba-multilingual'); ?></label><?php if (!$can_pub) : ?> <span class="description"><?php echo esc_html__('An editor grants the approval.', 'alba-multilingual'); ?></span><?php endif; ?>
+				<?php if (!$can_pub) : ?><button type="submit" name="alba_review" value="1" class="button"><?php echo esc_html__('Save & submit for review', 'alba-multilingual'); ?></button><?php endif; ?>
+				<button type="submit" class="button button-primary"><?php echo esc_html__('Save', 'alba-multilingual'); ?></button>
 			</div>
 
-			<div class="alba-heads"><div><?php echo esc_html($c->langs[$from]['name']); ?> <?php echo esc_html__('(original)', 'alba'); ?></div><div><?php echo esc_html($c->langs[$lang]['name']); ?></div></div>
+			<div class="alba-heads"><div><?php echo esc_html($c->langs[$from]['name']); ?> <?php echo esc_html__('(original)', 'alba-multilingual'); ?></div><div><?php echo esc_html($c->langs[$lang]['name']); ?></div></div>
 			<?php
-			$this->row(__('Title', 'alba'), 'title', '', esc_html($post->post_title), $post->post_title, $d['title'], 1, $t_chg, $this->gl_extra($post->post_title, '', $lang, false));
+			$this->row(__('Title', 'alba-multilingual'), 'title', '', esc_html($post->post_title), $post->post_title, $d['title'], 1, $t_chg, $this->gl_extra($post->post_title, '', $lang, false));
 			if ($post->post_name !== '' && !in_array($post->post_status, ['auto-draft'], true)) {
-				$this->row(__('URL slug (address)', 'alba'), 'slug', '', esc_html('/' . $post->post_name . '/'), $post->post_name, $d['slug'], 1, false, ['slug' => true]);
+				$this->row(__('URL slug (address)', 'alba-multilingual'), 'slug', '', esc_html('/' . $post->post_name . '/'), $post->post_name, $d['slug'], 1, false, ['slug' => true]);
 			}
 			if ($seo = $this->seo_plugin()) {
 				$ss = $this->seo_source($id);
 				$sh = $d['seo_h'];
-				$auto = '<em>' . esc_html__('(automatic, from page title and site name)', 'alba') . '</em>';
-				$this->row(__('SEO title (', 'alba') . $seo . ')', 'seo_title', '', $ss['title'] !== '' ? esc_html($ss['title']) : $auto, $ss['title'] !== '' ? $ss['title'] : $post->post_title, $d['seo_title'], 1, !empty($sh['t']) && $sh['t'] !== md5($ss['title']), $this->gl_extra($ss['title'] !== '' ? $ss['title'] : $post->post_title, '', $lang, false) + ['max' => 60]);
-				$this->row(__('SEO description (', 'alba') . $seo . ')', 'seo_desc', '', $ss['desc'] !== '' ? esc_html($ss['desc']) : '<em>' . esc_html__('(not set)', 'alba') . '</em>', $ss['desc'], $d['seo_desc'], 3, !empty($sh['d']) && $sh['d'] !== md5($ss['desc']), $this->gl_extra($ss['desc'], '', $lang, false) + ['max' => 160]);
+				$auto = '<em>' . esc_html__('(automatic, from page title and site name)', 'alba-multilingual') . '</em>';
+				$this->row(__('SEO title (', 'alba-multilingual') . $seo . ')', 'seo_title', '', $ss['title'] !== '' ? esc_html($ss['title']) : $auto, $ss['title'] !== '' ? $ss['title'] : $post->post_title, $d['seo_title'], 1, !empty($sh['t']) && $sh['t'] !== md5($ss['title']), $this->gl_extra($ss['title'] !== '' ? $ss['title'] : $post->post_title, '', $lang, false) + ['max' => 60]);
+				$this->row(__('SEO description (', 'alba-multilingual') . $seo . ')', 'seo_desc', '', $ss['desc'] !== '' ? esc_html($ss['desc']) : '<em>' . esc_html__('(not set)', 'alba-multilingual') . '</em>', $ss['desc'], $d['seo_desc'], 3, !empty($sh['d']) && $sh['d'] !== md5($ss['desc']), $this->gl_extra($ss['desc'], '', $lang, false) + ['max' => 160]);
 			}
 			if (trim($post->post_excerpt) !== '') {
-				$this->row(__('Excerpt', 'alba'), 'excerpt', '', esc_html($post->post_excerpt), $post->post_excerpt, $d['excerpt'], 2, $e_chg, $this->gl_extra($post->post_excerpt, '', $lang, false));
+				$this->row(__('Excerpt', 'alba-multilingual'), 'excerpt', '', esc_html($post->post_excerpt), $post->post_excerpt, $d['excerpt'], 2, $e_chg, $this->gl_extra($post->post_excerpt, '', $lang, false));
 			}
 			$n = 0;
 			foreach ($segs as $h => $text) {
@@ -1398,10 +1373,10 @@ class ALBA_Editor {
 				$this->row($this->kind_label(isset($kinds[$h]) ? $kinds[$h] : '', $n), 'seg', (string) $h, wp_kses_post($text), $text, $val, 2, $chg, $this->gl_extra($text, (string) $h, $lang, true));
 			}
 			if (!$segs) {
-				echo '<p>' . esc_html__('The content contains no translatable text.', 'alba') . '</p>';
+				echo '<p>' . esc_html__('The content contains no translatable text.', 'alba-multilingual') . '</p>';
 			}
 			?>
-			<p><button type="submit" class="button button-primary"><?php echo esc_html__('Save', 'alba'); ?></button></p>
+			<p><button type="submit" class="button button-primary"><?php echo esc_html__('Save', 'alba-multilingual'); ?></button></p>
 		</form>
 		</div>
 		<?php
@@ -1415,16 +1390,16 @@ class ALBA_Editor {
 
 		$post = $id ? get_post($id) : null;
 		if (!$post || !isset($c->langs[$lang]) || !$c->is_translatable($post->post_type) || !$c->roles->can_translate($id, $lang)) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		if ($c->post_lang($id) === $lang || $c->translation($id, $lang, false)) {
-			wp_die(esc_html__('There is already a separate post for this language.', 'alba'));
+			wp_die(esc_html__('There is already a separate post for this language.', 'alba-multilingual'));
 		}
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON payload; every field is sanitised when it is saved.
 		$in = json_decode(wp_unslash(isset($_POST['alba_data']) ? (string) $_POST['alba_data'] : ''), true);
 		if (!is_array($in)) {
-			wp_die(esc_html__('Invalid data.', 'alba'));
+			wp_die(esc_html__('Invalid data.', 'alba-multilingual'));
 		}
 
 		$kinds = [];

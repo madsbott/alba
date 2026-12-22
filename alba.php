@@ -1,14 +1,14 @@
 <?php
 /**
- * Plugin Name: Alba
+ * Plugin Name: Alba Multilingual
  * Plugin URI: https://www.madsbott.com
  * Description: Lightweight multilingual plugin: language URLs, translation editor, XLIFF, translator role, per-language sitemaps and WPML import.
- * Version: 0.12.6
+ * Version: 0.13.0
  * Author: Mads
  * Author URI: https://www.madsbott.com
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: alba
+ * Text Domain: alba-multilingual
  * Domain Path: /languages
  * Requires PHP: 7.4
  * Requires at least: 5.9
@@ -18,25 +18,33 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-// Migration from "Mads Multilang" (folder mads-multilang): the old version holds the same data and must not run at the same time (constant MML_VERSION).
-// If the old version is still active, Alba does not load and deactivates the old version right after activation (data is kept).
-if (defined('MML_VERSION')) {
+// Only one copy may run: the old "Mads Multilang" (constant MML_VERSION) or another copy of Alba (e.g. folder "alba" from GitHub and
+// "alba-multilingual" from wordpress.org) uses the same data. This copy then does not load; if it has just been activated,
+// the other copy is deactivated (data is kept). Functions are declared in includes/functions.php so that this file can stop here.
+if (defined('MML_VERSION') || defined('ALBA_VERSION')) {
 	add_action('activated_plugin', function ($plugin) {
-		if ($plugin === 'alba/alba.php') {
-			deactivate_plugins('mads-multilang/mads-multilang.php', true);
+		if ($plugin !== plugin_basename(__FILE__)) {
+			return;
+		}
+		$others = array_filter((array) get_option('active_plugins', []), function ($p) use ($plugin) {
+			return $p !== $plugin && in_array(basename($p), ['mads-multilang.php', 'alba.php'], true);
+		});
+		if ($others) {
+			deactivate_plugins($others, true);
 		}
 	});
 	add_action('admin_notices', function () {
-		echo '<div class="notice notice-warning"><p><strong>Alba:</strong> ' . esc_html__('The old version "Mads Multilang" is still active. Please deactivate it (do not delete it) and then activate Alba. Settings and translations are kept.', 'alba') . '</p></div>';
+		echo '<div class="notice notice-warning"><p><strong>Alba:</strong> ' . esc_html__('Another copy of Alba (or the old "Mads Multilang") is active. Please deactivate it and then activate this one. Settings and translations are kept.', 'alba-multilingual') . '</p></div>';
 	});
 	return;
 }
 
-define('ALBA_VERSION', '0.12.6');
+define('ALBA_VERSION', '0.13.0');
 define('ALBA_FILE', __FILE__);
 define('ALBA_DIR', plugin_dir_path(__FILE__));
 define('ALBA_URL', plugin_dir_url(__FILE__));
 
+require_once ALBA_DIR . 'includes/functions.php';
 require_once ALBA_DIR . 'includes/class-alba-i18n.php';
 require_once ALBA_DIR . 'includes/class-alba-migrate.php';
 require_once ALBA_DIR . 'includes/class-alba-core.php';
@@ -68,26 +76,10 @@ if (file_exists(ALBA_DIR . 'includes/class-alba-updater.php')) {
 	require_once ALBA_DIR . 'includes/class-alba-updater.php';
 }
 
-function alba() {
-	return ALBA_Core::instance();
-}
-
-// Template functions for themes
-function alba_current_lang() {
-	return alba()->lang;
-}
-
-function alba_get_translation($post_id, $lang) {
-	return alba()->translation((int) $post_id, $lang);
-}
-
-function alba_get_term_translation($term_id, $lang) {
-	return alba()->terms ? alba()->terms->translation((int) $term_id, $lang) : 0;
-}
-
-function alba_switcher($args = []) {
-	return alba()->frontend ? alba()->frontend->render($args) : '';
-}
+// Deleting another copy of Alba must not delete the data that this copy uses
+add_filter('pre_option_alba_uninstall', function ($value) {
+	return defined('WP_UNINSTALL_PLUGIN') && WP_UNINSTALL_PLUGIN !== plugin_basename(__FILE__) ? 'keep' : $value;
+});
 
 if (class_exists('ALBA_Updater')) {
 	new ALBA_Updater();

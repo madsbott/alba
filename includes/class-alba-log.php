@@ -106,7 +106,7 @@ class ALBA_Log {
 	}
 
 	public function on_created($new, $src, $lang, $auto) {
-		$this->add((int) $src, $lang, 'create', __('Created separate translation post (#', 'alba') . (int) $new . ')', ['new_id' => (int) $new]);
+		$this->add((int) $src, $lang, 'create', __('Created separate translation post (#', 'alba-multilingual') . (int) $new . ')', ['new_id' => (int) $new]);
 	}
 
 	/** Latest entry for a post and language */
@@ -121,7 +121,7 @@ class ALBA_Log {
 	 * ------------------------------------------------------------- */
 
 	public function menu() {
-		add_submenu_page(ALBA_Dashboard::SLUG, __('Languages – Log', 'alba'), __('Log', 'alba'), 'edit_others_posts', self::PAGE, [$this, 'page']);
+		add_submenu_page(ALBA_Dashboard::SLUG, __('Languages – Log', 'alba-multilingual'), __('Log', 'alba-multilingual'), 'edit_others_posts', self::PAGE, [$this, 'page']);
 	}
 
 	private function filters() {
@@ -154,7 +154,7 @@ class ALBA_Log {
 
 	private function user_name($id) {
 		$u = $id ? get_userdata((int) $id) : false;
-		return $u ? $u->display_name : ($id ? __('User #', 'alba') . (int) $id . __(' (deleted)', 'alba') : __('System', 'alba'));
+		return $u ? $u->display_name : ($id ? __('User #', 'alba-multilingual') . (int) $id . __(' (deleted)', 'alba-multilingual') : __('System', 'alba-multilingual'));
 	}
 
 	public function page() {
@@ -176,43 +176,43 @@ class ALBA_Log {
 		$qs = array_filter(['lang' => $f['lang'], 'user' => $f['user'], 'post' => $f['post']]);
 		?>
 		<div class="wrap">
-			<h1><?php echo esc_html__('Change log', 'alba'); ?></h1>
-			<?php if (!empty($_GET['cleared'])) : ?><div class="notice notice-success is-dismissible"><p><?php echo esc_html__('Log cleared.', 'alba'); ?></p></div><?php endif; ?>
-			<p class="description"><?php echo esc_html__('Who saved which translation, and when. Retention:', 'alba'); ?> <?php echo self::days() ? (int) self::days() . esc_html__(' days', 'alba') : 'unbegrenzt'; ?> <?php echo esc_html__('(Languages > Settings > Updates & System).', 'alba'); ?></p>
+			<h1><?php echo esc_html__('Change log', 'alba-multilingual'); ?></h1>
+			<?php if (!empty($_GET['cleared'])) : ?><div class="notice notice-success is-dismissible"><p><?php echo esc_html__('Log cleared.', 'alba-multilingual'); ?></p></div><?php endif; ?>
+			<p class="description"><?php echo esc_html__('Who saved which translation, and when. Retention:', 'alba-multilingual'); ?> <?php echo self::days() ? (int) self::days() . esc_html__(' days', 'alba-multilingual') : 'unbegrenzt'; ?> <?php echo esc_html__('(Languages > Settings > Updates & System).', 'alba-multilingual'); ?></p>
 
 			<form method="get" style="margin:14px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
 				<input type="hidden" name="page" value="<?php echo esc_attr(self::PAGE); ?>">
 				<select name="lang">
-					<option value=""><?php echo esc_html__('All languages', 'alba'); ?></option>
+					<option value=""><?php echo esc_html__('All languages', 'alba-multilingual'); ?></option>
 					<?php foreach ($c->langs as $code => $l) : ?><option value="<?php echo esc_attr($code); ?>" <?php selected($f['lang'], $code); ?>><?php echo esc_html($l['name']); ?></option><?php endforeach; ?>
 				</select>
 				<select name="user">
-					<option value="0"><?php echo esc_html__('All users', 'alba'); ?></option>
+					<option value="0"><?php echo esc_html__('All users', 'alba-multilingual'); ?></option>
 					<?php foreach ($users as $uid) : ?><option value="<?php echo (int) $uid; ?>" <?php selected($f['user'], (int) $uid); ?>><?php echo esc_html($this->user_name((int) $uid)); ?></option><?php endforeach; ?>
 				</select>
 				<?php if ($f['post']) : ?>
 					<input type="hidden" name="post" value="<?php echo (int) $f['post']; ?>">
-					<span><?php echo esc_html__('Only:', 'alba'); ?> <strong><?php echo esc_html(get_the_title($f['post'])); ?></strong> <a href="<?php echo esc_url(add_query_arg(array_diff_key($qs, ['post' => 1]), $base)); ?>"><?php echo esc_html__('Remove filter', 'alba'); ?></a></span>
+					<span><?php echo esc_html__('Only:', 'alba-multilingual'); ?> <strong><?php echo esc_html(get_the_title($f['post'])); ?></strong> <a href="<?php echo esc_url(add_query_arg(array_diff_key($qs, ['post' => 1]), $base)); ?>"><?php echo esc_html__('Remove filter', 'alba-multilingual'); ?></a></span>
 				<?php endif; ?>
-				<button class="button"><?php echo esc_html__('Filter', 'alba'); ?></button>
+				<button class="button"><?php echo esc_html__('Filter', 'alba-multilingual'); ?></button>
 				<span style="flex:1"></span>
-				<a class="button" href="<?php echo esc_url(wp_nonce_url(add_query_arg(array_merge($qs, ['action' => 'alba_log_csv']), admin_url('admin-post.php')), 'alba_log')); ?>"><?php echo esc_html__('Export as CSV', 'alba'); ?></a>
+				<a class="button" href="<?php echo esc_url(wp_nonce_url(add_query_arg(array_merge($qs, ['action' => 'alba_log_csv']), admin_url('admin-post.php')), 'alba_log')); ?>"><?php echo esc_html__('Export as CSV', 'alba-multilingual'); ?></a>
 				<?php if (current_user_can('manage_options')) : ?>
-					<a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=alba_log_clear'), 'alba_log')); ?>" onclick="return confirm('<?php echo esc_js(__('Really clear the entire log?', 'alba')); ?>');"><?php echo esc_html__('Clear log', 'alba'); ?></a>
+					<a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=alba_log_clear'), 'alba_log')); ?>" onclick="return confirm('<?php echo esc_js(__('Really clear the entire log?', 'alba-multilingual')); ?>');"><?php echo esc_html__('Clear log', 'alba-multilingual'); ?></a>
 				<?php endif; ?>
 			</form>
 
 			<table class="widefat striped" style="max-width:1100px">
-				<thead><tr><th style="width:150px"><?php echo esc_html__('When', 'alba'); ?></th><th style="width:140px"><?php echo esc_html__('Who', 'alba'); ?></th><th><?php echo esc_html__('Content', 'alba'); ?></th><th style="width:90px"><?php echo esc_html__('Language', 'alba'); ?></th><th><?php echo esc_html__('What', 'alba'); ?></th></tr></thead>
+				<thead><tr><th style="width:150px"><?php echo esc_html__('When', 'alba-multilingual'); ?></th><th style="width:140px"><?php echo esc_html__('Who', 'alba-multilingual'); ?></th><th><?php echo esc_html__('Content', 'alba-multilingual'); ?></th><th style="width:90px"><?php echo esc_html__('Language', 'alba-multilingual'); ?></th><th><?php echo esc_html__('What', 'alba-multilingual'); ?></th></tr></thead>
 				<tbody>
 				<?php if (!$rows) : ?>
-					<tr><td colspan="5"><?php echo esc_html__('No entries yet.', 'alba'); ?></td></tr>
+					<tr><td colspan="5"><?php echo esc_html__('No entries yet.', 'alba-multilingual'); ?></td></tr>
 				<?php endif; ?>
 				<?php foreach ($rows as $r) :
 					$d = json_decode((string) $r->details, true);
 					$d = is_array($d) ? $d : [];
 					$post = get_post((int) $r->post_id);
-					$title = $post ? ($post->post_title !== '' ? $post->post_title : __('(no title)', 'alba')) : __('(deleted #', 'alba') . (int) $r->post_id . ')';
+					$title = $post ? ($post->post_title !== '' ? $post->post_title : __('(no title)', 'alba-multilingual')) : __('(deleted #', 'alba-multilingual') . (int) $r->post_id . ')';
 					$link = ($post && $c->editor && in_array($r->action, ['save', 'import'], true)) ? $c->editor->url((int) $r->post_id, $r->lang) : ($post ? get_edit_post_link($post->ID, '') : '');
 					$ln = isset($c->langs[$r->lang]) ? $c->langs[$r->lang]['name'] : $r->lang;
 					?>
@@ -220,25 +220,25 @@ class ALBA_Log {
 						<td><?php echo $this->when($r->time); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside when(). ?></td>
 						<td><?php echo esc_html($this->user_name((int) $r->user_id)); ?></td>
 						<td><?php echo $link ? '<a href="' . esc_url($link) . '">' . esc_html($title) . '</a>' : esc_html($title); ?>
-							<div style="font-size:12px"><a href="<?php echo esc_url(add_query_arg(array_merge($qs, ['post' => (int) $r->post_id]), $base)); ?>"><?php echo esc_html__('Only this content', 'alba'); ?></a></div></td>
+							<div style="font-size:12px"><a href="<?php echo esc_url(add_query_arg(array_merge($qs, ['post' => (int) $r->post_id]), $base)); ?>"><?php echo esc_html__('Only this content', 'alba-multilingual'); ?></a></div></td>
 						<td><?php echo esc_html($ln); ?></td>
 						<td>
 							<?php echo esc_html($r->summary); ?>
 							<?php if (!empty($d['changes'])) : ?>
-								<details style="margin-top:4px"><summary style="cursor:pointer;color:#2271b1"><?php echo esc_html__('Show changes (', 'alba'); ?><?php echo (int) count($d['changes']) + (int) (isset($d['more']) ? $d['more'] : 0); ?>)</summary>
+								<details style="margin-top:4px"><summary style="cursor:pointer;color:#2271b1"><?php echo esc_html__('Show changes (', 'alba-multilingual'); ?><?php echo (int) count($d['changes']) + (int) (isset($d['more']) ? $d['more'] : 0); ?>)</summary>
 									<table style="margin-top:6px;border-collapse:collapse;width:100%">
 									<?php foreach ($d['changes'] as $ch) : ?>
 										<tr style="vertical-align:top;border-top:1px solid #f0f0f1">
 											<td style="padding:4px 8px 4px 0;white-space:nowrap;color:#50575e"><?php echo esc_html($ch['f']); ?></td>
 											<td style="padding:4px 0">
-												<?php if (!empty($ch['src'])) : ?><div style="color:#787c82"><?php echo esc_html__('Original:', 'alba'); ?> <?php echo esc_html(wp_strip_all_tags($ch['src'])); ?></div><?php endif; ?>
+												<?php if (!empty($ch['src'])) : ?><div style="color:#787c82"><?php echo esc_html__('Original:', 'alba-multilingual'); ?> <?php echo esc_html(wp_strip_all_tags($ch['src'])); ?></div><?php endif; ?>
 												<?php if (isset($ch['old']) && $ch['old'] !== '') : ?><div style="color:#8a2424"><del><?php echo esc_html(wp_strip_all_tags($ch['old'])); ?></del></div><?php endif; ?>
 												<div style="color:#1e4620"><?php echo isset($ch['new']) && $ch['new'] !== '' ? esc_html(wp_strip_all_tags($ch['new'])) : '<em>(leer)</em>'; ?></div>
 											</td>
 										</tr>
 									<?php endforeach; ?>
 									</table>
-									<?php if (!empty($d['more'])) : ?><p class="description"><?php echo esc_html__('… and', 'alba'); ?> <?php echo (int) $d['more']; ?> weitere.</p><?php endif; ?>
+									<?php if (!empty($d['more'])) : ?><p class="description"><?php echo esc_html__('… and', 'alba-multilingual'); ?> <?php echo (int) $d['more']; ?> weitere.</p><?php endif; ?>
 								</details>
 							<?php endif; ?>
 						</td>
@@ -248,7 +248,7 @@ class ALBA_Log {
 			</table>
 			<?php if ($pages > 1) : ?>
 				<p class="tablenav-pages" style="margin-top:12px">
-					<?php echo (int) $total; ?> <?php echo esc_html__('entries ·', 'alba'); ?>
+					<?php echo (int) $total; ?> <?php echo esc_html__('entries ·', 'alba-multilingual'); ?>
 
 					<?php for ($i = 1; $i <= $pages; $i++) : ?>
 						<?php if ($i === $paged) : ?><strong><?php echo (int) $i; ?></strong><?php else : ?><a href="<?php echo esc_url(add_query_arg(array_merge($qs, ['paged' => $i]), $base)); ?>"><?php echo (int) $i; ?></a><?php endif; ?>
@@ -262,7 +262,7 @@ class ALBA_Log {
 	public function csv() {
 		check_admin_referer('alba_log');
 		if (!current_user_can('edit_others_posts')) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		global $wpdb;
 		$f = $this->filters();
@@ -273,7 +273,7 @@ class ALBA_Log {
 		$out = fopen('php://output', 'w');
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- streams the CSV download to php://output.
 		fwrite($out, "\xEF\xBB\xBF");
-		fputcsv($out, [__('Time (UTC)', 'alba'), __('User', 'alba'), __('Content ID', 'alba'), __('Content', 'alba'), __('Language', 'alba'), __('Action', 'alba'), __('Summary', 'alba')], ';');
+		fputcsv($out, [__('Time (UTC)', 'alba-multilingual'), __('User', 'alba-multilingual'), __('Content ID', 'alba-multilingual'), __('Content', 'alba-multilingual'), __('Language', 'alba-multilingual'), __('Action', 'alba-multilingual'), __('Summary', 'alba-multilingual')], ';');
 		foreach ($rows as $r) {
 			$cell = function ($s) {
 				$s = (string) $s;
@@ -289,7 +289,7 @@ class ALBA_Log {
 	public function clear() {
 		check_admin_referer('alba_log');
 		if (!current_user_can('manage_options')) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		global $wpdb;
 		$wpdb->query('TRUNCATE TABLE ' . self::table());

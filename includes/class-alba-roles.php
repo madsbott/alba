@@ -41,7 +41,7 @@ class ALBA_Roles {
 	public function ensure_role() {
 		$r = get_role(self::ROLE);
 		if (!$r) {
-			add_role(self::ROLE, __('Translator', 'alba'), ['read' => true, self::CAP => true]);
+			add_role(self::ROLE, __('Translator', 'alba-multilingual'), ['read' => true, self::CAP => true]);
 		} elseif (empty($r->capabilities[self::CAP])) {
 			$r->add_cap(self::CAP);
 		}
@@ -111,9 +111,9 @@ class ALBA_Roles {
 
 	public function menu() {
 		if ($this->is_translator_only()) {
-			add_menu_page(__('Translations', 'alba'), __('Translations', 'alba'), self::CAP, self::PAGE, [$this, 'page'], 'dashicons-translation', 58);
+			add_menu_page(__('Translations', 'alba-multilingual'), __('Translations', 'alba-multilingual'), self::CAP, self::PAGE, [$this, 'page'], 'dashicons-translation', 58);
 		} elseif (current_user_can('edit_posts')) {
-			add_submenu_page(ALBA_Dashboard::SLUG, __('My translations', 'alba'), __('My translations', 'alba'), 'edit_posts', self::PAGE, [$this, 'page']);
+			add_submenu_page(ALBA_Dashboard::SLUG, __('My translations', 'alba-multilingual'), __('My translations', 'alba-multilingual'), 'edit_posts', self::PAGE, [$this, 'page']);
 		}
 	}
 
@@ -147,17 +147,17 @@ class ALBA_Roles {
 		$n = count(get_users(['role' => self::ROLE, 'fields' => 'ID']));
 		?>
 		<section class="alba-card" data-tab="lang">
-			<header class="alba-card-h"><span class="dashicons dashicons-businessperson"></span><div><h2><?php echo esc_html__('Translator', 'alba'); ?></h2><p><?php echo esc_html__('Users who may only translate.', 'alba'); ?></p></div></header>
+			<header class="alba-card-h"><span class="dashicons dashicons-businessperson"></span><div><h2><?php echo esc_html__('Translator', 'alba-multilingual'); ?></h2><p><?php echo esc_html__('Users who may only translate.', 'alba-multilingual'); ?></p></div></header>
 			<div class="alba-card-b">
-				<p><?php echo esc_html__('The role', 'alba'); ?> <strong><?php echo esc_html__('Translator', 'alba'); ?></strong> <?php echo esc_html__('has access to the "Translations" page and the translation editor, but nothing else: no posts, pages, media or settings. A translator can only read originals, not change them. They do not see private and password-protected content. Languages can be restricted per user (in the user profile).', 'alba'); ?></p>
+				<p><?php echo esc_html__('The role', 'alba-multilingual'); ?> <strong><?php echo esc_html__('Translator', 'alba-multilingual'); ?></strong> <?php echo esc_html__('has access to the "Translations" page and the translation editor, but nothing else: no posts, pages, media or settings. A translator can only read originals, not change them. They do not see private and password-protected content. Languages can be restricted per user (in the user profile).', 'alba-multilingual'); ?></p>
 				<p>
-					<a class="button" href="<?php echo esc_url(admin_url('user-new.php')); ?>"><?php echo esc_html__('Create user (choose role "Translator")', 'alba'); ?></a>
-					<a class="button" href="<?php echo esc_url(admin_url('users.php?role=' . self::ROLE)); ?>"><?php echo (int) $n; ?> <?php echo esc_html__('Show translators', 'alba'); ?></a>
+					<a class="button" href="<?php echo esc_url(admin_url('user-new.php')); ?>"><?php echo esc_html__('Create user (choose role "Translator")', 'alba-multilingual'); ?></a>
+					<a class="button" href="<?php echo esc_url(admin_url('users.php?role=' . self::ROLE)); ?>"><?php echo (int) $n; ?> <?php echo esc_html__('Show translators', 'alba-multilingual'); ?></a>
 				</p>
 				<div class="alba-fields">
-					<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Approval', 'alba'); ?></div><div class="alba-ctl">
-						<label><input type="checkbox" name="alba_translator_publish" value="1" <?php checked(get_option('alba_translator_publish', '0'), '1'); ?>> <?php echo esc_html__('Translators may publish translations on the frontend', 'alba'); ?></label>
-						<p class="alba-hint"><?php echo esc_html__('Off (default): translators only save. Editors and administrators decide whether a translation appears on the frontend ("Show on the frontend" in the editor). Translations that are already published stay published when saved.', 'alba'); ?></p>
+					<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Approval', 'alba-multilingual'); ?></div><div class="alba-ctl">
+						<label><input type="checkbox" name="alba_translator_publish" value="1" <?php checked(get_option('alba_translator_publish', '0'), '1'); ?>> <?php echo esc_html__('Translators may publish translations on the frontend', 'alba-multilingual'); ?></label>
+						<p class="alba-hint"><?php echo esc_html__('Off (default): translators only save. Editors and administrators decide whether a translation appears on the frontend ("Show on the frontend" in the editor). Translations that are already published stay published when saved.', 'alba-multilingual'); ?></p>
 					</div></div>
 				</div>
 			</div>
@@ -182,23 +182,23 @@ class ALBA_Roles {
 		$m = get_user_meta($user->ID, 'alba_langs', true);
 		$sel = is_array($m) ? $m : [];
 		?>
-		<h2><?php echo esc_html__('Translate', 'alba'); ?></h2>
+		<h2><?php echo esc_html__('Translate', 'alba-multilingual'); ?></h2>
 		<table class="form-table" role="presentation">
 			<tr>
-				<th><?php echo esc_html__('Languages', 'alba'); ?></th>
+				<th><?php echo esc_html__('Languages', 'alba-multilingual'); ?></th>
 				<td>
 					<?php if ($is_admin_view) : ?>
 						<?php foreach ($targets as $code => $l) : ?>
 							<label style="margin-right:14px"><input type="checkbox" name="alba_langs[]" value="<?php echo esc_attr($code); ?>" <?php checked(in_array($code, $sel, true)); ?>> <?php echo esc_html($l['name']); ?></label>
 						<?php endforeach; ?>
-						<p class="description"><?php echo esc_html__('The user may translate into these languages. Nothing selected: all. Does not apply to administrators.', 'alba'); ?></p>
+						<p class="description"><?php echo esc_html__('The user may translate into these languages. Nothing selected: all. Does not apply to administrators.', 'alba-multilingual'); ?></p>
 					<?php else : ?>
 						<?php
 						$names = [];
 						foreach ($this->allowed_langs($user->ID) as $code) {
 							$names[] = $c->langs[$code]['name'];
 						}
-						echo esc_html($names ? implode(', ', $names) : __('none', 'alba'));
+						echo esc_html($names ? implode(', ', $names) : __('none', 'alba-multilingual'));
 						?>
 					<?php endif; ?>
 				</td>
@@ -228,15 +228,15 @@ class ALBA_Roles {
 
 	public function page() {
 		if (!$this->can_use()) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		$c = $this->core;
 		$e = $c->editor;
 		$wf = $c->workflow;
 		$langs = $this->allowed_langs();
-		echo '<div class="wrap"><h1>' . esc_html__('Translations', 'alba') . '</h1>';
+		echo '<div class="wrap"><h1>' . esc_html__('Translations', 'alba-multilingual') . '</h1>';
 		if (!$langs || !$e) {
-			echo '<div class="notice notice-info inline"><p>' . esc_html__('No languages have been assigned to you for translating.', 'alba') . '</p></div></div>';
+			echo '<div class="notice notice-info inline"><p>' . esc_html__('No languages have been assigned to you for translating.', 'alba-multilingual') . '</p></div></div>';
 			return;
 		}
 
@@ -328,34 +328,34 @@ class ALBA_Roles {
 		<form method="get" style="margin:12px 0">
 			<input type="hidden" name="page" value="<?php echo esc_attr(self::PAGE); ?>">
 			<select name="lang">
-				<option value=""><?php echo esc_html__('All my languages', 'alba'); ?></option>
+				<option value=""><?php echo esc_html__('All my languages', 'alba-multilingual'); ?></option>
 				<?php foreach ($langs as $l) : ?><option value="<?php echo esc_attr($l); ?>" <?php selected($flang, $l); ?>><?php echo esc_html($c->langs[$l]['name']); ?></option><?php endforeach; ?>
 			</select>
 			<select name="type">
-				<option value=""><?php echo esc_html__('All content types', 'alba'); ?></option>
+				<option value=""><?php echo esc_html__('All content types', 'alba-multilingual'); ?></option>
 				<?php foreach ((array) $c->post_types as $t) : $o = get_post_type_object($t); if (!$o) { continue; } ?>
 					<option value="<?php echo esc_attr($t); ?>" <?php selected($ftype, $t); ?>><?php echo esc_html($o->labels->name); ?></option>
 				<?php endforeach; ?>
 			</select>
 			<select name="who">
-				<option value="all" <?php selected($who, 'all'); ?>><?php echo esc_html__('Assigned to: anyone', 'alba'); ?></option>
-				<option value="me" <?php selected($who, 'me'); ?>><?php echo esc_html__('Assigned to me', 'alba'); ?></option>
-				<option value="none" <?php selected($who, 'none'); ?>><?php echo esc_html__('Not assigned', 'alba'); ?></option>
+				<option value="all" <?php selected($who, 'all'); ?>><?php echo esc_html__('Assigned to: anyone', 'alba-multilingual'); ?></option>
+				<option value="me" <?php selected($who, 'me'); ?>><?php echo esc_html__('Assigned to me', 'alba-multilingual'); ?></option>
+				<option value="none" <?php selected($who, 'none'); ?>><?php echo esc_html__('Not assigned', 'alba-multilingual'); ?></option>
 			</select>
 			<select name="st">
-				<option value=""><?php echo esc_html__('Status: all', 'alba'); ?></option>
-				<option value="open" <?php selected($fst, 'open'); ?>><?php echo esc_html__('In progress', 'alba'); ?></option>
-				<option value="review" <?php selected($fst, 'review'); ?>><?php echo esc_html__('For review', 'alba'); ?></option>
-				<option value="late" <?php selected($fst, 'late'); ?>><?php echo esc_html__('Overdue', 'alba'); ?></option>
+				<option value=""><?php echo esc_html__('Status: all', 'alba-multilingual'); ?></option>
+				<option value="open" <?php selected($fst, 'open'); ?>><?php echo esc_html__('In progress', 'alba-multilingual'); ?></option>
+				<option value="review" <?php selected($fst, 'review'); ?>><?php echo esc_html__('For review', 'alba-multilingual'); ?></option>
+				<option value="late" <?php selected($fst, 'late'); ?>><?php echo esc_html__('Overdue', 'alba-multilingual'); ?></option>
 			</select>
-			<input type="search" name="s" value="<?php echo esc_attr($search); ?>" placeholder="<?php echo esc_attr__('Search …', 'alba'); ?>">
+			<input type="search" name="s" value="<?php echo esc_attr($search); ?>" placeholder="<?php echo esc_attr__('Search …', 'alba-multilingual'); ?>">
 			<input type="hidden" name="open" value="0">
-			<label><input type="checkbox" name="open" value="1" <?php checked(!(isset($_GET['open']) && $_GET['open'] === '0')); ?>> <?php echo esc_html__('only with open texts', 'alba'); ?></label>
-			<button class="button"><?php echo esc_html__('Filter', 'alba'); ?></button>
+			<label><input type="checkbox" name="open" value="1" <?php checked(!(isset($_GET['open']) && $_GET['open'] === '0')); ?>> <?php echo esc_html__('only with open texts', 'alba-multilingual'); ?></label>
+			<button class="button"><?php echo esc_html__('Filter', 'alba-multilingual'); ?></button>
 		</form>
 
 		<?php if (!$slice) : ?>
-			<p><em><?php echo $only ? esc_html__('Nothing to translate. Everything is done or nothing matches the filter.', 'alba') : esc_html__('No content found.', 'alba'); ?></em></p>
+			<p><em><?php echo $only ? esc_html__('Nothing to translate. Everything is done or nothing matches the filter.', 'alba-multilingual') : esc_html__('No content found.', 'alba-multilingual'); ?></em></p>
 		<?php else : ?>
 			<form method="get" action="<?php echo esc_url(admin_url('admin.php')); ?>">
 				<input type="hidden" name="page" value="<?php echo esc_attr(ALBA_Bulk::PAGE); ?>">
@@ -363,15 +363,15 @@ class ALBA_Roles {
 				<?php if ($ops) : ?>
 				<p>
 					<select name="op"><?php foreach ($ops as $k => $lbl) : ?><option value="<?php echo esc_attr($k); ?>"><?php echo esc_html($lbl); ?></option><?php endforeach; ?></select>
-					<?php echo esc_html__('for', 'alba'); ?>
+					<?php echo esc_html__('for', 'alba-multilingual'); ?>
 
 					<select name="lang"><?php foreach ($use as $l) : ?><option value="<?php echo esc_attr($l); ?>"><?php echo esc_html($c->langs[$l]['name']); ?></option><?php endforeach; ?></select>
-					<button class="button"><?php echo esc_html__('Apply to selection', 'alba'); ?></button>
-					<label style="margin-left:10px"><input type="checkbox" id="alba-all"> <?php echo esc_html__('select all on this page', 'alba'); ?></label>
+					<button class="button"><?php echo esc_html__('Apply to selection', 'alba-multilingual'); ?></button>
+					<label style="margin-left:10px"><input type="checkbox" id="alba-all"> <?php echo esc_html__('select all on this page', 'alba-multilingual'); ?></label>
 				</p>
 				<?php endif; ?>
 			<table class="widefat striped" style="max-width:1100px">
-				<thead><tr><?php if ($ops) : ?><td class="check-column"></td><?php endif; ?><th><?php echo esc_html__('Content', 'alba'); ?></th><th><?php echo esc_html__('Type', 'alba'); ?></th><?php foreach ($use as $l) : ?><th><?php echo esc_html($c->langs[$l]['name']); ?></th><?php endforeach; ?></tr></thead>
+				<thead><tr><?php if ($ops) : ?><td class="check-column"></td><?php endif; ?><th><?php echo esc_html__('Content', 'alba-multilingual'); ?></th><th><?php echo esc_html__('Type', 'alba-multilingual'); ?></th><?php foreach ($use as $l) : ?><th><?php echo esc_html($c->langs[$l]['name']); ?></th><?php endforeach; ?></tr></thead>
 				<tbody>
 				<?php foreach ($slice as $r) :
 					$p = $r['post'];
@@ -379,20 +379,20 @@ class ALBA_Roles {
 					?>
 					<tr>
 						<?php if ($ops) : ?><th class="check-column"><input type="checkbox" class="alba-pick" name="ids[]" value="<?php echo (int) $p->ID; ?>"></th><?php endif; ?>
-						<td><strong><?php echo esc_html($p->post_title !== '' ? $p->post_title : __('(no title)', 'alba')); ?></strong><?php echo $p->post_status !== 'publish' ? ' <span class="description">(' . esc_html(get_post_status_object($p->post_status)->label) . ')</span>' : ''; ?></td>
+						<td><strong><?php echo esc_html($p->post_title !== '' ? $p->post_title : __('(no title)', 'alba-multilingual')); ?></strong><?php echo $p->post_status !== 'publish' ? ' <span class="description">(' . esc_html(get_post_status_object($p->post_status)->label) . ')</span>' : ''; ?></td>
 						<td><?php echo esc_html($o ? $o->labels->singular_name : $p->post_type); ?></td>
 						<?php foreach ($use as $l) : ?>
 							<td>
 								<?php if (!isset($r['cells'][$l])) : echo '–'; else :
 									$cell = $r['cells'][$l];
 									$w = $cell['w'];
-									$st = $cell['state'] === 'on' ? __('published', 'alba') : ($cell['state'] === 'draft' ? __('saved', 'alba') : __('new', 'alba'));
+									$st = $cell['state'] === 'on' ? __('published', 'alba-multilingual') : ($cell['state'] === 'draft' ? __('saved', 'alba-multilingual') : __('new', 'alba-multilingual'));
 									$late = ($w['st'] === 'open' && $w['due'] !== '' && $w['due'] < $today);
 									?>
-									<a class="button button-small" href="<?php echo esc_url($e->url($p->ID, $l)); ?>"><?php echo esc_html__('Translate', 'alba'); ?></a><br>
-									<span class="description"><?php echo $cell['open'] ? sprintf(/* translators: 1: open texts, 2: total texts */ esc_html__('%1$d of %2$d open', 'alba'), (int) $cell['open'], (int) $cell['total']) : esc_html__('complete', 'alba'); ?> · <?php echo esc_html($st); ?></span>
+									<a class="button button-small" href="<?php echo esc_url($e->url($p->ID, $l)); ?>"><?php echo esc_html__('Translate', 'alba-multilingual'); ?></a><br>
+									<span class="description"><?php echo $cell['open'] ? sprintf(/* translators: 1: open texts, 2: total texts */ esc_html__('%1$d of %2$d open', 'alba-multilingual'), (int) $cell['open'], (int) $cell['total']) : esc_html__('complete', 'alba-multilingual'); ?> · <?php echo esc_html($st); ?></span>
 									<?php if ($w['to'] || $w['st'] !== '') : ?><br>
-										<span class="description"><?php echo $w['to'] ? esc_html($uname($w['to'])) : ''; ?><?php echo $w['due'] !== '' ? ' · ' . esc_html__('Deadline', 'alba') . ' ' . ($late ? '<strong style="color:#b32d2e">' : '') . esc_html(wp_date('d.m.Y', strtotime($w['due'] . ' 12:00:00'))) . ($late ? ' ' . esc_html__('(overdue)', 'alba') . '</strong>' : '') : ''; ?><?php echo $w['st'] !== '' ? ' · <strong>' . esc_html($wf->status_label($w['st'])) . '</strong>' : ''; ?></span>
+										<span class="description"><?php echo $w['to'] ? esc_html($uname($w['to'])) : ''; ?><?php echo $w['due'] !== '' ? ' · ' . esc_html__('Deadline', 'alba-multilingual') . ' ' . ($late ? '<strong style="color:#b32d2e">' : '') . esc_html(wp_date('d.m.Y', strtotime($w['due'] . ' 12:00:00'))) . ($late ? ' ' . esc_html__('(overdue)', 'alba-multilingual') . '</strong>' : '') : ''; ?><?php echo $w['st'] !== '' ? ' · <strong>' . esc_html($wf->status_label($w['st'])) . '</strong>' : ''; ?></span>
 									<?php endif; ?>
 								<?php endif; ?>
 							</td>
@@ -402,12 +402,12 @@ class ALBA_Roles {
 				</tbody>
 			</table>
 			</form>
-			<script>
+			<?php ob_start(); ?>
 			(function () {
 				var all = document.getElementById('alba-all');
 				if (all) { all.addEventListener('change', function () { document.querySelectorAll('.alba-pick').forEach(function (b) { b.checked = all.checked; }); }); }
 			})();
-			</script>
+			<?php ALBA_I18n::script(ob_get_clean()); ?>
 			<?php if ($pages > 1) : ?>
 				<p>
 					<?php echo wp_kses_post(paginate_links([
@@ -419,7 +419,7 @@ class ALBA_Roles {
 				</p>
 			<?php endif; ?>
 		<?php endif; ?>
-		<p class="description"><?php echo esc_html__('The 300 most recently changed items are considered. Use the search to narrow it down further. Assignments (responsibility, status) can be found with the filters regardless of this.', 'alba'); ?></p>
+		<p class="description"><?php echo esc_html__('The 300 most recently changed items are considered. Use the search to narrow it down further. Assignments (responsibility, status) can be found with the filters regardless of this.', 'alba-multilingual'); ?></p>
 		</div>
 		<?php
 	}

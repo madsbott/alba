@@ -1,8 +1,8 @@
-# Alba
+# Alba Multilingual
 
 Lightweight multilingual plugin for WordPress (own implementation, no WPML code). Status: **beta**.
 
-The admin interface is English (text domain `alba`) and ships with a German translation (`languages/alba-de_DE.po`).
+The admin interface is English (text domain `alba-multilingual`) and ships with a German translation (`languages/alba-multilingual-de_DE.po`).
 
 ## Installation
 1. Upload the ZIP under Plugins > Add New > Upload Plugin and activate it.
@@ -23,7 +23,7 @@ The admin interface is English (text domain `alba`) and ships with a German tran
 See `readme.txt` for details, privacy notes (external services) and the changelog.
 
 ## Translating
-Source strings are English. Update `languages/alba.pot` and copy it to `alba-<locale>.po`.
+Source strings are English. Update `languages/alba-multilingual.pot` and copy it to `alba-multilingual-<locale>.po`.
 
 ## License
 GPL-2.0-or-later, see `LICENSE`.

@@ -43,23 +43,23 @@ class ALBA_MT {
 	public function ajax() {
 		check_ajax_referer('alba_mt', 'nonce');
 		if (!(current_user_can('edit_posts') || current_user_can(ALBA_Roles::CAP)) || !self::enabled()) {
-			wp_send_json_error(__('Not allowed, or automatic translation is turned off.', 'alba'));
+			wp_send_json_error(__('Not allowed, or automatic translation is turned off.', 'alba-multilingual'));
 		}
 		$c = $this->core;
 		$from = isset($_POST['from']) ? sanitize_key(wp_unslash($_POST['from'])) : '';
 		$to = isset($_POST['to']) ? sanitize_key(wp_unslash($_POST['to'])) : '';
 		if (!isset($c->langs[$from]) || !isset($c->langs[$to]) || $from === $to) {
-			wp_send_json_error(__('Invalid languages.', 'alba'));
+			wp_send_json_error(__('Invalid languages.', 'alba-multilingual'));
 		}
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON list of texts; plain text is sent to the translation service, never output unescaped.
 		$texts = json_decode(wp_unslash(isset($_POST['texts']) ? (string) $_POST['texts'] : ''), true);
 		if (!is_array($texts) || !$texts || count($texts) > 10) {
-			wp_send_json_error(__('Invalid request.', 'alba'));
+			wp_send_json_error(__('Invalid request.', 'alba-multilingual'));
 		}
 		$out = [];
 		foreach ($texts as $t) {
 			if (!is_string($t) || mb_strlen($t) > 6000) {
-				wp_send_json_error(__('A text is too long (max. 6000 characters).', 'alba'));
+				wp_send_json_error(__('A text is too long (max. 6000 characters).', 'alba-multilingual'));
 			}
 			$r = $this->translate($t, $from, $to);
 			if (is_wp_error($r)) {
@@ -116,7 +116,7 @@ class ALBA_MT {
 			$done = '';
 			foreach ($chunks as $ch) {
 				if (++$calls > 14) {
-					return new WP_Error('alba_mt', __('The text is too long for MyMemory. Please translate it section by section.', 'alba'));
+					return new WP_Error('alba_mt', __('The text is too long for MyMemory. Please translate it section by section.', 'alba-multilingual'));
 				}
 				$r = $this->mymemory_call($ch, $from, $to);
 				if (is_wp_error($r)) {
@@ -165,16 +165,16 @@ class ALBA_MT {
 		}
 		$r = wp_remote_get(add_query_arg(rawurlencode_deep($args), 'https://api.mymemory.translated.net/get'), ['timeout' => 15, 'headers' => ['User-Agent' => 'Alba/' . ALBA_VERSION]]);
 		if (is_wp_error($r)) {
-			return new WP_Error('alba_mt', __('MyMemory is not reachable: ', 'alba') . $r->get_error_message());
+			return new WP_Error('alba_mt', __('MyMemory is not reachable: ', 'alba-multilingual') . $r->get_error_message());
 		}
 		$d = json_decode(wp_remote_retrieve_body($r), true);
 		$status = is_array($d) && isset($d['responseStatus']) ? (int) $d['responseStatus'] : 0;
 		$txt = is_array($d) && isset($d['responseData']['translatedText']) ? (string) $d['responseData']['translatedText'] : '';
 		if ($status === 429 || ($txt !== '' && stripos($txt, 'MYMEMORY WARNING') !== false) || !empty($d['quotaFinished'])) {
-			return new WP_Error('alba_mt', __('The daily limit of MyMemory has been reached. With an email address in the settings it increases considerably; otherwise try again tomorrow or use LibreTranslate.', 'alba'));
+			return new WP_Error('alba_mt', __('The daily limit of MyMemory has been reached. With an email address in the settings it increases considerably; otherwise try again tomorrow or use LibreTranslate.', 'alba-multilingual'));
 		}
 		if ($status !== 200 || $txt === '') {
-			$why = is_array($d) && !empty($d['responseDetails']) ? (string) $d['responseDetails'] : __('No response', 'alba');
+			$why = is_array($d) && !empty($d['responseDetails']) ? (string) $d['responseDetails'] : __('No response', 'alba-multilingual');
 			return new WP_Error('alba_mt', 'MyMemory: ' . wp_strip_all_tags($why));
 		}
 		return html_entity_decode($txt, ENT_QUOTES | ENT_HTML5, 'UTF-8');
@@ -183,7 +183,7 @@ class ALBA_MT {
 	private function libre($html, $from, $to) {
 		$url = trim((string) get_option('alba_mt_url', ''));
 		if ($url === '') {
-			return new WP_Error('alba_mt', __('LibreTranslate: Please enter the server URL in the settings.', 'alba'));
+			return new WP_Error('alba_mt', __('LibreTranslate: Please enter the server URL in the settings.', 'alba-multilingual'));
 		}
 		$body = ['q' => $html, 'source' => $from, 'target' => $to, 'format' => 'html'];
 		$key = trim((string) get_option('alba_mt_key', ''));
@@ -196,7 +196,7 @@ class ALBA_MT {
 			'body'    => wp_json_encode($body),
 		]);
 		if (is_wp_error($r)) {
-			return new WP_Error('alba_mt', __('LibreTranslate is not reachable: ', 'alba') . $r->get_error_message());
+			return new WP_Error('alba_mt', __('LibreTranslate is not reachable: ', 'alba-multilingual') . $r->get_error_message());
 		}
 		$d = json_decode(wp_remote_retrieve_body($r), true);
 		if (!is_array($d) || empty($d['translatedText'])) {

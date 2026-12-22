@@ -38,8 +38,8 @@ class ALBA_Switcher_Block {
 
 		$def = [
 			'api_version'     => 2,
-			'title'           => __('Language switcher', 'alba'),
-			'description'     => __('Links or dropdown for switching the language.', 'alba'),
+			'title'           => __('Language switcher', 'alba-multilingual'),
+			'description'     => __('Links or dropdown for switching the language.', 'alba-multilingual'),
 			'category'        => 'widgets',
 			'icon'            => 'translation',
 			'attributes'      => [

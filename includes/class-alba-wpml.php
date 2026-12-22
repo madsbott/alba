@@ -54,7 +54,7 @@ class ALBA_Wpml {
 
 	public function menu() {
 		if ($this->available()) {
-			add_submenu_page(ALBA_Dashboard::SLUG, __('WPML import', 'alba'), __('WPML import', 'alba'), 'manage_options', self::PAGE, [$this, 'page']);
+			add_submenu_page(ALBA_Dashboard::SLUG, __('WPML import', 'alba-multilingual'), __('WPML import', 'alba-multilingual'), 'manage_options', self::PAGE, [$this, 'page']);
 		}
 	}
 
@@ -84,43 +84,43 @@ class ALBA_Wpml {
 		$s = $this->settings();
 		$neg = isset($s['language_negotiation_type']) ? (int) $s['language_negotiation_type'] : 1;
 		if ($neg === 2) {
-			$out['warn'][] = __('WPML uses a separate domain per language. Alba uses language directories (/en/). The data can be imported, but the URLs change.', 'alba');
+			$out['warn'][] = __('WPML uses a separate domain per language. Alba uses language directories (/en/). The data can be imported, but the URLs change.', 'alba-multilingual');
 		} elseif ($neg === 3) {
-			$out['warn'][] = __('WPML uses the ?lang= parameter. Alba uses language directories (/en/); the URLs change.', 'alba');
+			$out['warn'][] = __('WPML uses the ?lang= parameter. Alba uses language directories (/en/); the URLs change.', 'alba-multilingual');
 		}
 		if (!empty($s['urls']['directory_for_default_language'])) {
-			$out['warn'][] = __('WPML also puts a directory in front of the default language. In Alba the default language has no prefix; the URLs of the default language change.', 'alba');
+			$out['warn'][] = __('WPML also puts a directory in front of the default language. In Alba the default language has no prefix; the URLs of the default language change.', 'alba-multilingual');
 		}
 		return $out;
 	}
 
 	public function page() {
 		if (!current_user_can('manage_options')) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		$a = $this->analyse();
 		$s = $this->settings();
 		$def = isset($s['default_language']) ? $s['default_language'] : '';
 		?>
 		<div class="wrap">
-			<h1><?php echo esc_html__('WPML import', 'alba'); ?></h1>
-			<div class="notice notice-warning inline"><p><strong><?php echo esc_html__('Create a database backup before importing.', 'alba'); ?></strong> <?php echo esc_html__('The "Dry run" only counts; nothing is written.', 'alba'); ?></p></div>
-			<p><?php echo esc_html__('Found: default language in WPML', 'alba'); ?> <strong><?php echo esc_html($def ?: '?'); ?></strong><?php echo esc_html__(', languages:', 'alba'); ?> <?php echo esc_html(implode(', ', array_map(function ($k, $v) { return $k . ' (' . $v . ')'; }, array_keys($a['langs']), $a['langs']))); ?>.</p>
-			<table class="widefat striped" style="max-width:520px"><thead><tr><th><?php echo esc_html__('Content type', 'alba'); ?></th><th><?php echo esc_html__('Entries', 'alba'); ?></th></tr></thead><tbody>
+			<h1><?php echo esc_html__('WPML import', 'alba-multilingual'); ?></h1>
+			<div class="notice notice-warning inline"><p><strong><?php echo esc_html__('Create a database backup before importing.', 'alba-multilingual'); ?></strong> <?php echo esc_html__('The "Dry run" only counts; nothing is written.', 'alba-multilingual'); ?></p></div>
+			<p><?php echo esc_html__('Found: default language in WPML', 'alba-multilingual'); ?> <strong><?php echo esc_html($def ?: '?'); ?></strong><?php echo esc_html__(', languages:', 'alba-multilingual'); ?> <?php echo esc_html(implode(', ', array_map(function ($k, $v) { return $k . ' (' . $v . ')'; }, array_keys($a['langs']), $a['langs']))); ?>.</p>
+			<table class="widefat striped" style="max-width:520px"><thead><tr><th><?php echo esc_html__('Content type', 'alba-multilingual'); ?></th><th><?php echo esc_html__('Entries', 'alba-multilingual'); ?></th></tr></thead><tbody>
 				<?php foreach ($a['types'] as $k => $n) : ?><tr><td><?php echo esc_html($k); ?></td><td><?php echo (int) $n; ?></td></tr><?php endforeach; ?>
-				<tr><td><?php echo esc_html__('String translations (strings)', 'alba'); ?></td><td><?php echo (int) $a['string_tr']; ?> (<?php echo esc_html__('of', 'alba'); ?> <?php echo (int) $a['strings']; ?> <?php echo esc_html__('strings', 'alba'); ?>)</td></tr>
+				<tr><td><?php echo esc_html__('String translations (strings)', 'alba-multilingual'); ?></td><td><?php echo (int) $a['string_tr']; ?> (<?php echo esc_html__('of', 'alba-multilingual'); ?> <?php echo (int) $a['strings']; ?> <?php echo esc_html__('strings', 'alba-multilingual'); ?>)</td></tr>
 			</tbody></table>
 			<?php foreach ($a['warn'] as $w) : ?><div class="notice notice-info inline"><p><?php echo esc_html($w); ?></p></div><?php endforeach; ?>
 			<p style="margin-top:14px">
-				<label><input type="checkbox" id="alba-w-dry" checked> <?php echo esc_html__('Dry run (write nothing)', 'alba'); ?></label><br>
-				<label><input type="checkbox" id="alba-w-over"> <?php echo esc_html__('overwrite content that is already assigned', 'alba'); ?></label><br>
-				<label><input type="checkbox" id="alba-w-lang" checked> <?php echo esc_html__('Import languages, default language, content types and taxonomies', 'alba'); ?></label>
+				<label><input type="checkbox" id="alba-w-dry" checked> <?php echo esc_html__('Dry run (write nothing)', 'alba-multilingual'); ?></label><br>
+				<label><input type="checkbox" id="alba-w-over"> <?php echo esc_html__('overwrite content that is already assigned', 'alba-multilingual'); ?></label><br>
+				<label><input type="checkbox" id="alba-w-lang" checked> <?php echo esc_html__('Import languages, default language, content types and taxonomies', 'alba-multilingual'); ?></label>
 			</p>
-			<p><button class="button button-primary" id="alba-w-go"><?php echo esc_html__('Start import', 'alba'); ?></button></p>
-			<table class="widefat striped" id="alba-w-tab" style="max-width:760px;display:none"><thead><tr><th><?php echo esc_html__('Step', 'alba'); ?></th><th><?php echo esc_html__('Result', 'alba'); ?></th></tr></thead><tbody></tbody></table>
-			<script>
+			<p><button class="button button-primary" id="alba-w-go"><?php echo esc_html__('Start import', 'alba-multilingual'); ?></button></p>
+			<table class="widefat striped" id="alba-w-tab" style="max-width:760px;display:none"><thead><tr><th><?php echo esc_html__('Step', 'alba-multilingual'); ?></th><th><?php echo esc_html__('Result', 'alba-multilingual'); ?></th></tr></thead><tbody></tbody></table>
+			<?php ob_start(); ?>
 			(function () {
-				var steps = [['settings', <?php echo wp_json_encode(__('Settings', 'alba')); ?>], ['posts', <?php echo wp_json_encode(__('Posts and pages', 'alba')); ?>], ['terms', <?php echo wp_json_encode(__('Terms (categories, tags …)', 'alba')); ?>], ['menus', <?php echo wp_json_encode(__('Menus', 'alba')); ?>], ['media', <?php echo wp_json_encode(__('Media', 'alba')); ?>], ['strings', <?php echo wp_json_encode(__('Strings', 'alba')); ?>]];
+				var steps = [['settings', <?php echo wp_json_encode(__('Settings', 'alba-multilingual')); ?>], ['posts', <?php echo wp_json_encode(__('Posts and pages', 'alba-multilingual')); ?>], ['terms', <?php echo wp_json_encode(__('Terms (categories, tags …)', 'alba-multilingual')); ?>], ['menus', <?php echo wp_json_encode(__('Menus', 'alba-multilingual')); ?>], ['media', <?php echo wp_json_encode(__('Media', 'alba-multilingual')); ?>], ['strings', <?php echo wp_json_encode(__('Strings', 'alba-multilingual')); ?>]];
 				var go = document.getElementById('alba-w-go'), tab = document.getElementById('alba-w-tab'), body = tab.querySelector('tbody');
 				var ajax = <?php echo wp_json_encode(admin_url('admin-ajax.php')); ?>, nonce = <?php echo wp_json_encode(wp_create_nonce('alba_wpml')); ?>;
 				function call(step, cursor, opts) {
@@ -131,28 +131,28 @@ class ALBA_Wpml {
 				}
 				go.addEventListener('click', function () {
 					var opts = {dry: document.getElementById('alba-w-dry').checked, over: document.getElementById('alba-w-over').checked, lang: document.getElementById('alba-w-lang').checked};
-					if (!opts.dry && !confirm(<?php echo wp_json_encode(__('Really import? Please create a database backup first.', 'alba')); ?>)) { return; }
+					if (!opts.dry && !confirm(<?php echo wp_json_encode(__('Really import? Please create a database backup first.', 'alba-multilingual')); ?>)) { return; }
 					go.disabled = true; tab.style.display = ''; body.innerHTML = '';
 					var i = 0;
 					(function next() {
-						if (i >= steps.length) { var tr = document.createElement('tr'); tr.innerHTML = '<td colspan="2"><strong>' + (opts.dry ? <?php echo wp_json_encode(__('Dry run finished. To import, untick "Dry run".', 'alba')); ?> : <?php echo wp_json_encode(__('Import finished. Please check pages and translations and re-save the permalinks (Settings > Permalinks).', 'alba')); ?>) + '</strong></td>'; body.appendChild(tr); go.disabled = false; return; }
+						if (i >= steps.length) { var tr = document.createElement('tr'); tr.innerHTML = '<td colspan="2"><strong>' + (opts.dry ? <?php echo wp_json_encode(__('Dry run finished. To import, untick "Dry run".', 'alba-multilingual')); ?> : <?php echo wp_json_encode(__('Import finished. Please check pages and translations and re-save the permalinks (Settings > Permalinks).', 'alba-multilingual')); ?>) + '</strong></td>'; body.appendChild(tr); go.disabled = false; return; }
 						var st = steps[i], tr = document.createElement('tr'), td = document.createElement('td'), res = document.createElement('td');
-						td.textContent = st[1]; res.textContent = <?php echo wp_json_encode(__('running …', 'alba')); ?>; tr.appendChild(td); tr.appendChild(res); body.appendChild(tr);
+						td.textContent = st[1]; res.textContent = <?php echo wp_json_encode(__('running …', 'alba-multilingual')); ?>; tr.appendChild(td); tr.appendChild(res); body.appendChild(tr);
 						var sum = {}, lines = [];
 						(function loop(cursor) {
 							call(st[0], cursor, opts).then(function (j) {
-								if (!j || !j.success) { res.textContent = '✗ ' + (j && j.data ? j.data : <?php echo wp_json_encode(__('Error', 'alba')); ?>); res.style.color = '#b32d2e'; go.disabled = false; return; }
+								if (!j || !j.success) { res.textContent = '✗ ' + (j && j.data ? j.data : <?php echo wp_json_encode(__('Error', 'alba-multilingual')); ?>); res.style.color = '#b32d2e'; go.disabled = false; return; }
 								var d = j.data;
 								Object.keys(d.n || {}).forEach(function (k) { sum[k] = (sum[k] || 0) + d.n[k]; });
 								(d.notes || []).forEach(function (n) { if (lines.indexOf(n) < 0) { lines.push(n); } });
 								res.textContent = Object.keys(sum).map(function (k) { return k + ': ' + sum[k]; }).join(' · ') || '…';
 								if (d.done) { if (lines.length) { res.textContent += ' — ' + lines.join(' ') ; } res.textContent = '✓ ' + res.textContent; i++; next(); } else { loop(d.cursor); }
-							}).catch(function () { res.textContent = '✗ ' + <?php echo wp_json_encode(__('Network error', 'alba')); ?>; res.style.color = '#b32d2e'; go.disabled = false; });
+							}).catch(function () { res.textContent = '✗ ' + <?php echo wp_json_encode(__('Network error', 'alba-multilingual')); ?>; res.style.color = '#b32d2e'; go.disabled = false; });
 						})(0);
 					})();
 				});
 			})();
-			</script>
+			<?php ALBA_I18n::script(ob_get_clean()); ?>
 		</div>
 		<?php
 	}
@@ -164,7 +164,7 @@ class ALBA_Wpml {
 	public function ajax() {
 		check_ajax_referer('alba_wpml', 'nonce');
 		if (!current_user_can('manage_options') || !$this->available()) {
-			wp_send_json_error(__('Not allowed or no WPML data found.', 'alba'));
+			wp_send_json_error(__('Not allowed or no WPML data found.', 'alba-multilingual'));
 		}
 		@set_time_limit(120);
 		$step = isset($_POST['step']) ? sanitize_key(wp_unslash($_POST['step'])) : '';
@@ -202,7 +202,7 @@ class ALBA_Wpml {
 			case 'strings':
 				return $this->step_strings($cursor, $o);
 		}
-		return __('Unknown step.', 'alba');
+		return __('Unknown step.', 'alba-multilingual');
 	}
 
 	private function res($done, $cursor, array $n, array $notes = []) {
@@ -216,10 +216,10 @@ class ALBA_Wpml {
 	private function step_settings(array $o) {
 		global $wpdb;
 		$c = $this->core;
-		$n = [__('New languages', 'alba') => 0, __('Content types', 'alba') => 0, __('Taxonomies', 'alba') => 0];
+		$n = [__('New languages', 'alba-multilingual') => 0, __('Content types', 'alba-multilingual') => 0, __('Taxonomies', 'alba-multilingual') => 0];
 		$notes = [];
 		if (empty($o['lang'])) {
-			return $this->res(true, 0, [__('skipped', 'alba') => 1], [__('Not selected: languages and types are not adjusted.', 'alba')]);
+			return $this->res(true, 0, [__('skipped', 'alba-multilingual') => 1], [__('Not selected: languages and types are not adjusted.', 'alba-multilingual')]);
 		}
 		$langs = get_option('alba_languages');
 		$langs = is_array($langs) ? $langs : [];
@@ -244,7 +244,7 @@ class ALBA_Wpml {
 				}
 				$locale = isset($loc[$r['code']]) && $loc[$r['code']] !== '' ? $loc[$r['code']] : (string) $r['default_locale'];
 				$langs[$code] = ['name' => isset($names[$r['code']]) && $names[$r['code']] !== '' ? $names[$r['code']] : (string) $r['english_name'], 'locale' => $locale];
-				$n[__('New languages', 'alba')]++;
+				$n[__('New languages', 'alba-multilingual')]++;
 			}
 		}
 		$s = $this->settings();
@@ -258,7 +258,7 @@ class ALBA_Wpml {
 			}
 		}
 		if ($def !== '') {
-			$notes[] = __('Default language: ', 'alba') . $def . '.';
+			$notes[] = __('Default language: ', 'alba-multilingual') . $def . '.';
 		}
 
 		$pt = get_option('alba_post_types');
@@ -271,14 +271,14 @@ class ALBA_Wpml {
 				$po = get_post_type_object($name);
 				if ($po && $po->public && !in_array($name, ['attachment'], true) && !in_array($name, $pt, true)) {
 					$pt[] = $name;
-					$n[__('Content types', 'alba')]++;
+					$n[__('Content types', 'alba-multilingual')]++;
 				}
 			} elseif (strpos($et, 'tax_') === 0) {
 				$name = substr($et, 4);
 				$to = get_taxonomy($name);
 				if ($to && $to->public && $name !== 'nav_menu' && !in_array($name, $tx, true)) {
 					$tx[] = $name;
-					$n[__('Taxonomies', 'alba')]++;
+					$n[__('Taxonomies', 'alba-multilingual')]++;
 				}
 			}
 		}
@@ -315,7 +315,7 @@ class ALBA_Wpml {
 		$c = $this->core;
 		$t = $this->tn('icl_translations');
 		$rows = (array) $wpdb->get_results($wpdb->prepare("SELECT * FROM {$t} WHERE element_type LIKE %s AND element_type <> 'post_attachment' AND translation_id > %d ORDER BY translation_id ASC LIMIT %d", $wpdb->esc_like('post_') . '%', $cursor, self::BATCH), ARRAY_A);
-		$n = [__('assigned', 'alba') => 0, __('skipped', 'alba') => 0, __('Language missing', 'alba') => 0, __('Post missing', 'alba') => 0, __('outdated', 'alba') => 0];
+		$n = [__('assigned', 'alba-multilingual') => 0, __('skipped', 'alba-multilingual') => 0, __('Language missing', 'alba-multilingual') => 0, __('Post missing', 'alba-multilingual') => 0, __('outdated', 'alba-multilingual') => 0];
 		$upd = $this->needs_update_ids(wp_list_pluck($rows, 'translation_id'));
 		$last = $cursor;
 		$done = [];
@@ -324,25 +324,25 @@ class ALBA_Wpml {
 			$id = (int) $r['element_id'];
 			$lang = sanitize_key((string) $r['language_code']);
 			if (!$lang || !isset($c->langs[$lang])) {
-				$n[__('Language missing', 'alba')]++;
+				$n[__('Language missing', 'alba-multilingual')]++;
 				continue;
 			}
 			if (!get_post($id)) {
-				$n[__('Post missing', 'alba')]++;
+				$n[__('Post missing', 'alba-multilingual')]++;
 				continue;
 			}
 			if (!$o['over'] && metadata_exists('post', $id, '_alba_group')) {
-				$n[__('skipped', 'alba')]++;
+				$n[__('skipped', 'alba-multilingual')]++;
 				continue;
 			}
-			$n[__('assigned', 'alba')]++;
+			$n[__('assigned', 'alba-multilingual')]++;
 			if (!$this->dry) {
 				update_post_meta($id, '_alba_lang', $lang);
 				update_post_meta($id, '_alba_group', 'wpml-' . (int) $r['trid']);
 				$done[$id] = true;
 			}
 			if (in_array((int) $r['translation_id'], $upd, true)) {
-				$n[__('outdated', 'alba')]++;
+				$n[__('outdated', 'alba-multilingual')]++;
 			}
 		}
 		if (!$this->dry) {
@@ -381,25 +381,25 @@ class ALBA_Wpml {
 		$c = $this->core;
 		$t = $this->tn('icl_translations');
 		$rows = (array) $wpdb->get_results($wpdb->prepare("SELECT * FROM {$t} WHERE element_type LIKE %s AND element_type <> 'tax_nav_menu' AND translation_id > %d ORDER BY translation_id ASC LIMIT %d", $wpdb->esc_like('tax_') . '%', $cursor, self::BATCH), ARRAY_A);
-		$n = [__('assigned', 'alba') => 0, __('skipped', 'alba') => 0, __('Language missing', 'alba') => 0, __('Term missing', 'alba') => 0];
+		$n = [__('assigned', 'alba-multilingual') => 0, __('skipped', 'alba-multilingual') => 0, __('Language missing', 'alba-multilingual') => 0, __('Term missing', 'alba-multilingual') => 0];
 		$last = $cursor;
 		foreach ($rows as $r) {
 			$last = (int) $r['translation_id'];
 			$lang = sanitize_key((string) $r['language_code']);
 			if (!$lang || !isset($c->langs[$lang])) {
-				$n[__('Language missing', 'alba')]++;
+				$n[__('Language missing', 'alba-multilingual')]++;
 				continue;
 			}
 			$tid = $this->term_id((int) $r['element_id'], substr($r['element_type'], 4));
 			if (!$tid) {
-				$n[__('Term missing', 'alba')]++;
+				$n[__('Term missing', 'alba-multilingual')]++;
 				continue;
 			}
 			if (!$o['over'] && metadata_exists('term', $tid, '_alba_group')) {
-				$n[__('skipped', 'alba')]++;
+				$n[__('skipped', 'alba-multilingual')]++;
 				continue;
 			}
-			$n[__('assigned', 'alba')]++;
+			$n[__('assigned', 'alba-multilingual')]++;
 			if (!$this->dry) {
 				update_term_meta($tid, '_alba_lang', $lang);
 				update_term_meta($tid, '_alba_group', 'wpml-' . (int) $r['trid']);
@@ -430,10 +430,10 @@ class ALBA_Wpml {
 		$map = get_option('alba_menu_map', []);
 		$map = is_array($map) ? $map : [];
 		$map += ['menu' => [], 'nav' => []];
-		$n = [__('Menus assigned', 'alba') => 0, __('skipped', 'alba') => 0];
+		$n = [__('Menus assigned', 'alba-multilingual') => 0, __('skipped', 'alba-multilingual') => 0];
 		foreach ($groups as $g) {
 			if (empty($g[$c->default])) {
-				$n[__('skipped', 'alba')]++;
+				$n[__('skipped', 'alba-multilingual')]++;
 				continue;
 			}
 			$src = $g[$c->default];
@@ -442,14 +442,14 @@ class ALBA_Wpml {
 					continue;
 				}
 				if (!$o['over'] && !empty($map['menu'][$src][$lang])) {
-					$n[__('skipped', 'alba')]++;
+					$n[__('skipped', 'alba-multilingual')]++;
 					continue;
 				}
 				$map['menu'][$src][$lang] = $tid;
-				$n[__('Menus assigned', 'alba')]++;
+				$n[__('Menus assigned', 'alba-multilingual')]++;
 			}
 		}
-		if (!$this->dry && $n[__('Menus assigned', 'alba')]) {
+		if (!$this->dry && $n[__('Menus assigned', 'alba-multilingual')]) {
 			update_option('alba_menu_map', $map);
 		}
 		return $this->res(true, 0, $n);
@@ -464,7 +464,7 @@ class ALBA_Wpml {
 		$c = $this->core;
 		$t = $this->tn('icl_translations');
 		$trids = array_map('intval', (array) $wpdb->get_col($wpdb->prepare("SELECT DISTINCT trid FROM {$t} WHERE element_type = 'post_attachment' AND trid > %d ORDER BY trid ASC LIMIT %d", $cursor, 100)));
-		$n = [__('Media imported', 'alba') => 0, __('skipped', 'alba') => 0, __('Without original', 'alba') => 0];
+		$n = [__('Media imported', 'alba-multilingual') => 0, __('skipped', 'alba-multilingual') => 0, __('Without original', 'alba-multilingual') => 0];
 		$last = $cursor;
 		foreach ($trids as $trid) {
 			$last = $trid;
@@ -476,7 +476,7 @@ class ALBA_Wpml {
 				}
 			}
 			if (!$src || get_post_type($src) !== 'attachment') {
-				$n[__('Without original', 'alba')]++;
+				$n[__('Without original', 'alba-multilingual')]++;
 				continue;
 			}
 			foreach ($rows as $r) {
@@ -486,7 +486,7 @@ class ALBA_Wpml {
 					continue;
 				}
 				if (!$o['over'] && metadata_exists('post', $src, ALBA_Media::META . $lang)) {
-					$n[__('skipped', 'alba')]++;
+					$n[__('skipped', 'alba-multilingual')]++;
 					continue;
 				}
 				$p = get_post($id);
@@ -503,7 +503,7 @@ class ALBA_Wpml {
 				if (!array_filter($in)) {
 					continue;
 				}
-				$n[__('Media imported', 'alba')]++;
+				$n[__('Media imported', 'alba-multilingual')]++;
 				if (!$this->dry && $c->media) {
 					$c->media->store($src, $lang, wp_slash($in));
 				}
@@ -520,12 +520,12 @@ class ALBA_Wpml {
 		global $wpdb;
 		$c = $this->core;
 		if (!$this->has('icl_strings') || !$this->has('icl_string_translations')) {
-			return $this->res(true, 0, [__('skipped', 'alba') => 1], [__('No string tables found.', 'alba')]);
+			return $this->res(true, 0, [__('skipped', 'alba-multilingual') => 1], [__('No string tables found.', 'alba-multilingual')]);
 		}
 		$st = $this->tn('icl_strings');
 		$tt = $this->tn('icl_string_translations');
 		$rows = (array) $wpdb->get_results($wpdb->prepare("SELECT id, context, name, value, gettext_context FROM {$st} WHERE id > %d ORDER BY id ASC LIMIT %d", $cursor, 300), ARRAY_A);
-		$n = [__('Translations', 'alba') => 0, __('Without translation', 'alba') => 0, __('Limit reached', 'alba') => 0];
+		$n = [__('Translations', 'alba-multilingual') => 0, __('Without translation', 'alba-multilingual') => 0, __('Limit reached', 'alba-multilingual') => 0];
 		$notes = [];
 		$last = $cursor;
 		$all = get_option(ALBA_Strings::OPT, []);
@@ -542,7 +542,7 @@ class ALBA_Wpml {
 		foreach ($rows as $r) {
 			$last = (int) $r['id'];
 			if (empty($trs[(int) $r['id']])) {
-				$n[__('Without translation', 'alba')]++;
+				$n[__('Without translation', 'alba-multilingual')]++;
 				continue;
 			}
 			$ctx = (string) $r['context'];
@@ -571,7 +571,7 @@ class ALBA_Wpml {
 				}
 				if (!isset($all[$id])) {
 					if (count($all) >= ALBA_Strings::MAX) {
-						$n[__('Limit reached', 'alba')]++;
+						$n[__('Limit reached', 'alba-multilingual')]++;
 						continue;
 					}
 					$all[$id] = ['domain' => $domain, 'ctx' => $nm !== '' ? '' : $gctx, 'name' => $nm, 'text' => $value, 'tr' => []];
@@ -583,13 +583,13 @@ class ALBA_Wpml {
 				$count++;
 				$dirty = true;
 			}
-			$n[__('Translations', 'alba')] += $count;
+			$n[__('Translations', 'alba-multilingual')] += $count;
 		}
 		if ($dirty && !$this->dry) {
 			update_option(ALBA_Strings::OPT, $all, false);
 		}
-		if ($n[__('Limit reached', 'alba')]) {
-			$notes[] = __('The limit of ', 'alba') . ALBA_Strings::MAX . __(' strings has been reached, the rest was not imported.', 'alba');
+		if ($n[__('Limit reached', 'alba-multilingual')]) {
+			$notes[] = __('The limit of ', 'alba-multilingual') . ALBA_Strings::MAX . __(' strings has been reached, the rest was not imported.', 'alba-multilingual');
 		}
 		return $this->res(count($rows) < 300, $last, $n, $notes);
 	}

@@ -105,7 +105,7 @@ class ALBA_Blocks {
 					$a['label'] = $new_title;
 				}
 			} elseif ($c->strings) {
-				$a['label'] = $c->strings->translate($label, __('Navigation', 'alba'));
+				$a['label'] = $c->strings->translate($label, __('Navigation', 'alba-multilingual'));
 			}
 		}
 

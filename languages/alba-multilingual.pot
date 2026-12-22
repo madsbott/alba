@@ -1,12 +1,12 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Alba 0.11.7\n"
+"Project-Id-Version: Alba Multilingual 0.13.0\n"
 "Report-Msgid-Bugs-To: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Domain: alba\n"
+"X-Domain: alba-multilingual\n"
 
 #: class-alba-workflow.php:311
 msgid ""
@@ -2365,10 +2365,6 @@ msgstr ""
 msgid "The number per language covers content in this language and content translated in the side-by-side editor (published)."
 msgstr ""
 
-#: alba.php:30
-msgid "The old version \"Mads Multilang\" is still active. Please deactivate it (do not delete it) and then activate Alba. Settings and translations are kept."
-msgstr ""
-
 #: class-alba-editor.php:1353
 msgid "The original has been changed since the last translation."
 msgstr ""
@@ -3149,4 +3145,12 @@ msgstr ""
 
 #: class-alba-xliff.php:776
 msgid "→ translator edits the file in their translation tool (Trados, memoQ, Phrase, Crowdin, Poedit …) → import here. Imported texts end up in the side-by-side editor and must be checked and saved there by you."
+msgstr ""
+
+#: class-alba-bulk.php
+msgid "Bulk action:"
+msgstr ""
+
+#: alba.php
+msgid "Another copy of Alba (or the old \"Mads Multilang\") is active. Please deactivate it and then activate this one. Settings and translations are kept."
 msgstr ""

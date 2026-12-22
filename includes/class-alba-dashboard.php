@@ -29,18 +29,18 @@ class ALBA_Dashboard {
 	/** Discreet donation link in the plugin list (below the description, no notices) */
 	public function support_link($meta, $file) {
 		if ($file === plugin_basename(ALBA_FILE)) {
-			$meta[] = '<a href="https://github.com/sponsors/madsbott" target="_blank" rel="noopener">' . esc_html__('Support Alba', 'alba') . '</a>';
+			$meta[] = '<a href="https://github.com/sponsors/madsbott" target="_blank" rel="noopener">' . esc_html__('Support Alba', 'alba-multilingual') . '</a>';
 		}
 		return $meta;
 	}
 
 	public function menu() {
-		add_menu_page('Alba', __('Languages', 'alba'), 'manage_options', self::SLUG, [$this, 'page'], 'dashicons-translation', 58);
-		add_submenu_page(self::SLUG, __('Overview', 'alba'), __('Overview', 'alba'), 'manage_options', self::SLUG, [$this, 'page']);
+		add_menu_page('Alba', __('Languages', 'alba-multilingual'), 'manage_options', self::SLUG, [$this, 'page'], 'dashicons-translation', 58);
+		add_submenu_page(self::SLUG, __('Overview', 'alba-multilingual'), __('Overview', 'alba-multilingual'), 'manage_options', self::SLUG, [$this, 'page']);
 	}
 
 	public function action_links($links) {
-		array_unshift($links, '<a href="' . esc_url(admin_url('admin.php?page=' . self::SLUG)) . '">' . esc_html__('Overview', 'alba') . '</a>');
+		array_unshift($links, '<a href="' . esc_url(admin_url('admin.php?page=' . self::SLUG)) . '">' . esc_html__('Overview', 'alba-multilingual') . '</a>');
 		return $links;
 	}
 
@@ -76,31 +76,31 @@ class ALBA_Dashboard {
 		$c = $this->core;
 		?>
 		<div class="wrap">
-			<h1>Alba <span style="font-size:13px;color:#646970;font-weight:400"><?php echo esc_html__('Version', 'alba'); ?> <?php echo esc_html(ALBA_VERSION); ?></span></h1>
+			<h1>Alba <span style="font-size:13px;color:#646970;font-weight:400"><?php echo esc_html__('Version', 'alba-multilingual'); ?> <?php echo esc_html(ALBA_VERSION); ?></span></h1>
 
 			<?php if (!get_option('permalink_structure')) : ?>
-				<div class="notice notice-warning inline"><p><?php echo esc_html__('Pretty permalinks are not active. Language URLs then only work as', 'alba'); ?> <code>?lang=xx</code><?php echo esc_html__('. Recommended: choose a structure under Settings > Permalinks.', 'alba'); ?></p></div>
+				<div class="notice notice-warning inline"><p><?php echo esc_html__('Pretty permalinks are not active. Language URLs then only work as', 'alba-multilingual'); ?> <code>?lang=xx</code><?php echo esc_html__('. Recommended: choose a structure under Settings > Permalinks.', 'alba-multilingual'); ?></p></div>
 			<?php endif; ?>
 			<?php if (count($c->langs) < 2) : ?>
-				<div class="notice notice-info inline"><p><?php echo esc_html__('Only one language has been added.', 'alba'); ?> <a href="<?php echo esc_url($this->url('alba-settings')); ?>"><?php echo esc_html__('Add more languages', 'alba'); ?></a></p></div>
+				<div class="notice notice-info inline"><p><?php echo esc_html__('Only one language has been added.', 'alba-multilingual'); ?> <a href="<?php echo esc_url($this->url('alba-settings')); ?>"><?php echo esc_html__('Add more languages', 'alba-multilingual'); ?></a></p></div>
 			<?php endif; ?>
 
-			<h2><?php echo esc_html__('Quick access', 'alba'); ?></h2>
+			<h2><?php echo esc_html__('Quick access', 'alba-multilingual'); ?></h2>
 			<p>
-				<a class="button" href="<?php echo esc_url($this->url('alba-settings')); ?>"><?php echo esc_html__('Settings', 'alba'); ?></a>
-				<a class="button" href="<?php echo esc_url($this->url('alba-strings')); ?>"><?php echo esc_html__('Strings', 'alba'); ?></a>
-				<a class="button" href="<?php echo esc_url($this->url('alba-po')); ?>"><?php echo esc_html__('Import / Export (.po)', 'alba'); ?></a>
-				<a class="button" href="<?php echo esc_url($this->url('alba-glossary')); ?>"><?php echo esc_html__('Glossary & Memory', 'alba'); ?></a>
-				<a class="button" href="<?php echo esc_url($this->url('alba-log')); ?>"><?php echo esc_html__('Log', 'alba'); ?></a>
-				<a class="button" href="<?php echo esc_url($this->url('alba-xliff')); ?>"><?php echo esc_html__('XLIFF (Export / Import)', 'alba'); ?></a>
+				<a class="button" href="<?php echo esc_url($this->url('alba-settings')); ?>"><?php echo esc_html__('Settings', 'alba-multilingual'); ?></a>
+				<a class="button" href="<?php echo esc_url($this->url('alba-strings')); ?>"><?php echo esc_html__('Strings', 'alba-multilingual'); ?></a>
+				<a class="button" href="<?php echo esc_url($this->url('alba-po')); ?>"><?php echo esc_html__('Import / Export (.po)', 'alba-multilingual'); ?></a>
+				<a class="button" href="<?php echo esc_url($this->url('alba-glossary')); ?>"><?php echo esc_html__('Glossary & Memory', 'alba-multilingual'); ?></a>
+				<a class="button" href="<?php echo esc_url($this->url('alba-log')); ?>"><?php echo esc_html__('Log', 'alba-multilingual'); ?></a>
+				<a class="button" href="<?php echo esc_url($this->url('alba-xliff')); ?>"><?php echo esc_html__('XLIFF (Export / Import)', 'alba-multilingual'); ?></a>
 				<?php if (function_exists('wp_is_block_theme') && wp_is_block_theme()) : ?>
-					<a class="button" href="<?php echo esc_url(admin_url('site-editor.php')); ?>"><?php echo esc_html__('Site Editor (navigation, switcher block)', 'alba'); ?></a>
+					<a class="button" href="<?php echo esc_url(admin_url('site-editor.php')); ?>"><?php echo esc_html__('Site Editor (navigation, switcher block)', 'alba-multilingual'); ?></a>
 				<?php endif; ?>
 			</p>
 
-			<h2><?php echo esc_html__('Languages', 'alba'); ?></h2>
+			<h2><?php echo esc_html__('Languages', 'alba-multilingual'); ?></h2>
 			<table class="widefat striped" style="max-width:900px">
-				<thead><tr><th><?php echo esc_html__('Code', 'alba'); ?></th><th><?php echo esc_html__('Name', 'alba'); ?></th><th><?php echo esc_html__('Locale', 'alba'); ?></th><th><?php echo esc_html__('Home page', 'alba'); ?></th><th></th></tr></thead>
+				<thead><tr><th><?php echo esc_html__('Code', 'alba-multilingual'); ?></th><th><?php echo esc_html__('Name', 'alba-multilingual'); ?></th><th><?php echo esc_html__('Locale', 'alba-multilingual'); ?></th><th><?php echo esc_html__('Home page', 'alba-multilingual'); ?></th><th></th></tr></thead>
 				<tbody>
 				<?php foreach ($c->langs as $code => $l) : ?>
 					<tr>
@@ -108,7 +108,7 @@ class ALBA_Dashboard {
 						<td><?php echo esc_html($l['name']); ?></td>
 						<td><?php echo esc_html($l['locale']); ?></td>
 						<td><a href="<?php echo esc_url($c->home_in($code)); ?>" target="_blank" rel="noopener"><?php echo esc_html($c->home_in($code)); ?></a></td>
-						<td><?php echo $code === $c->default ? '<strong>' . esc_html__('Default', 'alba') . '</strong>' : ''; ?></td>
+						<td><?php echo $code === $c->default ? '<strong>' . esc_html__('Default', 'alba-multilingual') . '</strong>' : ''; ?></td>
 					</tr>
 				<?php endforeach; ?>
 				</tbody>
@@ -116,20 +116,20 @@ class ALBA_Dashboard {
 
 			<?php $this->open_section(); ?>
 
-			<h2><?php echo esc_html__('Translation status', 'alba'); ?></h2>
+			<h2><?php echo esc_html__('Translation status', 'alba-multilingual'); ?></h2>
 			<?php $this->coverage_table(); ?>
 
-			<h2><?php echo esc_html__('Strings', 'alba'); ?></h2>
+			<h2><?php echo esc_html__('Strings', 'alba-multilingual'); ?></h2>
 			<?php $this->strings_status(); ?>
 
-			<h2><?php echo esc_html__('Quick help', 'alba'); ?></h2>
+			<h2><?php echo esc_html__('Quick help', 'alba-multilingual'); ?></h2>
 			<table class="widefat striped" style="max-width:900px">
 				<tbody>
-					<tr><td><strong><?php echo esc_html__('Language switcher', 'alba'); ?></strong></td><td><?php echo esc_html__('Block "Language switcher" (widgets), shortcode', 'alba'); ?> <code>[alba_switcher style="dropdown" display="code"]</code><?php echo esc_html__(', function', 'alba'); ?> <code>alba_switcher()</code><?php echo esc_html__(', or automatically appended to the menu or block navigation (Settings).', 'alba'); ?></td></tr>
-					<tr><td><strong><?php echo esc_html__('Posts & pages', 'alba'); ?></strong></td><td><?php echo esc_html__('In the editor, box "Language & Translations": translate in the side-by-side editor (red ⟳ in the language code = original changed). The lists have the "Languages" column and the language filter.', 'alba'); ?></td></tr>
-					<tr><td><strong><?php echo esc_html__('Taxonomies', 'alba'); ?></strong></td><td><?php echo esc_html__('Categories, tags & co.: language per term, translations in the edit form. In the editor, the selection only shows terms in the post\'s language.', 'alba'); ?></td></tr>
-					<tr><td><strong><?php echo esc_html__('Theme texts', 'alba'); ?></strong></td><td><code>alba__('Text', 'Domain', 'name')</code>, <code>alba_e()</code>, <code>[alba_string domain="Theme"]Text[/alba_string]</code> <?php echo esc_html__('or gettext scan under Strings.', 'alba'); ?></td></tr>
-					<tr><td><strong><?php echo esc_html__('For developers', 'alba'); ?></strong></td><td><code>alba_current_lang()</code>, <code>alba_get_translation($post_id, $lang)</code>, <code>alba_get_term_translation($term_id, $lang)</code>.</td></tr>
+					<tr><td><strong><?php echo esc_html__('Language switcher', 'alba-multilingual'); ?></strong></td><td><?php echo esc_html__('Block "Language switcher" (widgets), shortcode', 'alba-multilingual'); ?> <code>[alba_switcher style="dropdown" display="code"]</code><?php echo esc_html__(', function', 'alba-multilingual'); ?> <code>alba_switcher()</code><?php echo esc_html__(', or automatically appended to the menu or block navigation (Settings).', 'alba-multilingual'); ?></td></tr>
+					<tr><td><strong><?php echo esc_html__('Posts & pages', 'alba-multilingual'); ?></strong></td><td><?php echo esc_html__('In the editor, box "Language & Translations": translate in the side-by-side editor (red ⟳ in the language code = original changed). The lists have the "Languages" column and the language filter.', 'alba-multilingual'); ?></td></tr>
+					<tr><td><strong><?php echo esc_html__('Taxonomies', 'alba-multilingual'); ?></strong></td><td><?php echo esc_html__('Categories, tags & co.: language per term, translations in the edit form. In the editor, the selection only shows terms in the post\'s language.', 'alba-multilingual'); ?></td></tr>
+					<tr><td><strong><?php echo esc_html__('Theme texts', 'alba-multilingual'); ?></strong></td><td><code>alba__('Text', 'Domain', 'name')</code>, <code>alba_e()</code>, <code>[alba_string domain="Theme"]Text[/alba_string]</code> <?php echo esc_html__('or gettext scan under Strings.', 'alba-multilingual'); ?></td></tr>
+					<tr><td><strong><?php echo esc_html__('For developers', 'alba-multilingual'); ?></strong></td><td><code>alba_current_lang()</code>, <code>alba_get_translation($post_id, $lang)</code>, <code>alba_get_term_translation($term_id, $lang)</code>.</td></tr>
 				</tbody>
 			</table>
 		</div>
@@ -209,9 +209,9 @@ class ALBA_Dashboard {
 		}
 		$o = $this->open_texts();
 		?>
-		<h2><?php echo esc_html__('Open texts', 'alba'); ?></h2>
+		<h2><?php echo esc_html__('Open texts', 'alba-multilingual'); ?></h2>
 		<table class="widefat striped" style="max-width:900px">
-			<thead><tr><th><?php echo esc_html__('Language', 'alba'); ?></th><th><?php echo esc_html__('Open', 'alba'); ?></th><th><?php echo esc_html__('Translated', 'alba'); ?></th><th style="width:30%"><?php echo esc_html__('Progress', 'alba'); ?></th><th><?php echo esc_html__('Affected content', 'alba'); ?></th></tr></thead>
+			<thead><tr><th><?php echo esc_html__('Language', 'alba-multilingual'); ?></th><th><?php echo esc_html__('Open', 'alba-multilingual'); ?></th><th><?php echo esc_html__('Translated', 'alba-multilingual'); ?></th><th style="width:30%"><?php echo esc_html__('Progress', 'alba-multilingual'); ?></th><th><?php echo esc_html__('Affected content', 'alba-multilingual'); ?></th></tr></thead>
 			<tbody>
 			<?php foreach ($o['langs'] as $code => $s) :
 				$done = max(0, $s['total'] - $s['open']);
@@ -220,7 +220,7 @@ class ALBA_Dashboard {
 				<tr>
 					<td><strong><?php echo esc_html($c->langs[$code]['name']); ?></strong></td>
 					<td><?php echo $s['open'] > 0 ? '<strong style="color:#b32d2e">' . (int) $s['open'] . '</strong>' : '<span style="color:#1e8a3c">0</span>'; ?></td>
-					<td><?php echo (int) $done; ?> <?php echo esc_html__('of', 'alba'); ?> <?php echo (int) $s['total']; ?></td>
+					<td><?php echo (int) $done; ?> <?php echo esc_html__('of', 'alba-multilingual'); ?> <?php echo (int) $s['total']; ?></td>
 					<td><div style="background:#e0e0e0;border-radius:4px;height:10px;overflow:hidden"><div style="width:<?php echo (int) $pct; ?>%;height:10px;background:<?php echo $pct >= 100 ? '#1e8a3c' : '#2271b1'; ?>"></div></div><span style="font-size:12px;color:#646970"><?php echo (int) $pct; ?> %</span></td>
 					<td><?php echo (int) $s['pages']; ?></td>
 				</tr>
@@ -228,16 +228,16 @@ class ALBA_Dashboard {
 			</tbody>
 		</table>
 		<?php if ($o['top']) : ?>
-			<p style="margin-top:10px"><strong><?php echo esc_html__('Most open texts:', 'alba'); ?></strong>
+			<p style="margin-top:10px"><strong><?php echo esc_html__('Most open texts:', 'alba-multilingual'); ?></strong>
 			<?php
 			$bits = [];
 			foreach ($o['top'] as $t) {
-				$bits[] = '<a href="' . esc_url($c->editor->url($t[1], $t[2])) . '">' . esc_html(($t[3] !== '' ? $t[3] : __('(no title)', 'alba')) . ' (' . strtoupper($t[2]) . ')') . '</a> <span style="color:#b32d2e">' . (int) $t[0] . '</span>';
+				$bits[] = '<a href="' . esc_url($c->editor->url($t[1], $t[2])) . '">' . esc_html(($t[3] !== '' ? $t[3] : __('(no title)', 'alba-multilingual')) . ' (' . strtoupper($t[2]) . ')') . '</a> <span style="color:#b32d2e">' . (int) $t[0] . '</span>';
 			}
 			echo implode(' · ', $bits); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each part is escaped above.
 			?></p>
 		<?php endif; ?>
-		<p class="description"><?php echo esc_html__('Counted are titles, excerpts, SEO texts and all text sections (including alt texts, block and field texts) of published originals that are not yet translated into this language. Content with its own translation post is not counted.', 'alba'); ?><?php echo $o['partial'] ? ' <strong>' . esc_html__('Partially calculated', 'alba') . '</strong> ' . esc_html__('(very many items), it continues on the next visit.', 'alba') : ''; ?></p>
+		<p class="description"><?php echo esc_html__('Counted are titles, excerpts, SEO texts and all text sections (including alt texts, block and field texts) of published originals that are not yet translated into this language. Content with its own translation post is not counted.', 'alba-multilingual'); ?><?php echo $o['partial'] ? ' <strong>' . esc_html__('Partially calculated', 'alba-multilingual') . '</strong> ' . esc_html__('(very many items), it continues on the next visit.', 'alba-multilingual') : ''; ?></p>
 		<?php
 	}
 
@@ -380,18 +380,18 @@ class ALBA_Dashboard {
 		}
 
 		if (!$rows) {
-			echo '<p>' . esc_html__('No translatable content types selected.', 'alba') . '</p>';
+			echo '<p>' . esc_html__('No translatable content types selected.', 'alba-multilingual') . '</p>';
 			return;
 		}
 		?>
 		<table class="widefat striped" style="max-width:900px">
 			<thead>
 				<tr>
-					<th><?php echo esc_html__('Content', 'alba'); ?></th>
+					<th><?php echo esc_html__('Content', 'alba-multilingual'); ?></th>
 					<?php foreach ($c->langs as $code => $l) : ?>
 						<th><?php echo esc_html($l['name']); ?></th>
 					<?php endforeach; ?>
-					<th><?php echo esc_html__('Total', 'alba'); ?></th>
+					<th><?php echo esc_html__('Total', 'alba-multilingual'); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -402,13 +402,13 @@ class ALBA_Dashboard {
 						<td>
 							<a href="<?php echo esc_url(call_user_func($r['link'], $code)); ?>"><?php echo (int) $r['count'][$code]; ?></a>
 							<?php if ($r['old'][$code] > 0) : ?>
-								<span style="color:#d63638" title="<?php echo esc_attr__('The original was changed after the last translation', 'alba'); ?>"> · <?php echo (int) $r['old'][$code]; ?> <span class="dashicons dashicons-update" style="font-size:14px;width:14px;height:14px;vertical-align:text-bottom"></span> <?php echo esc_html__('outdated', 'alba'); ?></span>
+								<span style="color:#d63638" title="<?php echo esc_attr__('The original was changed after the last translation', 'alba-multilingual'); ?>"> · <?php echo (int) $r['old'][$code]; ?> <span class="dashicons dashicons-update" style="font-size:14px;width:14px;height:14px;vertical-align:text-bottom"></span> <?php echo esc_html__('outdated', 'alba-multilingual'); ?></span>
 							<?php endif; ?>
 							<?php if ($r['draft'][$code] > 0) : ?>
-								<span style="color:#996800" title="<?php echo esc_attr__('Saved in the editor but not yet published on the frontend', 'alba'); ?>"> · <?php echo (int) $r['draft'][$code]; ?> <?php echo esc_html__('not published', 'alba'); ?></span>
+								<span style="color:#996800" title="<?php echo esc_attr__('Saved in the editor but not yet published on the frontend', 'alba-multilingual'); ?>"> · <?php echo (int) $r['draft'][$code]; ?> <?php echo esc_html__('not published', 'alba-multilingual'); ?></span>
 							<?php endif; ?>
 							<?php if ($r['missing'][$code] > 0 && count($c->langs) > 1) : ?>
-								<span style="color:#b32d2e" title="<?php echo esc_attr__('Content for which there is no translation in this language yet', 'alba'); ?>"> · <?php echo (int) $r['missing'][$code]; ?> <?php echo esc_html__('missing', 'alba'); ?></span>
+								<span style="color:#b32d2e" title="<?php echo esc_attr__('Content for which there is no translation in this language yet', 'alba-multilingual'); ?>"> · <?php echo (int) $r['missing'][$code]; ?> <?php echo esc_html__('missing', 'alba-multilingual'); ?></span>
 							<?php endif; ?>
 						</td>
 					<?php endforeach; ?>
@@ -417,7 +417,7 @@ class ALBA_Dashboard {
 			<?php endforeach; ?>
 			</tbody>
 		</table>
-		<p class="description"><?php echo esc_html__('The number per language covers content in this language and content translated in the side-by-side editor (published).', 'alba'); ?> <strong><?php echo esc_html__('outdated', 'alba'); ?></strong><?php echo esc_html__(': the original was changed after the last translation.', 'alba'); ?> <strong><?php echo esc_html__('not published', 'alba'); ?></strong><?php echo esc_html__(': saved in the editor, not yet visible on the frontend.', 'alba'); ?> <strong><?php echo esc_html__('missing', 'alba'); ?></strong><?php echo esc_html__(': no translation yet. "Total" counts originals and separate translation posts, including drafts and private content. At most', 'alba'); ?> <?php echo (int) self::LIMIT; ?> <?php echo esc_html__('entries per type are counted, and for "outdated" at most', 'alba'); ?> <?php echo (int) self::OLD_CHECK; ?>.</p>
+		<p class="description"><?php echo esc_html__('The number per language covers content in this language and content translated in the side-by-side editor (published).', 'alba-multilingual'); ?> <strong><?php echo esc_html__('outdated', 'alba-multilingual'); ?></strong><?php echo esc_html__(': the original was changed after the last translation.', 'alba-multilingual'); ?> <strong><?php echo esc_html__('not published', 'alba-multilingual'); ?></strong><?php echo esc_html__(': saved in the editor, not yet visible on the frontend.', 'alba-multilingual'); ?> <strong><?php echo esc_html__('missing', 'alba-multilingual'); ?></strong><?php echo esc_html__(': no translation yet. "Total" counts originals and separate translation posts, including drafts and private content. At most', 'alba-multilingual'); ?> <?php echo (int) self::LIMIT; ?> <?php echo esc_html__('entries per type are counted, and for "outdated" at most', 'alba-multilingual'); ?> <?php echo (int) self::OLD_CHECK; ?>.</p>
 		<?php
 	}
 
@@ -435,7 +435,7 @@ class ALBA_Dashboard {
 		}
 		echo '<p>';
 		if ($all) {
-			echo esc_html(count($all) . __(' strings captured. Without translation: ', 'alba'));
+			echo esc_html(count($all) . __(' strings captured. Without translation: ', 'alba-multilingual'));
 			$bits = [];
 			foreach ($c->langs as $code => $l) {
 				if ($code === $c->default) {
@@ -444,9 +444,9 @@ class ALBA_Dashboard {
 				$bits[] = $l['name'] . ' ' . $open[$code];
 			}
 			echo esc_html($bits ? implode(', ', $bits) : '–');
-			echo '. <a href="' . esc_url($this->url('alba-strings')) . '">' . esc_html__('Open strings', 'alba') . '</a>';
+			echo '. <a href="' . esc_url($this->url('alba-strings')) . '">' . esc_html__('Open strings', 'alba-multilingual') . '</a>';
 		} else {
-			echo '' . esc_html__('No strings captured yet.', 'alba') . ' <a href="' . esc_url($this->url('alba-strings')) . '">' . esc_html__('Open strings', 'alba') . '</a>';
+			echo '' . esc_html__('No strings captured yet.', 'alba-multilingual') . ' <a href="' . esc_url($this->url('alba-strings')) . '">' . esc_html__('Open strings', 'alba-multilingual') . '</a>';
 		}
 		echo '</p>';
 	}

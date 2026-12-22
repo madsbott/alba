@@ -136,63 +136,63 @@ class ALBA_Areas {
 		$targets = array_diff_key($c->langs, [$c->default => 1]);
 		?>
 		<section class="alba-card" data-tab="areas">
-			<header class="alba-card-h"><span class="dashicons dashicons-search"></span><div><h2><?php echo esc_html__('Search', 'alba'); ?></h2><p><?php echo esc_html__('What visitors find in their language.', 'alba'); ?></p></div></header>
+			<header class="alba-card-h"><span class="dashicons dashicons-search"></span><div><h2><?php echo esc_html__('Search', 'alba-multilingual'); ?></h2><p><?php echo esc_html__('What visitors find in their language.', 'alba-multilingual'); ?></p></div></header>
 			<div class="alba-card-b"><div class="alba-fields">
-				<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Search results', 'alba'); ?></div><div class="alba-ctl">
+				<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Search results', 'alba-multilingual'); ?></div><div class="alba-ctl">
 					<select name="alba_search">
-						<option value="1" <?php selected(self::search_on() ? '1' : '0', '1'); ?>><?php echo esc_html__('Current language only, include translation texts in the search', 'alba'); ?></option>
-						<option value="0" <?php selected(self::search_on() ? '1' : '0', '0'); ?>><?php echo esc_html__('Current language only, search original texts only', 'alba'); ?></option>
+						<option value="1" <?php selected(self::search_on() ? '1' : '0', '1'); ?>><?php echo esc_html__('Current language only, include translation texts in the search', 'alba-multilingual'); ?></option>
+						<option value="0" <?php selected(self::search_on() ? '1' : '0', '0'); ?>><?php echo esc_html__('Current language only, search original texts only', 'alba-multilingual'); ?></option>
 					</select>
-					<p class="alba-hint"><?php echo esc_html__('On the frontend, search only ever shows content in the visitor\'s current language. With the first setting, a search in another language also finds words from translations in the side-by-side editor (title, excerpt, texts), not only the original text. The search form stays in the language because the address carries the language prefix (', 'alba'); ?><code>/en/?s=…</code>).</p>
+					<p class="alba-hint"><?php echo esc_html__('On the frontend, search only ever shows content in the visitor\'s current language. With the first setting, a search in another language also finds words from translations in the side-by-side editor (title, excerpt, texts), not only the original text. The search form stays in the language because the address carries the language prefix (', 'alba-multilingual'); ?><code>/en/?s=…</code>).</p>
 				</div></div>
 			</div></div>
 		</section>
 
 		<section class="alba-card" data-tab="areas">
-			<header class="alba-card-h"><span class="dashicons dashicons-admin-comments"></span><div><h2><?php echo esc_html__('Comments', 'alba'); ?></h2><p><?php echo esc_html__('Comments separated by language.', 'alba'); ?></p></div></header>
+			<header class="alba-card-h"><span class="dashicons dashicons-admin-comments"></span><div><h2><?php echo esc_html__('Comments', 'alba-multilingual'); ?></h2><p><?php echo esc_html__('Comments separated by language.', 'alba-multilingual'); ?></p></div></header>
 			<div class="alba-card-b"><div class="alba-fields">
-				<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Display', 'alba'); ?></div><div class="alba-ctl">
+				<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Display', 'alba-multilingual'); ?></div><div class="alba-ctl">
 					<select name="alba_comments">
-						<option value="split" <?php selected(self::comments_split() ? 'split' : 'all', 'split'); ?>><?php echo esc_html__('Separate per language', 'alba'); ?></option>
-						<option value="all" <?php selected(self::comments_split() ? 'split' : 'all', 'all'); ?>><?php echo esc_html__('Show all comments in all languages', 'alba'); ?></option>
+						<option value="split" <?php selected(self::comments_split() ? 'split' : 'all', 'split'); ?>><?php echo esc_html__('Separate per language', 'alba-multilingual'); ?></option>
+						<option value="all" <?php selected(self::comments_split() ? 'split' : 'all', 'all'); ?>><?php echo esc_html__('Show all comments in all languages', 'alba-multilingual'); ?></option>
 					</select>
-					<p class="alba-hint"><?php echo esc_html__('New comments remember the language of the page they were written on. Visitors only see and count the comments of their own language (comment list, count, "Recent comments"). Existing comments without a language belong to the language of their post, which for side-by-side translations means the default language. In the backend, the comment list shows a "Language" column.', 'alba'); ?></p>
+					<p class="alba-hint"><?php echo esc_html__('New comments remember the language of the page they were written on. Visitors only see and count the comments of their own language (comment list, count, "Recent comments"). Existing comments without a language belong to the language of their post, which for side-by-side translations means the default language. In the backend, the comment list shows a "Language" column.', 'alba-multilingual'); ?></p>
 				</div></div>
 			</div></div>
 		</section>
 
 		<section class="alba-card" data-tab="areas">
-			<header class="alba-card-h"><span class="dashicons dashicons-welcome-widgets-menus"></span><div><h2><?php echo esc_html__('Widgets and blocks', 'alba'); ?></h2><p><?php echo esc_html__('Show content only in certain languages.', 'alba'); ?></p></div></header>
+			<header class="alba-card-h"><span class="dashicons dashicons-welcome-widgets-menus"></span><div><h2><?php echo esc_html__('Widgets and blocks', 'alba-multilingual'); ?></h2><p><?php echo esc_html__('Show content only in certain languages.', 'alba-multilingual'); ?></p></div></header>
 			<div class="alba-card-b">
-				<p><strong><?php echo esc_html__('Classic widgets', 'alba'); ?></strong> <?php echo esc_html__('(Appearance → Widgets): Every widget has a "Languages" field at the bottom. Nothing ticked = visible in all languages.', 'alba'); ?></p>
-				<p><strong><?php echo esc_html__('Blocks', 'alba'); ?></strong> <?php echo esc_html__('(editor, block widgets, Site Editor): In the block tab of the sidebar, every block has a "Languages" section. Use it to show a footer text or a group for one language only. For other languages, simply create a second block.', 'alba'); ?></p>
-				<p class="alba-hint"><?php echo esc_html__('The language switcher itself and all widgets without a selection remain unchanged.', 'alba'); ?></p>
+				<p><strong><?php echo esc_html__('Classic widgets', 'alba-multilingual'); ?></strong> <?php echo esc_html__('(Appearance → Widgets): Every widget has a "Languages" field at the bottom. Nothing ticked = visible in all languages.', 'alba-multilingual'); ?></p>
+				<p><strong><?php echo esc_html__('Blocks', 'alba-multilingual'); ?></strong> <?php echo esc_html__('(editor, block widgets, Site Editor): In the block tab of the sidebar, every block has a "Languages" section. Use it to show a footer text or a group for one language only. For other languages, simply create a second block.', 'alba-multilingual'); ?></p>
+				<p class="alba-hint"><?php echo esc_html__('The language switcher itself and all widgets without a selection remain unchanged.', 'alba-multilingual'); ?></p>
 			</div>
 		</section>
 
 		<section class="alba-card" data-tab="areas">
-			<header class="alba-card-h"><span class="dashicons dashicons-menu"></span><div><h2><?php echo esc_html__('Menus per language', 'alba'); ?></h2><p><?php echo esc_html__('For example, a separate footer menu for each language.', 'alba'); ?></p></div></header>
+			<header class="alba-card-h"><span class="dashicons dashicons-menu"></span><div><h2><?php echo esc_html__('Menus per language', 'alba-multilingual'); ?></h2><p><?php echo esc_html__('For example, a separate footer menu for each language.', 'alba-multilingual'); ?></p></div></header>
 			<div class="alba-card-b">
 				<?php if (!empty($_GET['alba_cn'])) :
 					$ck = isset($_GET['alba_ck']) && $_GET['alba_ck'] === 'nav' ? 'nav' : 'menu';
 					$ci = isset($_GET['alba_ci']) ? (int) $_GET['alba_ci'] : 0;
 					$edit = $ck === 'nav' ? admin_url('site-editor.php?postType=wp_navigation&postId=' . $ci . '&canvas=edit') : admin_url('nav-menus.php?action=edit&menu=' . $ci);
 					?>
-					<div class="notice notice-success inline"><p>„<?php echo esc_html(sanitize_text_field(wp_unslash($_GET['alba_cn']))); ?><?php echo esc_html__('" was created as a copy and assigned to the language.', 'alba'); ?> <a href="<?php echo esc_url($edit); ?>"><?php echo esc_html__('Edit menu items now', 'alba'); ?></a></p></div>
+					<div class="notice notice-success inline"><p>„<?php echo esc_html(sanitize_text_field(wp_unslash($_GET['alba_cn']))); ?><?php echo esc_html__('" was created as a copy and assigned to the language.', 'alba-multilingual'); ?> <a href="<?php echo esc_url($edit); ?>"><?php echo esc_html__('Edit menu items now', 'alba-multilingual'); ?></a></p></div>
 				<?php endif; ?>
-				<p><?php echo esc_html__('Choose, per menu and language, which other menu appears instead. This applies to theme locations (e.g. footer), navigation menu widgets and navigation blocks. "Create copy" creates a menu with the same items and assigns it; after that you only change what differs. Linked pages automatically point to their translation.', 'alba'); ?></p>
+				<p><?php echo esc_html__('Choose, per menu and language, which other menu appears instead. This applies to theme locations (e.g. footer), navigation menu widgets and navigation blocks. "Create copy" creates a menu with the same items and assigns it; after that you only change what differs. Linked pages automatically point to their translation.', 'alba-multilingual'); ?></p>
 				<?php
 				$rows = $this->menu_rows();
 				if (!$rows) :
 					?>
-					<p><em><?php echo esc_html__('There are no menus yet. Create one under Appearance → Menus.', 'alba'); ?></em></p>
+					<p><em><?php echo esc_html__('There are no menus yet. Create one under Appearance → Menus.', 'alba-multilingual'); ?></em></p>
 				<?php elseif (!$targets) : ?>
-					<p><em><?php echo esc_html__('First add a second language.', 'alba'); ?></em></p>
+					<p><em><?php echo esc_html__('First add a second language.', 'alba-multilingual'); ?></em></p>
 				<?php else :
 					$map = $this->map();
 					?>
 					<table class="widefat striped alba-langs">
-						<thead><tr><th><?php echo esc_html__('Menu', 'alba'); ?></th><th><?php echo esc_html__('Used in', 'alba'); ?></th><?php foreach ($targets as $code => $l) : ?><th><?php echo esc_html($l['name']); ?></th><?php endforeach; ?></tr></thead>
+						<thead><tr><th><?php echo esc_html__('Menu', 'alba-multilingual'); ?></th><th><?php echo esc_html__('Used in', 'alba-multilingual'); ?></th><?php foreach ($targets as $code => $l) : ?><th><?php echo esc_html($l['name']); ?></th><?php endforeach; ?></tr></thead>
 						<tbody>
 						<?php foreach ($rows as $r) : ?>
 							<tr>
@@ -203,7 +203,7 @@ class ALBA_Areas {
 									?>
 									<td>
 										<select name="alba_menu_map[<?php echo esc_attr($r['kind']); ?>][<?php echo (int) $r['id']; ?>][<?php echo esc_attr($code); ?>]">
-											<option value=""><?php echo esc_html__('– like original –', 'alba'); ?></option>
+											<option value=""><?php echo esc_html__('– like original –', 'alba-multilingual'); ?></option>
 											<?php foreach ($rows as $o) {
 												if ($o['kind'] !== $r['kind'] || $o['id'] === $r['id']) {
 													continue;
@@ -212,7 +212,7 @@ class ALBA_Areas {
 											} ?>
 										</select>
 										<?php if (!$cur) : ?>
-											<br><a href="<?php echo esc_url($this->copy_url($r['kind'], $r['id'], $code)); ?>"><?php echo esc_html__('Create copy', 'alba'); ?></a>
+											<br><a href="<?php echo esc_url($this->copy_url($r['kind'], $r['id'], $code)); ?>"><?php echo esc_html__('Create copy', 'alba-multilingual'); ?></a>
 										<?php endif; ?>
 									</td>
 								<?php endforeach; ?>
@@ -220,7 +220,7 @@ class ALBA_Areas {
 						<?php endforeach; ?>
 						</tbody>
 					</table>
-					<p class="alba-hint"><?php echo esc_html__('Changes to the selection take effect after "Save changes". "Create copy" saves immediately and reloads the page; unsaved changes next to it are lost.', 'alba'); ?></p>
+					<p class="alba-hint"><?php echo esc_html__('Changes to the selection take effect after "Save changes". "Create copy" saves immediately and reloads the page; unsaved changes next to it are lost.', 'alba-multilingual'); ?></p>
 				<?php endif; ?>
 			</div>
 		</section>
@@ -242,7 +242,7 @@ class ALBA_Areas {
 		}
 		$navs = get_posts(['post_type' => 'wp_navigation', 'post_status' => ['publish', 'draft'], 'posts_per_page' => 100, 'orderby' => 'title', 'order' => 'ASC', 'no_found_rows' => true, 'alba_skip' => 1]);
 		foreach ($navs as $p) {
-			$rows[] = ['kind' => 'nav', 'id' => (int) $p->ID, 'name' => $p->post_title !== '' ? $p->post_title : __('Navigation #', 'alba') . $p->ID, 'where' => ''];
+			$rows[] = ['kind' => 'nav', 'id' => (int) $p->ID, 'name' => $p->post_title !== '' ? $p->post_title : __('Navigation #', 'alba-multilingual') . $p->ID, 'where' => ''];
 		}
 		return $rows;
 	}
@@ -254,14 +254,14 @@ class ALBA_Areas {
 	public function copy_menu() {
 		check_admin_referer('alba_menu_copy');
 		if (!current_user_can('edit_theme_options')) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		$c = $this->core;
 		$kind = isset($_GET['kind']) && $_GET['kind'] === 'nav' ? 'nav' : 'menu';
 		$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 		$lang = isset($_GET['lang']) ? sanitize_key(wp_unslash($_GET['lang'])) : '';
 		if (!isset($c->langs[$lang]) || $lang === $c->default || !$this->menu_exists($kind, $id)) {
-			wp_die(esc_html__('Invalid input.', 'alba'));
+			wp_die(esc_html__('Invalid input.', 'alba-multilingual'));
 		}
 		$suffix = ' (' . strtoupper($lang) . ')';
 		if ($kind === 'menu') {
@@ -298,7 +298,7 @@ class ALBA_Areas {
 			}
 		} else {
 			$src = get_post($id);
-			$name = ($src->post_title !== '' ? $src->post_title : __('Navigation', 'alba')) . $suffix;
+			$name = ($src->post_title !== '' ? $src->post_title : __('Navigation', 'alba-multilingual')) . $suffix;
 			$new = wp_insert_post(['post_type' => 'wp_navigation', 'post_status' => 'publish', 'post_title' => $name, 'post_content' => $src->post_content], true);
 			if (is_wp_error($new)) {
 				wp_die(esc_html($new->get_error_message()));
@@ -512,7 +512,7 @@ class ALBA_Areas {
 		foreach ($cols as $k => $v) {
 			$out[$k] = $v;
 			if ($k === 'comment') {
-				$out['alba_lang'] = __('Language', 'alba');
+				$out['alba_lang'] = __('Language', 'alba-multilingual');
 			}
 		}
 		return $out;
@@ -541,11 +541,11 @@ class ALBA_Areas {
 			return;
 		}
 		$sel = (isset($instance['alba_langs']) && is_array($instance['alba_langs'])) ? $instance['alba_langs'] : [];
-		echo '<p class="alba-wl" style="border-top:1px solid #dcdcde;padding-top:8px"><strong>' . esc_html__('Languages', 'alba') . '</strong><br>';
+		echo '<p class="alba-wl" style="border-top:1px solid #dcdcde;padding-top:8px"><strong>' . esc_html__('Languages', 'alba-multilingual') . '</strong><br>';
 		foreach ($c->langs as $code => $l) {
 			echo '<label style="margin-right:10px"><input type="checkbox" name="' . esc_attr($widget->get_field_name('alba_langs')) . '[]" value="' . esc_attr($code) . '"' . checked(in_array($code, $sel, true), true, false) . '> ' . esc_html($l['name']) . '</label>';
 		}
-		echo '<br><span class="description">' . esc_html__('Nothing selected: visible in all languages.', 'alba') . '</span></p>';
+		echo '<br><span class="description">' . esc_html__('Nothing selected: visible in all languages.', 'alba-multilingual') . '</span></p>';
 	}
 
 	public function widget_update($instance, $new, $old, $widget) {

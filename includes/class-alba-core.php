@@ -573,7 +573,7 @@ class ALBA_Core {
 	public function duplicate_post($id, $lang, $auto = false) {
 		$src = get_post($id);
 		if (!$src || !isset($this->langs[$lang]) || !$this->is_translatable($src->post_type)) {
-			return new WP_Error('alba', __('This content cannot be translated.', 'alba'));
+			return new WP_Error('alba', __('This content cannot be translated.', 'alba-multilingual'));
 		}
 		$existing = $this->translation($id, $lang, false);
 		if ($existing) {

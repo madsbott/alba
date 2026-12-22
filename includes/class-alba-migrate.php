@@ -128,7 +128,7 @@ class ALBA_Migrate {
 		$ids = get_option('alba_migrate_users');
 		if (is_array($ids)) {
 			if (!get_role(ALBA_Roles::ROLE)) {
-				add_role(ALBA_Roles::ROLE, __('Translator', 'alba'), ['read' => true, ALBA_Roles::CAP => true]);
+				add_role(ALBA_Roles::ROLE, __('Translator', 'alba-multilingual'), ['read' => true, ALBA_Roles::CAP => true]);
 			}
 			foreach ($ids as $id) {
 				$u = get_userdata((int) $id);

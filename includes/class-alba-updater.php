@@ -190,7 +190,7 @@ class ALBA_Updater {
 		if (!$info) {
 			return $result;
 		}
-		$changelog = trim($info['changelog']) !== '' ? wpautop(esc_html($info['changelog'])) : '<p>' . esc_html__('No details given.', 'alba') . '</p>';
+		$changelog = trim($info['changelog']) !== '' ? wpautop(esc_html($info['changelog'])) : '<p>' . esc_html__('No details given.', 'alba-multilingual') . '</p>';
 		return (object) [
 			'name'          => 'Alba',
 			'slug'          => self::SLUG,
@@ -202,7 +202,7 @@ class ALBA_Updater {
 			'requires_php'  => $info['requires_php'],
 			'download_link' => $info['download_url'],
 			'sections'      => [
-				'description' => '<p>' . esc_html__('Lean multilingual plugin: languages, posts, taxonomies, strings, .po import/export and block navigation.', 'alba') . '</p>',
+				'description' => '<p>' . esc_html__('Lean multilingual plugin: languages, posts, taxonomies, strings, .po import/export and block navigation.', 'alba-multilingual') . '</p>',
 				'changelog'   => $changelog,
 			],
 		];
@@ -224,7 +224,7 @@ class ALBA_Updater {
 		if ($wp_filesystem->move($source, $new, true)) {
 			return $new;
 		}
-		return new WP_Error('alba_update', __('The plugin folder could not be renamed.', 'alba'));
+		return new WP_Error('alba_update', __('The plugin folder could not be renamed.', 'alba-multilingual'));
 	}
 
 	public function after($upgrader, $options) {
@@ -258,7 +258,7 @@ class ALBA_Updater {
 
 	public function row_meta($meta, $file) {
 		if ($file === plugin_basename(ALBA_FILE) && current_user_can('update_plugins')) {
-			$meta[] = '<a href="' . esc_url(self::check_url()) . __('">Check for updates</a>', 'alba');
+			$meta[] = '<a href="' . esc_url(self::check_url()) . __('">Check for updates</a>', 'alba-multilingual');
 		}
 		return $meta;
 	}
@@ -266,7 +266,7 @@ class ALBA_Updater {
 	public function handle_check() {
 		check_admin_referer('alba_check_update');
 		if (!current_user_can('update_plugins')) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		delete_site_transient(self::CACHE);
 		delete_site_transient('update_plugins');
@@ -297,19 +297,19 @@ class ALBA_Updater {
 		$v = isset($_GET['alba_v']) ? sanitize_text_field(wp_unslash($_GET['alba_v'])) : '';
 		switch ($state) {
 			case 'new':
-				$msg = __('Alba: Version ', 'alba') . $v . __(' is available. You can update it now in the plugin list.', 'alba');
+				$msg = __('Alba: Version ', 'alba-multilingual') . $v . __(' is available. You can update it now in the plugin list.', 'alba-multilingual');
 				$type = 'success';
 				break;
 			case 'current':
-				$msg = __('Alba is up to date (version ', 'alba') . ALBA_VERSION . ').';
+				$msg = __('Alba is up to date (version ', 'alba-multilingual') . ALBA_VERSION . ').';
 				$type = 'info';
 				break;
 			case 'nosource':
-				$msg = __('Alba: No update source is set (Languages > Settings > Updates).', 'alba');
+				$msg = __('Alba: No update source is set (Languages > Settings > Updates).', 'alba-multilingual');
 				$type = 'warning';
 				break;
 			default:
-				$msg = __('Alba: The update source could not be read. Please check the address and release.', 'alba');
+				$msg = __('Alba: The update source could not be read. Please check the address and release.', 'alba-multilingual');
 				$type = 'error';
 		}
 		echo '<div class="notice notice-' . esc_attr($type) . ' is-dismissible"><p>' . esc_html($msg) . '</p></div>';

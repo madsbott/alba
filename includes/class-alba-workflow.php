@@ -67,7 +67,7 @@ class ALBA_Workflow {
 	}
 
 	public function status_label($st) {
-		return $st === 'review' ? __('For review', 'alba') : ($st === 'open' ? __('In progress', 'alba') : '');
+		return $st === 'review' ? __('For review', 'alba-multilingual') : ($st === 'open' ? __('In progress', 'alba-multilingual') : '');
 	}
 
 	/** Users an assignment can be assigned to */
@@ -90,11 +90,11 @@ class ALBA_Workflow {
 		$c = $this->core;
 		$post = get_post((int) $id);
 		if (!$post || !isset($c->langs[$lang]) || $lang === $c->default || !$c->is_translatable($post->post_type)) {
-			return __('Invalid content or language.', 'alba');
+			return __('Invalid content or language.', 'alba-multilingual');
 		}
 		$uid = (int) $uid;
 		if ($uid && !$this->valid_user($uid)) {
-			return __('The user may not translate.', 'alba');
+			return __('The user may not translate.', 'alba-multilingual');
 		}
 		$due = $this->valid_due($due) ? $due : '';
 		$w = $this->get($id, $lang);
@@ -236,7 +236,7 @@ class ALBA_Workflow {
 
 	private function line($post, $lang) {
 		$c = $this->core;
-		$t = $post->post_title !== '' ? $post->post_title : __('(no title)', 'alba');
+		$t = $post->post_title !== '' ? $post->post_title : __('(no title)', 'alba-multilingual');
 		return $t . ' (' . $c->langs[$c->default]['name'] . ' → ' . $c->langs[$lang]['name'] . ')';
 	}
 
@@ -246,19 +246,19 @@ class ALBA_Workflow {
 
 	private function due_text($w) {
 		return $w['due'] !== '' ? __('
-Deadline: ', 'alba') . wp_date('d.m.Y', strtotime($w['due'] . ' 12:00:00')) : '';
+Deadline: ', 'alba-multilingual') . wp_date('d.m.Y', strtotime($w['due'] . ' 12:00:00')) : '';
 	}
 
 	private function mail_assign($post, $lang, $uid, $w) {
 		$to = $this->user_mail($uid);
 		$by = get_userdata((int) $w['by']);
-		$this->send($to, __('New translation assignment: ', 'alba') . $post->post_title, __('A translation has been assigned to you:
+		$this->send($to, __('New translation assignment: ', 'alba-multilingual') . $post->post_title, __('A translation has been assigned to you:
 
-', 'alba') . $this->line($post, $lang) . $this->due_text($w) . ($by ? __('
-Assigned by: ', 'alba') . $by->display_name : '') . __('
+', 'alba-multilingual') . $this->line($post, $lang) . $this->due_text($w) . ($by ? __('
+Assigned by: ', 'alba-multilingual') . $by->display_name : '') . __('
 
 To translate:
-', 'alba') . $this->link($post, $lang) . "\n");
+', 'alba-multilingual') . $this->link($post, $lang) . "\n");
 	}
 
 	private function mail_review($post, $lang, $w) {
@@ -271,23 +271,23 @@ To translate:
 			$to[] = get_option('admin_email');
 		}
 		$me = wp_get_current_user();
-		$this->send($to, __('For review: ', 'alba') . $post->post_title, ($me && $me->ID ? $me->display_name : __('A translator', 'alba')) . __(' has submitted a translation for review:
+		$this->send($to, __('For review: ', 'alba-multilingual') . $post->post_title, ($me && $me->ID ? $me->display_name : __('A translator', 'alba-multilingual')) . __(' has submitted a translation for review:
 
-', 'alba') . $this->line($post, $lang) . __('
+', 'alba-multilingual') . $this->line($post, $lang) . __('
 
 Review and publish:
-', 'alba') . $this->link($post, $lang) . "\n");
+', 'alba-multilingual') . $this->link($post, $lang) . "\n");
 	}
 
 	private function mail_stale($post, $lang, $w) {
 		$to = $this->cc();
 		$to[] = $this->user_mail($w['to']);
-		$this->send($to, __('Original changed: ', 'alba') . $post->post_title, __('The original was changed after the translation. The translation is outdated:
+		$this->send($to, __('Original changed: ', 'alba-multilingual') . $post->post_title, __('The original was changed after the translation. The translation is outdated:
 
-', 'alba') . $this->line($post, $lang) . $this->due_text($w) . __('
+', 'alba-multilingual') . $this->line($post, $lang) . $this->due_text($w) . __('
 
 Revise the translation:
-', 'alba') . $this->link($post, $lang) . "\n");
+', 'alba-multilingual') . $this->link($post, $lang) . "\n");
 	}
 
 	private function mail_due($post, $lang, $w, $overdue) {
@@ -295,26 +295,26 @@ Revise the translation:
 		if ($overdue) {
 			$to = array_merge($to, $this->cc());
 		}
-		$this->send($to, ($overdue ? __('Overdue: ', 'alba') : __('Deadline tomorrow: ', 'alba')) . $post->post_title, ($overdue ? __('The deadline for this translation has passed:
+		$this->send($to, ($overdue ? __('Overdue: ', 'alba-multilingual') : __('Deadline tomorrow: ', 'alba-multilingual')) . $post->post_title, ($overdue ? __('The deadline for this translation has passed:
 
-', 'alba') : __('Tomorrow is the deadline for this translation:
+', 'alba-multilingual') : __('Tomorrow is the deadline for this translation:
 
-', 'alba')) . $this->line($post, $lang) . $this->due_text($w) . __('
+', 'alba-multilingual')) . $this->line($post, $lang) . $this->due_text($w) . __('
 
 To translate:
-', 'alba') . $this->link($post, $lang) . "\n");
+', 'alba-multilingual') . $this->link($post, $lang) . "\n");
 	}
 
 	private function mail_return($post, $lang, $w) {
-		$this->send($this->user_mail($w['to']), __('Translation returned: ', 'alba') . $post->post_title, __('Your submitted translation has been returned for revision:
+		$this->send($this->user_mail($w['to']), __('Translation returned: ', 'alba-multilingual') . $post->post_title, __('Your submitted translation has been returned for revision:
 
-', 'alba') . $this->line($post, $lang) . ($w['note'] !== '' ? __('
+', 'alba-multilingual') . $this->line($post, $lang) . ($w['note'] !== '' ? __('
 
 Note:
-', 'alba') . $w['note'] : '') . __('
+', 'alba-multilingual') . $w['note'] : '') . __('
 
 To revise:
-', 'alba') . $this->link($post, $lang) . "\n");
+', 'alba-multilingual') . $this->link($post, $lang) . "\n");
 	}
 
 	/* ---------------------------------------------------------------
@@ -331,12 +331,12 @@ To revise:
 		$lang = isset($_POST['lang']) ? sanitize_key(wp_unslash($_POST['lang'])) : '';
 		check_admin_referer('alba_wf_' . $id . '_' . $lang);
 		if (!current_user_can('edit_others_posts') || !$this->core->roles->can_translate($id, $lang)) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		$uid = isset($_POST['to']) ? (int) $_POST['to'] : 0;
 		$due = isset($_POST['due']) ? sanitize_text_field(wp_unslash($_POST['due'])) : '';
 		$r = $this->assign($id, $lang, $uid, $due);
-		$this->back($id, $lang, $r === true ? ($uid ? __('Assignment created.', 'alba') : __('Assignment removed.', 'alba')) : $r);
+		$this->back($id, $lang, $r === true ? ($uid ? __('Assignment created.', 'alba-multilingual') : __('Assignment removed.', 'alba-multilingual')) : $r);
 	}
 
 	public function handle_return() {
@@ -344,7 +344,7 @@ To revise:
 		$lang = isset($_POST['lang']) ? sanitize_key(wp_unslash($_POST['lang'])) : '';
 		check_admin_referer('alba_wf_' . $id . '_' . $lang);
 		if (!$this->core->roles->can_translate($id, $lang) || !$this->core->roles->can_publish($id)) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		$w = $this->get($id, $lang);
 		$w['st'] = 'open';
@@ -353,7 +353,7 @@ To revise:
 		if ($w['to']) {
 			$this->mail_return(get_post($id), $lang, $w);
 		}
-		$this->back($id, $lang, __('Returned for revision.', 'alba'));
+		$this->back($id, $lang, __('Returned for revision.', 'alba-multilingual'));
 	}
 
 	/** Box above the editor: responsible person, deadline, status; forms for editors */
@@ -372,12 +372,12 @@ To revise:
 		}
 		?>
 		<div class="alba-wf" style="background:#fff;border:1px solid #dcdcde;border-left:4px solid <?php echo $w['st'] === 'review' ? '#dba617' : '#2271b1'; ?>;padding:10px 14px;margin:12px 0;max-width:1100px">
-			<strong><?php echo esc_html__('Assignment', 'alba'); ?></strong> <?php echo esc_html__('· Assigned to:', 'alba'); ?> <strong><?php echo esc_html($u ? $u->display_name : esc_html__('nobody', 'alba')); ?></strong> <?php echo esc_html__('· Deadline:', 'alba'); ?> <strong<?php echo $overdue ? ' style="color:#b32d2e"' : ''; ?>><?php echo $w['due'] !== '' ? esc_html(wp_date('d.m.Y', strtotime($w['due'] . ' 12:00:00'))) . ($overdue ? esc_html__(' (overdue)', 'alba') : '') : esc_html__('none', 'alba'); ?></strong>
-			<?php if ($w['st'] !== '') : ?> <?php echo esc_html__('· Status:', 'alba'); ?> <strong><?php echo esc_html($this->status_label($w['st'])); ?></strong><?php endif; ?>
+			<strong><?php echo esc_html__('Assignment', 'alba-multilingual'); ?></strong> <?php echo esc_html__('· Assigned to:', 'alba-multilingual'); ?> <strong><?php echo esc_html($u ? $u->display_name : esc_html__('nobody', 'alba-multilingual')); ?></strong> <?php echo esc_html__('· Deadline:', 'alba-multilingual'); ?> <strong<?php echo $overdue ? ' style="color:#b32d2e"' : ''; ?>><?php echo $w['due'] !== '' ? esc_html(wp_date('d.m.Y', strtotime($w['due'] . ' 12:00:00'))) . ($overdue ? esc_html__(' (overdue)', 'alba-multilingual') : '') : esc_html__('none', 'alba-multilingual'); ?></strong>
+			<?php if ($w['st'] !== '') : ?> <?php echo esc_html__('· Status:', 'alba-multilingual'); ?> <strong><?php echo esc_html($this->status_label($w['st'])); ?></strong><?php endif; ?>
 			<?php if ($w['st'] === 'review') : ?>
-				<?php echo $can_pub ? '<br><span class="description">' . esc_html__('Review, correct if necessary, then tick "Show on the frontend" and save. This completes the assignment.', 'alba') . '</span>' : '<br><span class="description">' . esc_html__('Submitted. An editor will review the translation.', 'alba') . '</span>'; ?>
+				<?php echo $can_pub ? '<br><span class="description">' . esc_html__('Review, correct if necessary, then tick "Show on the frontend" and save. This completes the assignment.', 'alba-multilingual') . '</span>' : '<br><span class="description">' . esc_html__('Submitted. An editor will review the translation.', 'alba-multilingual') . '</span>'; ?>
 			<?php endif; ?>
-			<?php if ($w['note'] !== '' && $w['st'] === 'open') : ?><br><?php echo esc_html__('Reviewer\'s note:', 'alba'); ?> <em><?php echo esc_html($w['note']); ?></em><?php endif; ?>
+			<?php if ($w['note'] !== '' && $w['st'] === 'open') : ?><br><?php echo esc_html__('Reviewer\'s note:', 'alba-multilingual'); ?> <em><?php echo esc_html($w['note']); ?></em><?php endif; ?>
 
 			<?php if ($can_assign) : ?>
 				<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -386,11 +386,11 @@ To revise:
 					<input type="hidden" name="lang" value="<?php echo esc_attr($lang); ?>">
 					<?php wp_nonce_field('alba_wf_' . $id . '_' . $lang); ?>
 					<select name="to">
-						<option value="0"><?php echo esc_html__('– nobody –', 'alba'); ?></option>
+						<option value="0"><?php echo esc_html__('– nobody –', 'alba-multilingual'); ?></option>
 						<?php foreach ($this->users() as $usr) : ?><option value="<?php echo (int) $usr->ID; ?>" <?php selected((int) $w['to'], (int) $usr->ID); ?>><?php echo esc_html($usr->display_name); ?></option><?php endforeach; ?>
 					</select>
 					<input type="date" name="due" value="<?php echo esc_attr($w['due']); ?>">
-					<button class="button"><?php echo esc_html__('Assign', 'alba'); ?></button>
+					<button class="button"><?php echo esc_html__('Assign', 'alba-multilingual'); ?></button>
 				</form>
 			<?php endif; ?>
 			<?php if ($w['st'] === 'review' && $can_pub) : ?>
@@ -399,8 +399,8 @@ To revise:
 					<input type="hidden" name="post" value="<?php echo (int) $id; ?>">
 					<input type="hidden" name="lang" value="<?php echo esc_attr($lang); ?>">
 					<?php wp_nonce_field('alba_wf_' . $id . '_' . $lang); ?>
-					<input type="text" name="note" class="regular-text" placeholder="<?php echo esc_attr__('Note for the translator (optional)', 'alba'); ?>">
-					<button class="button"><?php echo esc_html__('Return for revision', 'alba'); ?></button>
+					<input type="text" name="note" class="regular-text" placeholder="<?php echo esc_attr__('Note for the translator (optional)', 'alba-multilingual'); ?>">
+					<button class="button"><?php echo esc_html__('Return for revision', 'alba-multilingual'); ?></button>
 				</form>
 			<?php endif; ?>
 		</div>
@@ -429,17 +429,17 @@ To revise:
 	public function card() {
 		?>
 		<section class="alba-card" data-tab="lang">
-			<header class="alba-card-h"><span class="dashicons dashicons-email-alt"></span><div><h2><?php echo esc_html__('Assignments & notifications', 'alba'); ?></h2><p><?php echo esc_html__('Assign, deadlines, for review, emails.', 'alba'); ?></p></div></header>
+			<header class="alba-card-h"><span class="dashicons dashicons-email-alt"></span><div><h2><?php echo esc_html__('Assignments & notifications', 'alba-multilingual'); ?></h2><p><?php echo esc_html__('Assign, deadlines, for review, emails.', 'alba-multilingual'); ?></p></div></header>
 			<div class="alba-card-b">
-				<p><?php echo esc_html__('You assign translations in the translation editor or via bulk action in the "My translations" list. Translators submit finished texts "for review"; an editor approves or returns them.', 'alba'); ?></p>
+				<p><?php echo esc_html__('You assign translations in the translation editor or via bulk action in the "My translations" list. Translators submit finished texts "for review"; an editor approves or returns them.', 'alba-multilingual'); ?></p>
 				<div class="alba-fields">
-					<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Emails', 'alba'); ?></div><div class="alba-ctl">
-						<label><input type="checkbox" name="alba_wf_mail" value="1" <?php checked(get_option('alba_wf_mail', '1'), '1'); ?>> <?php echo esc_html__('Send notifications by email', 'alba'); ?></label>
-						<p class="alba-hint"><?php echo esc_html__('On assignment, submission for review, return, changed original after translation, and at the deadline (the day before and when overdue, once a day).', 'alba'); ?></p>
+					<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Emails', 'alba-multilingual'); ?></div><div class="alba-ctl">
+						<label><input type="checkbox" name="alba_wf_mail" value="1" <?php checked(get_option('alba_wf_mail', '1'), '1'); ?>> <?php echo esc_html__('Send notifications by email', 'alba-multilingual'); ?></label>
+						<p class="alba-hint"><?php echo esc_html__('On assignment, submission for review, return, changed original after translation, and at the deadline (the day before and when overdue, once a day).', 'alba-multilingual'); ?></p>
 					</div></div>
-					<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Additional address(es)', 'alba'); ?></div><div class="alba-ctl">
+					<div class="alba-field"><div class="alba-label"><?php echo esc_html__('Additional address(es)', 'alba-multilingual'); ?></div><div class="alba-ctl">
 						<input type="text" class="regular-text" name="alba_wf_cc" value="<?php echo esc_attr((string) get_option('alba_wf_cc', '')); ?>" placeholder="redaktion@example.com">
-						<p class="alba-hint"><?php echo esc_html__('Receives notifications about submitted translations, changed originals and overdue deadlines. Separate several addresses with commas. If empty, submissions go to the person who made the assignment (otherwise to the administrator address).', 'alba'); ?></p>
+						<p class="alba-hint"><?php echo esc_html__('Receives notifications about submitted translations, changed originals and overdue deadlines. Separate several addresses with commas. If empty, submissions go to the person who made the assignment (otherwise to the administrator address).', 'alba-multilingual'); ?></p>
 					</div></div>
 				</div>
 			</div>

@@ -31,7 +31,7 @@ class ALBA_Po {
 	 * ------------------------------------------------------------- */
 
 	public function menu() {
-		add_submenu_page('alba', __('Import / Export (.po)', 'alba'), __('Import / Export', 'alba'), 'manage_options', 'alba-po', [$this, 'page']);
+		add_submenu_page('alba', __('Import / Export (.po)', 'alba-multilingual'), __('Import / Export', 'alba-multilingual'), 'manage_options', 'alba-po', [$this, 'page']);
 	}
 
 	public function page() {
@@ -39,7 +39,7 @@ class ALBA_Po {
 			return;
 		}
 		echo '<div class="wrap"><h1>Import / Export (.po)</h1>';
-		echo '<p>' . esc_html__('Download strings as a .po file, have them translated externally and import them again.', 'alba') . '</p>';
+		echo '<p>' . esc_html__('Download strings as a .po file, have them translated externally and import them again.', 'alba-multilingual') . '</p>';
 		$this->tools();
 		echo '</div>';
 	}
@@ -58,31 +58,31 @@ class ALBA_Po {
 		}
 		ksort($domains);
 		?>
-		<h2><?php echo esc_html__('Export', 'alba'); ?></h2>
+		<h2><?php echo esc_html__('Export', 'alba-multilingual'); ?></h2>
 		<form method="get" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
 			<input type="hidden" name="action" value="alba_po_export">
 			<?php wp_nonce_field('alba_po_export'); ?>
 			<select name="lang">
-				<option value=""><?php echo esc_html__('Template (.pot, without translations)', 'alba'); ?></option>
+				<option value=""><?php echo esc_html__('Template (.pot, without translations)', 'alba-multilingual'); ?></option>
 				<?php foreach ($c->langs as $code => $l) : ?>
 					<option value="<?php echo esc_attr($code); ?>"><?php echo esc_html($l['name'] . ' (.po)'); ?></option>
 				<?php endforeach; ?>
 			</select>
 			<select name="domain">
-				<option value=""><?php echo esc_html__('All domains', 'alba'); ?></option>
+				<option value=""><?php echo esc_html__('All domains', 'alba-multilingual'); ?></option>
 				<?php foreach (array_keys($domains) as $d) : ?>
 					<option value="<?php echo esc_attr($d); ?>"><?php echo esc_html($d); ?></option>
 				<?php endforeach; ?>
 			</select>
-			<?php submit_button(__('Download', 'alba'), 'secondary', 'submit', false); ?>
+			<?php submit_button(__('Download', 'alba-multilingual'), 'secondary', 'submit', false); ?>
 		</form>
 
-		<h2><?php echo esc_html__('Import', 'alba'); ?></h2>
+		<h2><?php echo esc_html__('Import', 'alba-multilingual'); ?></h2>
 		<form method="post" enctype="multipart/form-data" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
 			<input type="hidden" name="action" value="alba_po_import">
 			<?php wp_nonce_field('alba_po_import'); ?>
 			<p>
-				<label><?php echo esc_html__('Target language', 'alba'); ?>
+				<label><?php echo esc_html__('Target language', 'alba-multilingual'); ?>
 
 					<select name="lang">
 						<?php foreach ($c->langs as $code => $l) : ?>
@@ -92,9 +92,9 @@ class ALBA_Po {
 				</label>
 				<input type="file" name="po_file" accept=".po,.pot" required>
 			</p>
-			<p><label><input type="checkbox" name="keep" value="1"> <?php echo esc_html__('Do not overwrite existing translations', 'alba'); ?></label></p>
-			<?php submit_button(__('Import file', 'alba'), 'secondary', 'submit', false); ?>
-			<p class="description"><?php echo esc_html__('Expects UTF-8, maximum 3 MB. "Fuzzy" entries, empty translations and plural forms are skipped. Only entries that already exist under "Strings" are imported.', 'alba'); ?></p>
+			<p><label><input type="checkbox" name="keep" value="1"> <?php echo esc_html__('Do not overwrite existing translations', 'alba-multilingual'); ?></label></p>
+			<?php submit_button(__('Import file', 'alba-multilingual'), 'secondary', 'submit', false); ?>
+			<p class="description"><?php echo esc_html__('Expects UTF-8, maximum 3 MB. "Fuzzy" entries, empty translations and plural forms are skipped. Only entries that already exist under "Strings" are imported.', 'alba-multilingual'); ?></p>
 		</form>
 		<?php
 	}
@@ -107,11 +107,11 @@ class ALBA_Po {
 			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html(sanitize_text_field(wp_unslash($_GET['alba_po_err']))) . '</p></div>';
 		}
 		if (isset($_GET['alba_po_ok'])) {
-			$txt = (int) $_GET['alba_po_ok'] . __(' translations imported', 'alba');
+			$txt = (int) $_GET['alba_po_ok'] . __(' translations imported', 'alba-multilingual');
 			$bits = [
-				'alba_po_keep'   => __('already existed and were kept', 'alba'),
-				'alba_po_miss'   => __('without matching entry', 'alba'),
-				'alba_po_ignore' => __('ignored (fuzzy, empty or plural)', 'alba'),
+				'alba_po_keep'   => __('already existed and were kept', 'alba-multilingual'),
+				'alba_po_miss'   => __('without matching entry', 'alba-multilingual'),
+				'alba_po_ignore' => __('ignored (fuzzy, empty or plural)', 'alba-multilingual'),
 			];
 			foreach ($bits as $k => $label) {
 				if (!empty($_GET[$k])) {
@@ -129,12 +129,12 @@ class ALBA_Po {
 	public function export() {
 		check_admin_referer('alba_po_export');
 		if (!current_user_can('manage_options')) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		$lang = isset($_GET['lang']) ? sanitize_key(wp_unslash($_GET['lang'])) : '';
 		$dom = isset($_GET['domain']) ? sanitize_text_field(wp_unslash($_GET['domain'])) : '';
 		if ($lang !== '' && !isset($this->core->langs[$lang])) {
-			wp_die(esc_html__('Unknown language.', 'alba'));
+			wp_die(esc_html__('Unknown language.', 'alba-multilingual'));
 		}
 
 		$po = $this->build($lang, $dom);
@@ -230,29 +230,29 @@ class ALBA_Po {
 	public function import() {
 		check_admin_referer('alba_po_import');
 		if (!current_user_can('manage_options')) {
-			wp_die(esc_html__('Not allowed.', 'alba'));
+			wp_die(esc_html__('Not allowed.', 'alba-multilingual'));
 		}
 		$c = $this->core;
 		$lang = isset($_POST['lang']) ? sanitize_key(wp_unslash($_POST['lang'])) : '';
 		if (!isset($c->langs[$lang])) {
-			$this->back(['alba_po_err' => __('Unknown target language.', 'alba')]);
+			$this->back(['alba_po_err' => __('Unknown target language.', 'alba-multilingual')]);
 		}
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Upload array; name, size and type are validated below.
 		$f = isset($_FILES['po_file']) ? $_FILES['po_file'] : null;
 		if (!$f || (int) $f['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name'])) {
-			$this->back(['alba_po_err' => __('Upload failed.', 'alba')]);
+			$this->back(['alba_po_err' => __('Upload failed.', 'alba-multilingual')]);
 		}
 		$ext = strtolower(pathinfo((string) $f['name'], PATHINFO_EXTENSION));
 		if (!in_array($ext, ['po', 'pot'], true)) {
-			$this->back(['alba_po_err' => __('Please upload a .po or .pot file.', 'alba')]);
+			$this->back(['alba_po_err' => __('Please upload a .po or .pot file.', 'alba-multilingual')]);
 		}
 		if ((int) $f['size'] > self::MAX_BYTES) {
-			$this->back(['alba_po_err' => __('The file is larger than 3 MB.', 'alba')]);
+			$this->back(['alba_po_err' => __('The file is larger than 3 MB.', 'alba-multilingual')]);
 		}
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads the local uploaded temp file, not a URL.
 		$text = (string) file_get_contents($f['tmp_name']);
 		if (function_exists('mb_check_encoding') && !mb_check_encoding($text, 'UTF-8')) {
-			$this->back(['alba_po_err' => __('The file is not UTF-8 encoded.', 'alba')]);
+			$this->back(['alba_po_err' => __('The file is not UTF-8 encoded.', 'alba-multilingual')]);
 		}
 
 		$res = $this->apply($this->parse($text), $lang, !empty($_POST['keep']));
