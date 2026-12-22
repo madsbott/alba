@@ -220,7 +220,6 @@ class ALBA_Seo {
 			'orderby'                => 'ID',
 			'order'                  => 'ASC',
 			'meta_query'             => [$this->core->lang_meta_query($lang, true)],
-			'suppress_filters'       => true,
 			'ignore_sticky_posts'    => true,
 			'alba_skip'               => 1,
 			'update_post_term_cache' => false,

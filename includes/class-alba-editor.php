@@ -258,7 +258,7 @@ class ALBA_Editor {
 		$path = trim($path, '/');
 		$last = ($p = strrpos($path, '/')) === false ? $path : substr($path, $p + 1);
 
-		$base = ['post_type' => $types, 'post_status' => 'publish', 'fields' => 'ids', 'numberposts' => 20, 'suppress_filters' => true, 'no_found_rows' => true];
+		$base = ['post_type' => $types, 'post_status' => 'publish', 'fields' => 'ids', 'numberposts' => 20, 'no_found_rows' => true];
 		$cand = get_posts($base + ['meta_key' => self::SLUG . $lang, 'meta_value' => $last]);
 		if (!$cand && $p !== false && in_array('page', $types, true)) {
 			$cand = get_posts(['post_type' => 'page', 'name' => $last] + $base);

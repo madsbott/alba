@@ -157,7 +157,7 @@ class ALBA_Dashboard {
 		$start = microtime(true);
 		$salt = md5(implode('|', [get_option('alba_meta_keys', ''), get_option('alba_extra_attrs', ''), get_option('alba_t_attrs', 1), get_option('alba_t_blocks', 1), get_option('alba_t_acf', 1), (int) floor(time() / 3600)]));
 		foreach ($c->post_types as $t) {
-			$posts = get_posts(['post_type' => $t, 'post_status' => 'publish', 'posts_per_page' => self::LIMIT, 'orderby' => 'none', 'no_found_rows' => true, 'suppress_filters' => true, 'alba_skip' => 1]);
+			$posts = get_posts(['post_type' => $t, 'post_status' => 'publish', 'posts_per_page' => self::LIMIT, 'orderby' => 'none', 'no_found_rows' => true, 'alba_skip' => 1]);
 			update_meta_cache('post', wp_list_pluck($posts, 'ID'));
 			foreach ($posts as $post) {
 				$id = (int) $post->ID;
@@ -286,7 +286,6 @@ class ALBA_Dashboard {
 				'fields'           => 'ids',
 				'orderby'          => 'none',
 				'no_found_rows'    => true,
-				'suppress_filters' => true,
 				'alba_skip'         => 1,
 			]);
 			$items = [];

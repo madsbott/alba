@@ -2,7 +2,7 @@
 Contributors: madsbott
 Tags: multilingual, translation, language switcher, hreflang, xliff
 Requires at least: 5.9
-Tested up to: 6.8
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 0.12.6
 License: GPLv2 or later

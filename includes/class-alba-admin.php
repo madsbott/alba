@@ -627,7 +627,6 @@ class ALBA_Admin {
 			'orderby'          => 'title',
 			'order'            => 'ASC',
 			'post__not_in'     => [$post->ID],
-			'suppress_filters' => true,
 			'alba_skip'         => 1,
 			'meta_query'       => [$this->core->lang_meta_query($code)],
 		]);

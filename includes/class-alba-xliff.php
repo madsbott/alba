@@ -333,7 +333,7 @@ class ALBA_Xliff {
 				return [];
 			}
 			foreach ($types as $t) {
-				$list = get_posts(['post_type' => $t, 'post_status' => ['publish', 'draft', 'pending', 'private', 'future'], 'posts_per_page' => self::LIMIT, 'orderby' => 'ID', 'order' => 'ASC', 'no_found_rows' => true, 'suppress_filters' => true, 'alba_skip' => 1]);
+				$list = get_posts(['post_type' => $t, 'post_status' => ['publish', 'draft', 'pending', 'private', 'future'], 'posts_per_page' => self::LIMIT, 'orderby' => 'ID', 'order' => 'ASC', 'no_found_rows' => true, 'alba_skip' => 1]);
 				update_meta_cache('post', wp_list_pluck($list, 'ID'));
 				foreach ($list as $p) {
 					if (current_user_can('edit_post', $p->ID)) {

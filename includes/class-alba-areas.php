@@ -240,7 +240,7 @@ class ALBA_Areas {
 			}
 			$rows[] = ['kind' => 'menu', 'id' => (int) $m->term_id, 'name' => $m->name, 'where' => implode(', ', $where)];
 		}
-		$navs = get_posts(['post_type' => 'wp_navigation', 'post_status' => ['publish', 'draft'], 'posts_per_page' => 100, 'orderby' => 'title', 'order' => 'ASC', 'no_found_rows' => true, 'suppress_filters' => true, 'alba_skip' => 1]);
+		$navs = get_posts(['post_type' => 'wp_navigation', 'post_status' => ['publish', 'draft'], 'posts_per_page' => 100, 'orderby' => 'title', 'order' => 'ASC', 'no_found_rows' => true, 'alba_skip' => 1]);
 		foreach ($navs as $p) {
 			$rows[] = ['kind' => 'nav', 'id' => (int) $p->ID, 'name' => $p->post_title !== '' ? $p->post_title : __('Navigation #', 'alba') . $p->ID, 'where' => ''];
 		}

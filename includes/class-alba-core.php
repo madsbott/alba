@@ -141,7 +141,6 @@ class ALBA_Core {
 			'orderby'          => 'ID',
 			'order'            => 'ASC',
 			'no_found_rows'    => true,
-			'suppress_filters' => true,
 			'alba_skip'         => 1,
 			'meta_query'       => [$this->lang_meta_query($this->lang)],
 		]);
@@ -394,7 +393,6 @@ class ALBA_Core {
 					'orderby'          => 'ID',
 					'order'            => 'ASC',
 					'no_found_rows'    => true,
-					'suppress_filters' => true,
 					'alba_skip'         => 1,
 				]);
 			} finally {
@@ -548,7 +546,6 @@ class ALBA_Core {
 			'posts_per_page'   => 1,
 			'fields'           => 'ids',
 			'no_found_rows'    => true,
-			'suppress_filters' => true,
 			'alba_skip'         => 1,
 			'meta_query'       => [$this->lang_meta_query($lang)],
 		];

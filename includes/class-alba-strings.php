@@ -422,7 +422,7 @@ class ALBA_Strings {
 		$urls = [$home, add_query_arg('s', 'a', $home), add_query_arg('p', 999999999, $home)];
 		$def = $this->core->default;
 		foreach (['page' => 6, 'post' => 3] as $type => $n) {
-			$ids = get_posts(['post_type' => $type, 'post_status' => 'publish', 'numberposts' => 40, 'fields' => 'ids', 'orderby' => $type === 'page' ? 'menu_order title' : 'date', 'order' => $type === 'page' ? 'ASC' : 'DESC', 'suppress_filters' => true]);
+			$ids = get_posts(['post_type' => $type, 'post_status' => 'publish', 'numberposts' => 40, 'fields' => 'ids', 'orderby' => $type === 'page' ? 'menu_order title' : 'date', 'order' => $type === 'page' ? 'ASC' : 'DESC']);
 			$k = 0;
 			foreach ($ids as $id) {
 				if ($this->core->post_lang($id) !== $def) {
