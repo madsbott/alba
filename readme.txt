@@ -4,7 +4,7 @@ Tags: multilingual, translation, language switcher, hreflang, xliff
 Requires at least: 5.9
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.12.4
+Stable tag: 0.12.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://github.com/sponsors/madsbott
@@ -80,6 +80,9 @@ You decide under "Languages > Settings > Uninstall": remove data (with or withou
 
 == Changelog ==
 
+= 0.12.5 =
+* Fixed: links to translations created as a separate post (and to translated categories and tags) were missing the language directory in the admin area, in previews and on pages of another language
+
 = 0.12.4 =
 * Fixed: addresses that begin with the letters of the language code (e.g. /en/energy/) returned "page not found"
 * Fixed: pages with the same slug in several languages (e.g. /team/ and /en/team/) returned "page not found" in one of them
@@ -149,6 +152,9 @@ You decide under "Languages > Settings > Uninstall": remove data (with or withou
 * "Translator" role
 
 == Upgrade Notice ==
+
+= 0.12.5 =
+Fixes "View page" links of translations created as a separate post.
 
 = 0.12.4 =
 Fixes "page not found" errors on translated pages and three problems in the WPML import. Recommended before importing from WPML.

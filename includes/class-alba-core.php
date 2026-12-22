@@ -82,6 +82,10 @@ class ALBA_Core {
 		add_filter('option_page_on_front', [$this, 'filter_front_option']);
 		add_filter('option_page_for_posts', [$this, 'filter_front_option']);
 		add_filter('wp_unique_post_slug', [$this, 'filter_unique_slug'], 10, 6);
+		add_filter('post_link', [$this, 'filter_post_link'], 30, 2);
+		add_filter('page_link', [$this, 'filter_post_link'], 30, 2);
+		add_filter('post_type_link', [$this, 'filter_post_link'], 30, 2);
+		add_filter('term_link', [$this, 'filter_term_link'], 30, 2);
 		if (!is_admin()) {
 			add_filter('do_parse_request', [$this, 'parse_start'], PHP_INT_MAX);
 			add_filter('request', [$this, 'parse_end'], 0);
@@ -271,6 +275,38 @@ class ALBA_Core {
 			$scheme = 'http:';
 		}
 		return $scheme . $home . '/' . $lang . $rest;
+	}
+
+	/**
+	 * A post or term with its own language always links to that language (/en/energy/), also in the admin area,
+	 * in the REST API and on pages of another language. home_url() alone only knows the current language.
+	 */
+	private function own_url($url, $lang) {
+		if (!is_string($url) || $url === '' || $lang === $this->default) {
+			return $url;
+		}
+		if ($this->lang !== $this->default && $this->lang !== $lang) {
+			// Remove the prefix of the current language that home_url() has added
+			$home = untrailingslashit(set_url_scheme(get_option('home'), 'http'));
+			$url = preg_replace('~^(https?:)?(' . preg_quote(substr($home, 5), '~') . ')/' . preg_quote($this->lang, '~') . '(?=[/?#]|$)~i', '$1$2', $url, 1);
+			$url = remove_query_arg('lang', $url);
+		}
+		return $this->prefix_url($url, $lang);
+	}
+
+	public function filter_post_link($url, $post) {
+		$post = get_post($post);
+		if (!$post || !$this->is_translatable($post->post_type)) {
+			return $url;
+		}
+		return $this->own_url($url, $this->post_lang($post->ID));
+	}
+
+	public function filter_term_link($url, $term) {
+		if (!$this->terms || !is_object($term) || !in_array($term->taxonomy, $this->taxonomies, true)) {
+			return $url;
+		}
+		return $this->own_url($url, $this->terms->lang($term->term_id));
 	}
 
 	public function home_in($lang) {
